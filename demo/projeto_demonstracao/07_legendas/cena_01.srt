@@ -1,0 +1,12 @@
+1
+00:00:00,500 --> 00:00:03,200
+[Narrador] Toda produção começa com uma caixa fechada.
+
+2
+00:00:03,500 --> 00:00:07,000
+Dentro dela, o tempo espera em silêncio.
+
+3
+00:00:07,400 --> 00:00:11,000
+Esta é uma legenda fictícia para demonstrar a importação.
+

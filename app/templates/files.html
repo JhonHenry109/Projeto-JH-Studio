@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <p>O inventário lê somente a pasta autorizada do projeto. Nomes, categorias, tamanhos, datas, hashes e metadados de mídia são guardados no SQLite; os arquivos originais nunca são alterados nem executados.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-secondary" href="{{ url_for('pages.projects_page') }}"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>Projetos e pastas</a>
+  </div>
+</div>
+
+<div id="ffprobe-note" class="banner banner-info" role="note">
+  <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+  <div id="ffprobe-note-text">Verificando disponibilidade do FFprobe...</div>
+</div>
+
+<div id="files-loading" class="card loading-state" role="status">
+  <span class="spinner" aria-hidden="true"></span>
+  <span>Preparando o inventário...</span>
+</div>
+
+<div class="card empty-state" id="files-setup" hidden></div>
+
+<div id="files-main" hidden>
+  <section class="card folder-row" aria-label="Pasta autorizada">
+    <div class="folder-info">
+      <span class="field-label">Pasta autorizada do projeto</span>
+      <div class="path-box" id="files-folder-path"></div>
+      <p class="help folder-help">Links simbólicos, atalhos e caminhos que escapam desta pasta são ignorados. Atualizar o inventário não calcula hashes de todos os arquivos, a menos que você peça.</p>
+    </div>
+    <div class="card-actions">
+      <button class="btn btn-secondary" type="button" id="btn-folder"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>Alterar pasta</button>
+      <button class="btn btn-primary" type="button" id="btn-scan"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Atualizar inventário</button>
+    </div>
+  </section>
+
+  <section class="card job-card section-gap" id="inventory-job" hidden aria-live="polite">
+    <div class="job-head">
+      <strong><span class="spinner" id="job-spinner" aria-hidden="true"></span><span id="job-title">Operação em andamento</span></strong>
+      <span class="badge badge-blue" id="job-badge">Em andamento</span>
+    </div>
+    <progress class="progress-native" id="job-bar" max="100" value="0" aria-label="Progresso da operação"></progress>
+    <p class="job-message" id="job-message"></p>
+  </section>
+
+  <div class="banner section-gap" id="inventory-result" hidden role="status"></div>
+
+  <section class="card card-body section-gap" aria-label="Filtros de arquivos">
+    <div class="filters">
+      <div class="field grow">
+        <label for="files-q">Pesquisar arquivo</label>
+        <input type="search" id="files-q" placeholder="Nome ou caminho relativo" autocomplete="off">
+      </div>
+      <div class="field narrow">
+        <label for="files-category">Categoria</label>
+        <select id="files-category">
+          <option value="">Todas</option>
+          <option value="video">Vídeo</option>
+          <option value="audio">Áudio</option>
+          <option value="image">Imagem</option>
+          <option value="document">Documento</option>
+          <option value="subtitle">Legenda</option>
+          <option value="script">Roteiro</option>
+          <option value="blender">Blender</option>
+          <option value="code">Script/Código</option>
+          <option value="other">Outro</option>
+        </select>
+      </div>
+      <div class="field narrow">
+        <label for="files-availability">Disponibilidade</label>
+        <select id="files-availability">
+          <option value="">Todos</option>
+          <option value="available">Disponíveis</option>
+          <option value="missing">Ausentes</option>
+        </select>
+      </div>
+      <button class="btn btn-ghost" type="button" id="btn-clear-file-filters">Limpar</button>
+    </div>
+  </section>
+
+  <div class="files-toolbar section-gap">
+    <div class="inline">
+      <button class="btn btn-secondary btn-sm" type="button" id="btn-hash-selected" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="#i-hash"></use></svg>Registrar hash dos selecionados</button>
+      <button class="btn btn-secondary btn-sm" type="button" id="btn-hash-missing"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-hash"></use></svg>Hashes pendentes</button>
+      <span class="selected-info" id="hash-selected-count">0 selecionados</span>
+    </div>
+    <span class="selected-info" id="files-count" aria-live="polite"></span>
+  </div>
+
+  <div id="files-empty" class="card empty-state" hidden></div>
+  <div class="card" id="files-table-card" hidden>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col" class="col-check"><input type="checkbox" id="files-select-all" aria-label="Selecionar todos os arquivos exibidos"></th>
+            <th scope="col">Arquivo</th>
+            <th scope="col">Categoria</th>
+            <th scope="col">Tamanho</th>
+            <th scope="col">Modificado</th>
+            <th scope="col">Disponibilidade</th>
+            <th scope="col">Hash SHA-256</th>
+            <th scope="col">Mídia (FFprobe)</th>
+            <th scope="col" class="text-right">Ação</th>
+          </tr>
+        </thead>
+        <tbody id="files-tbody"></tbody>
+      </table>
+    </div>
+    <div class="table-footer" id="files-footer"></div>
+  </div>
+</div>
+
+<dialog id="folder-dialog" class="dialog dialog-md" aria-labelledby="folder-dialog-title">
+  <form id="folder-form" class="dialog-form" novalidate>
+    <div class="dialog-head">
+      <div>
+        <h2 id="folder-dialog-title">Alterar pasta autorizada</h2>
+        <p class="card-sub">Informe o caminho absoluto de uma pasta existente. Pastas do sistema, unidades inteiras e a pasta pessoal inteira são bloqueadas.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-error" role="alert" hidden></div>
+      <div class="field">
+        <label for="folder-input">Caminho absoluto da pasta <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="folder-input" maxlength="1000" required autocomplete="off" placeholder="Ex.: C:\Projetos\MeuDocumentario">
+        <span class="help">Trocar a pasta não apaga registros antigos. Arquivos que não existirem no novo local aparecerão como ausentes após atualizar o inventário.</span>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close-dialog>Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="folder-submit">Salvar pasta</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/files.js') }}" defer></script>{% endblock %}

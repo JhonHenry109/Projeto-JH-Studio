@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="color-scheme" content="dark">
+  <title>{{ title }} · JH Studio</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{{ page }}" data-project-id="{{ active_project.id if active_project else '' }}" data-archived="{{ '1' if active_project and active_project.archived else '0' }}">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-scenes" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v1"/><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 14h8M8 17h5"/></symbol>
+    <symbol id="i-version" viewBox="0 0 24 24"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-render" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></symbol>
+    <symbol id="i-validation" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6Z"/><path d="M9 9h6M9 13h6M9 17h4M15 3v4h3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.4-1L20 12M4 12l2.5 5a7 7 0 0 0 11.4-1"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4 7 20M17 4l-2 16M4 9h17M3 15h17"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M4 20h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10h14V9M10 13h4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+  </svg>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="/" aria-label="JH Studio — Visão geral">
+        <span class="brand-mark" aria-hidden="true">JH</span>
+        <span class="brand-text"><strong>JH Studio</strong><small>Gestão de produção audiovisual</small></span>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <div class="nav-group">
+          <p class="nav-label">Geral</p>
+          <a class="nav-link {{ 'active' if active_section == 'dashboard' else '' }}" href="/" {% if active_section == 'dashboard' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg>Visão geral</a>
+          <a class="nav-link {{ 'active' if active_section == 'projects' else '' }}" href="/projetos" {% if active_section == 'projects' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>Projetos</a>
+        </div>
+        {% if active_project %}
+        <div class="nav-group nav-project-group">
+          <p class="nav-label">Projeto ativo</p>
+          <a class="nav-project-name" href="/projetos/{{ active_project.id }}" title="{{ active_project.name }}">{{ active_project.name }}</a>
+          <a class="nav-link {{ 'active' if active_section == 'scenes' else '' }}" href="/projetos/{{ active_project.id }}/cenas" {% if active_section == 'scenes' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-scenes"></use></svg>Cenas</a>
+          <a class="nav-link {{ 'active' if active_section == 'scripts' else '' }}" href="/projetos/{{ active_project.id }}/roteiros" {% if active_section == 'scripts' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>Roteiros e legendas</a>
+          <a class="nav-link {{ 'active' if active_section == 'files' else '' }}" href="/projetos/{{ active_project.id }}/arquivos" {% if active_section == 'files' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-files"></use></svg>Arquivos</a>
+          <a class="nav-link {{ 'active' if active_section == 'versions' else '' }}" href="/projetos/{{ active_project.id }}/versoes" {% if active_section == 'versions' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-version"></use></svg>Versões</a>
+          <a class="nav-link {{ 'active' if active_section == 'checkpoints' else '' }}" href="/projetos/{{ active_project.id }}/checkpoints" {% if active_section == 'checkpoints' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg>Checkpoints</a>
+          <a class="nav-link {{ 'active' if active_section == 'renders' else '' }}" href="/projetos/{{ active_project.id }}/renderizacoes" {% if active_section == 'renders' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-render"></use></svg>Renderizações</a>
+          <a class="nav-link {{ 'active' if active_section == 'validation' else '' }}" href="/projetos/{{ active_project.id }}/validacao" {% if active_section == 'validation' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-validation"></use></svg>Validação</a>
+          <a class="nav-link {{ 'active' if active_section == 'reports' else '' }}" href="/projetos/{{ active_project.id }}/relatorios" {% if active_section == 'reports' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-report"></use></svg>Relatórios e IA</a>
+        </div>
+        {% endif %}
+      </nav>
+      <div class="sidebar-foot">
+        <span class="local-pill"><span class="dot dot-green" aria-hidden="true"></span>Local · loopback</span>
+        <small>MVP 001 · Dados no seu computador</small>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Fechar menu" tabindex="-1" hidden></button>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+        <div class="topbar-title">
+          <span class="eyebrow">{% if active_project %}{{ active_project.name }}{% else %}Produção audiovisual{% endif %}</span>
+          <h1>{{ title }}</h1>
+        </div>
+        <div class="topbar-actions">
+          {% if nav_projects %}
+          <label class="topbar-select">
+            <span class="sr-only">Selecionar projeto ativo</span>
+            <select id="active-project-select" aria-label="Selecionar projeto ativo">
+              {% for item in nav_projects %}
+              <option value="{{ item.id }}" {% if active_project and item.id == active_project.id %}selected{% endif %} {% if item.archived and not (active_project and item.id == active_project.id) %}disabled{% endif %}>{{ item.name }}{% if item.archived %} (arquivado){% endif %}</option>
+              {% endfor %}
+            </select>
+          </label>
+          {% endif %}
+        </div>
+      </header>
+
+      <main id="conteudo" class="content" tabindex="-1">
+        {% if active_project and active_project.archived %}
+        <div class="banner banner-warning" role="status">
+          <svg class="icon" aria-hidden="true"><use href="#i-archive"></use></svg>
+          <div><strong>Projeto arquivado.</strong> Os dados continuam disponíveis para consulta. Restaure o projeto em <a href="/projetos">Projetos</a> para alterar cenas, arquivos ou registros.</div>
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <dialog id="confirm-dialog" class="dialog dialog-sm" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <form method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="confirm-title">Confirmar operação</h2>
+      </div>
+      <div class="dialog-body">
+        <p id="confirm-message" class="confirm-message"></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="submit" value="cancel" class="btn btn-secondary" id="confirm-cancel">Cancelar</button>
+        <button type="submit" value="confirm" class="btn btn-danger" id="confirm-ok">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-warning">O JH Studio precisa de JavaScript ativado no navegador para carregar os dados e executar as operações.</div>
+  </noscript>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

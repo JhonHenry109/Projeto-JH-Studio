@@ -1,0 +1,23 @@
+VERIFICAÇÃO AUTHENTICODE — JH-STUDIO.EXE (VERSÃO FINAL)
+Ferramenta: scripts/verificar_assinatura.ps1 (Get-AuthenticodeSignature do PowerShell; SignTool não instalado neste computador)
+Arquivo: DISTRIBUICAO/JH-Studio/JH-Studio.exe
+SHA-256 do arquivo: 980aa2531e40807eb7555757b9514744555cca7b6b6257a6c6e242f116dc6884
+Tamanho: 4.386.446 bytes
+
+Status Authenticode: NotSigned
+Signatário: nenhum (arquivo não assinado)
+Emissor: nenhum
+Thumbprint: nenhum
+Cadeia de confiança: não aplicável (arquivo não assinado)
+Timestamp RFC 3161: nenhum
+Resultado: o executável NÃO está assinado digitalmente. Não há identidade de publicador nem cadeia de confiança a validar.
+
+Mensagem do PowerShell (normalizada):
+O arquivo <PROJETO>\DISTRIBUICAO\JH-Studio\JH-Studio.exe não está assinado digitalmente.
+SignTool não disponível; verificação feita apenas com Get-AuthenticodeSignature.
+
+Observações:
+- O script de assinatura (scripts/assinar_distribuicao.ps1) não foi executado porque não há certificado público nem SignTool.
+- Nenhum certificado autoassinado foi usado na distribuição.
+- A verificação de hash em SHA256SUMS.txt é integridade, não assinatura digital.
+- A saída do PowerShell no terminal apareceu com acentos corrompidos pela página de código do console; os valores foram normalizados neste arquivo. O status NotSigned é inequívoco.

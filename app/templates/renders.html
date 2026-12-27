@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <p>Registre manualmente as renderizações e seus estados. O JH Studio não controla Blender, FFmpeg ou outro motor: quando há um arquivo de saída, o FFprobe apenas inspeciona a mídia resultante.</p>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-primary" type="button" id="btn-new-render"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Nova renderização</button>
+  </div>
+</div>
+
+<div class="banner banner-warning" role="note">
+  <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+  <div><strong>Os estados são manuais.</strong> O sistema não afirma que o Blender ou o FFmpeg está renderizando. Um registro "Em andamento" significa apenas que você o marcou assim. A inspeção técnica compara o arquivo de saída existente com o FFprobe e a duração informada.</div>
+</div>
+
+<div id="renders-loading" class="loading-state" role="status"><span class="spinner" aria-hidden="true"></span><span>Carregando renderizações...</span></div>
+<div id="renders-empty" class="card empty-state" hidden></div>
+
+<div class="card" id="renders-card" hidden>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Cena</th>
+          <th scope="col">Arquivo de saída</th>
+          <th scope="col">Ferramenta</th>
+          <th scope="col">Período</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Duração informada</th>
+          <th scope="col">Inspeção técnica</th>
+          <th scope="col" class="text-right">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="renders-tbody"></tbody>
+    </table>
+  </div>
+  <div class="table-footer">A inspeção usa FFprobe com timeout e argumentos seguros. Sem FFprobe ou sem arquivo de saída, o resultado fica "Não verificado" ou "Arquivo ausente".</div>
+</div>
+
+<dialog id="render-dialog" class="dialog dialog-lg" aria-labelledby="render-dialog-title">
+  <form id="render-form" class="dialog-form" novalidate>
+    <div class="dialog-head">
+      <div>
+        <h2 id="render-dialog-title">Nova renderização</h2>
+        <p class="card-sub">O arquivo de saída é um caminho relativo à pasta autorizada do projeto. Ao salvar, o JH Studio tenta inspecioná-lo com FFprobe.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-error" role="alert" hidden></div>
+      <input type="hidden" id="render-id">
+      <div class="form-grid">
+        <div class="field">
+          <label for="render-scene">Cena</label>
+          <select id="render-scene"><option value="">Sem cena (projeto)</option></select>
+        </div>
+        <div class="field">
+          <label for="render-status">Estado</label>
+          <select id="render-status">
+            <option value="planejada">Planejada</option>
+            <option value="em_andamento">Em andamento</option>
+            <option value="concluida">Concluída</option>
+            <option value="falhou">Falhou</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="render-output">Arquivo de saída (caminho relativo)</label>
+          <input type="text" id="render-output" maxlength="500" autocomplete="off" placeholder="Ex.: 08_render/cap02/cena_08_render.mp4">
+          <span class="help">Opcional. Não use caminho absoluto nem "..". O caminho precisa ficar dentro da pasta do projeto.</span>
+        </div>
+        <div class="field span-2">
+          <label for="render-tool">Ferramenta utilizada</label>
+          <input type="text" id="render-tool" maxlength="120" autocomplete="off" placeholder="Ex.: Blender 4.5, FFmpeg 9.0, DaVinci Resolve">
+        </div>
+        <div class="field">
+          <label for="render-started">Data de início</label>
+          <input type="datetime-local" id="render-started">
+        </div>
+        <div class="field">
+          <label for="render-finished">Data de conclusão</label>
+          <input type="datetime-local" id="render-finished">
+        </div>
+        <div class="field">
+          <label for="render-duration">Duração informada (segundos)</label>
+          <input type="number" id="render-duration" min="0" step="0.001" inputmode="decimal" placeholder="Ex.: 120.5">
+          <span class="help">Opcional. Se informada e o arquivo existir, o FFprobe compara com a duração medida.</span>
+        </div>
+        <div class="field span-2">
+          <label for="render-notes">Observações</label>
+          <textarea id="render-notes" maxlength="4000" placeholder="Configurações, falhas, pendências ou motivo do cancelamento."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close-dialog>Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="render-submit">Salvar renderização</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/renders.js') }}" defer></script>{% endblock %}

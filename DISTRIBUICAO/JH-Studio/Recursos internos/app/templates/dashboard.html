@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <p>Indicadores calculados em tempo real a partir do banco SQLite do projeto ativo. Nenhum valor é fixo ou simulado no dashboard.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-secondary" href="/projetos">Gerenciar projetos</a>
+  </div>
+</div>
+
+<div id="dashboard-loading" class="card loading-state" role="status">
+  <span class="spinner" aria-hidden="true"></span>
+  <span>Calculando indicadores do projeto...</span>
+</div>
+
+<div id="dashboard-empty" class="card empty-state" hidden></div>
+<div id="dashboard-error" class="card empty-state" hidden></div>
+
+<div id="dashboard-content" hidden>
+  <section class="card project-hero" id="project-hero" aria-label="Projeto ativo"></section>
+
+  <section class="metric-grid" aria-label="Indicadores principais">
+    <article class="metric-card">
+      <div class="metric-top"><span>Projetos ativos</span><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg></div>
+      <div class="metric-value" id="m-projects">—</div>
+      <div class="metric-sub" id="m-projects-sub"></div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-top"><span>Cenas</span><svg class="icon" aria-hidden="true"><use href="#i-scenes"></use></svg></div>
+      <div class="metric-value" id="m-scenes">—</div>
+      <div class="metric-sub" id="m-scenes-sub"></div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-top"><span>Progresso por cenas</span><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></div>
+      <div class="metric-value" id="m-progress-count">—</div>
+      <progress class="progress-native green" id="m-progress-count-bar" max="100" value="0" aria-label="Progresso por cenas"></progress>
+      <div class="metric-sub" id="m-progress-count-sub"></div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-top"><span>Progresso temporal</span><svg class="icon" aria-hidden="true"><use href="#i-render"></use></svg></div>
+      <div class="metric-value" id="m-progress-time">—</div>
+      <progress class="progress-native" id="m-progress-time-bar" max="100" value="0" aria-label="Progresso temporal"></progress>
+      <div class="metric-sub" id="m-progress-time-sub"></div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-top"><span>Arquivos inventariados</span><svg class="icon" aria-hidden="true"><use href="#i-files"></use></svg></div>
+      <div class="metric-value" id="m-files">—</div>
+      <div class="metric-sub" id="m-files-sub"></div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-top"><span>Armazenamento registrado</span><svg class="icon" aria-hidden="true"><use href="#i-hash"></use></svg></div>
+      <div class="metric-value" id="m-storage">—</div>
+      <div class="metric-sub" id="m-storage-sub"></div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-top"><span>Última versão</span><svg class="icon" aria-hidden="true"><use href="#i-version"></use></svg></div>
+      <div class="metric-value text" id="m-version">—</div>
+      <div class="metric-sub" id="m-version-sub"></div>
+    </article>
+    <article class="metric-card">
+      <div class="metric-top"><span>Último checkpoint</span><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg></div>
+      <div class="metric-value text" id="m-checkpoint">—</div>
+      <div class="metric-sub" id="m-checkpoint-sub"></div>
+    </article>
+  </section>
+
+  <div class="grid-2 section-gap">
+    <section class="card">
+      <div class="card-header">
+        <div><h2>Cenas por estado</h2><p class="card-sub">Contagem real das cenas cadastradas no projeto ativo.</p></div>
+        <a class="btn btn-ghost btn-sm" id="link-scenes" href="#">Ver cenas</a>
+      </div>
+      <div class="card-body" id="status-chart"></div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <div><h2>Arquivos por categoria</h2><p class="card-sub">Somente arquivos disponíveis no último inventário.</p></div>
+        <a class="btn btn-ghost btn-sm" id="link-files" href="#">Ver arquivos</a>
+      </div>
+      <div class="card-body" id="category-chart"></div>
+    </section>
+  </div>
+
+  <div class="grid-2 section-gap">
+    <section class="card">
+      <div class="card-header">
+        <div><h2>Alertas da última validação</h2><p class="card-sub" id="alerts-sub">Regras determinísticas, sem IA generativa.</p></div>
+        <a class="btn btn-ghost btn-sm" id="link-validation" href="#">Abrir validação</a>
+      </div>
+      <div class="card-body" id="dashboard-alerts"></div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <div><h2>Atividades recentes</h2><p class="card-sub">Últimos registros do projeto ativo.</p></div>
+      </div>
+      <div class="card-body" id="dashboard-activities"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>{% endblock %}

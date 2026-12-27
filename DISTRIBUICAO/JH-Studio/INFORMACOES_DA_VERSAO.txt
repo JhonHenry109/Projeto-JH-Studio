@@ -1,0 +1,17 @@
+JH STUDIO — INFORMAÇÕES DA VERSÃO
+================================
+Produto: JH Studio
+Versão: 1.0.0 (v1.0)
+Arquitetura: Windows x64 (PE 64 bits, one-folder)
+Python embutido: 3.12.10
+Empacotador: PyInstaller 6.16.0
+Servidor local: Waitress 3.0.2 restrito a 127.0.0.1
+Banco de dados: SQLite 3 (via Python 3.12 / sqlite3)
+Interface: HTML5, CSS3 e JavaScript sem frameworks
+FFprobe/FFmpeg incluídos: não (inspeção de mídia opcional, ver LICENCAS)
+Assinatura Authenticode: não assinado
+Compilado em (UTC): 2026-12-27T00:23:40Z
+
+Dados do usuário: %LOCALAPPDATA%\JHStudio
+Site do projeto: ainda não publicado (repositório GitHub futuro)
+Certificado público: não disponível nesta build; executável NÃO assinado.

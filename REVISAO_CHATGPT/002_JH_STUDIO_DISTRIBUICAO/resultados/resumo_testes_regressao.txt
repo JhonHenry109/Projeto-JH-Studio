@@ -1,0 +1,8 @@
+REGRESSÃO FINAL — pytest (execução local, 2026-12-27T00:28:44Z)
+Comando: .venv/Scripts/python.exe -m pytest -q --disable-warnings -rs
+Resultado: 66 passed, 1 skipped (link simbólico não permitido no Windows); 8 testes de interface incluídos; 0 falhas.
+
+.........................s.........................................      [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_projects.py:142: Sistema não permitiu criar link simbólico para o teste.
+66 passed, 1 skipped in 67.96s (0:01:07)

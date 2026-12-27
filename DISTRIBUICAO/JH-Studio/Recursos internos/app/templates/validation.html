@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <p>O motor de validação aplica regras determinísticas aos dados reais do projeto. Ele não é um modelo de linguagem, não inventa resultados, não corrige arquivos e não altera o disco.</p>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-primary" type="button" id="btn-run-validation"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>Executar validação</button>
+  </div>
+</div>
+
+<div class="banner banner-info" role="note">
+  <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+  <div><strong>Resultados possíveis:</strong> Aprovado (nenhuma ocorrência nas verificações executadas), Aviso (somente avisos), Erro (ao menos um erro) e Não verificado (nenhuma verificação pôde ser executada). Verificações sem dados ou sem FFprobe aparecem separadamente.</div>
+</div>
+
+<div id="validation-loading" class="loading-state" role="status"><span class="spinner" aria-hidden="true"></span><span>Carregando validações...</span></div>
+<div id="validation-empty" class="card empty-state" hidden></div>
+
+<div id="validation-content" hidden>
+  <section class="card validation-hero" id="validation-hero" aria-label="Resumo da validação"></section>
+
+  <section class="card section-gap" aria-labelledby="checks-title">
+    <div class="card-header with-border">
+      <div>
+        <h2 id="checks-title">Verificações desta execução</h2>
+        <p class="card-sub">Cada regra informa se foi verificada, se faltaram dados ou se dependeu de ferramenta indisponível.</p>
+      </div>
+      <span class="small muted" id="validation-checks-count"></span>
+    </div>
+    <div class="card-body">
+      <div class="checks-grid" id="validation-checks"></div>
+    </div>
+  </section>
+
+  <section class="card section-gap" aria-labelledby="issues-title">
+    <div class="card-header with-border">
+      <div>
+        <h2 id="issues-title">Ocorrências</h2>
+        <p class="card-sub" id="validation-issues-sub"></p>
+      </div>
+      <div class="card-actions">
+        <label class="small muted" for="validation-severity-filter">Mostrar</label>
+        <select id="validation-severity-filter" class="control severity-select">
+          <option value="all">Todas</option>
+          <option value="erro">Somente erros</option>
+          <option value="aviso">Somente avisos</option>
+        </select>
+      </div>
+    </div>
+    <div class="card-body" id="validation-issues"></div>
+  </section>
+
+  <section class="card section-gap" id="validation-history-card" aria-labelledby="history-title">
+    <div class="card-header with-border">
+      <div>
+        <h2 id="history-title">Histórico de execuções</h2>
+        <p class="card-sub">As execuções ficam persistidas no banco. Abra uma linha para revisar as ocorrências daquela data.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Data e hora</th>
+            <th scope="col">Resultado</th>
+            <th scope="col">Erros</th>
+            <th scope="col">Avisos</th>
+            <th scope="col">Verificações</th>
+            <th scope="col" class="text-right">Ação</th>
+          </tr>
+        </thead>
+        <tbody id="validation-history-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/validation.js') }}" defer></script>{% endblock %}

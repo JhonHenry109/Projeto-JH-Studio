@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo }} · JH Studio</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="error-page">
+  <main class="error-card card">
+    <span class="brand-mark" aria-hidden="true">JH</span>
+    <p class="eyebrow">Erro {{ codigo }}</p>
+    <h1>{{ titulo }}</h1>
+    <p class="muted">{{ mensagem }}</p>
+    <a class="btn btn-primary" href="/">Voltar para a visão geral</a>
+  </main>
+</body>
+</html>

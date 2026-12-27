@@ -1,0 +1,11 @@
+VERIFICAÇÃO DE INTEGRIDADE — DISTRIBUIÇÃO 1.0.0
+
+ZIP: JH-Studio-v1.0-Windows-x64.zip — CRC de todas as entradas: OK (1089 entradas)
+Manifesto: 1089 arquivos conferidos por SHA-256 na pasta JH-Studio; falhas: 0
+
+sha256sum -c SHA256SUMS.txt (executado na pasta DISTRIBUICAO):
+JH-Studio-v1.0-Windows-x64.zip: OK
+JH-Studio/JH-Studio.exe: OK
+manifesto_distribuicao.json: OK
+
+Arquivos de topo conferidos: JH-Studio-v1.0-Windows-x64.zip, JH-Studio/JH-Studio.exe, manifesto_distribuicao.json.

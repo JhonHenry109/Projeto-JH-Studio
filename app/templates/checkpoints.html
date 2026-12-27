@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <p>Um checkpoint registra o estado das cenas, a versão correspondente, o manifesto de arquivos, os hashes disponíveis, o progresso e as pendências. A verificação posterior compara o disco com esse manifesto.</p>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-primary" type="button" id="btn-new-checkpoint"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Novo checkpoint</button>
+  </div>
+</div>
+
+<div class="banner banner-warning" role="note">
+  <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+  <div><strong>Checkpoint não é backup.</strong> O JH Studio registra estado e hashes, mas não copia vídeos nem outros arquivos. Sem os arquivos preservados, não há recuperação completa. A verificação não restaura nem altera os arquivos originais.</div>
+</div>
+
+<div id="checkpoints-loading" class="loading-state" role="status"><span class="spinner" aria-hidden="true"></span><span>Carregando checkpoints...</span></div>
+<div id="checkpoints-empty" class="card empty-state" hidden></div>
+
+<div class="card" id="checkpoints-card" hidden>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Checkpoint</th>
+          <th scope="col">Versão</th>
+          <th scope="col">Criado em</th>
+          <th scope="col">Progresso registrado</th>
+          <th scope="col">Manifesto</th>
+          <th scope="col">Última verificação</th>
+          <th scope="col" class="text-right">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="checkpoints-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<dialog id="checkpoint-dialog" class="dialog dialog-lg" aria-labelledby="checkpoint-dialog-title">
+  <form id="checkpoint-form" class="dialog-form" novalidate>
+    <div class="dialog-head">
+      <div>
+        <h2 id="checkpoint-dialog-title">Novo checkpoint</h2>
+        <p class="card-sub">O snapshot das cenas e o progresso são calculados no momento em que você salva. O manifesto não copia arquivos.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-error" role="alert" hidden></div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="checkpoint-name">Nome do checkpoint <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="checkpoint-name" maxlength="80" required autocomplete="off" placeholder="Ex.: CP-003 — Capítulo 2 concluído">
+        </div>
+        <div class="field">
+          <label for="checkpoint-version">Versão correspondente <span class="req" aria-hidden="true">*</span></label>
+          <select id="checkpoint-version" required><option value="">Selecione...</option></select>
+          <span class="help">O checkpoint fica vinculado a uma versão existente e não a altera.</span>
+        </div>
+        <div class="field span-2">
+          <label for="checkpoint-notes">Observações</label>
+          <textarea id="checkpoint-notes" maxlength="4000" placeholder="Motivo do checkpoint, decisões ou contexto."></textarea>
+        </div>
+        <div class="form-note span-3" id="checkpoint-version-note">Selecione uma versão para carregar os arquivos associados a ela. Você poderá marcar ou desmarcar arquivos antes de salvar.</div>
+        <div class="field span-3">
+          <span class="field-label">Manifesto de arquivos</span>
+          <div class="checks-box">
+            <div class="checks-toolbar">
+              <input type="search" id="checkpoint-file-search" placeholder="Filtrar arquivos por nome ou caminho" aria-label="Filtrar arquivos do manifesto" autocomplete="off">
+              <span class="count" id="checkpoint-file-count">0 selecionados</span>
+            </div>
+            <div class="check-list" id="checkpoint-files-list"></div>
+          </div>
+          <span class="help">O hash de cada arquivo vem da versão (quando registrado) ou do inventário atual. Arquivos sem hash entram no manifesto como "sem hash".</span>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close-dialog>Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="checkpoint-submit">Registrar checkpoint</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="checkpoint-detail-dialog" class="dialog dialog-xl" aria-labelledby="checkpoint-detail-title">
+  <div class="dialog-form">
+    <div class="dialog-head">
+      <div>
+        <h2 id="checkpoint-detail-title">Detalhes do checkpoint</h2>
+        <p class="card-sub">Snapshot persistido no banco de dados.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="dialog-body" id="checkpoint-detail-body"></div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close-dialog>Fechar</button>
+    </div>
+  </div>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/checkpoints.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,135 @@
+====================================================================
+ JH STUDIO 1.0 — GESTÃO LOCAL DE PRODUÇÃO AUDIOVISUAL
+ Versão 1.0.0 — Windows x64 (portátil)
+====================================================================
+
+O JH Studio organiza projetos audiovisuais: inventário de arquivos,
+cenas, sequências, roteiros, versões, checkpoints, renderizações,
+validação automática, relatórios e contexto para IA. Tudo fica no seu
+computador. O aplicativo não envia dados para a internet.
+
+--------------------------------------------------------------------
+ COMO USAR (NÃO PRECISA INSTALAR NADA)
+--------------------------------------------------------------------
+1. Extraia TODO o conteúdo do arquivo ZIP para uma pasta comum.
+   Não execute o programa diretamente de dentro do ZIP.
+2. Abra a pasta extraída "JH-Studio" e dê dois cliques em:
+      JH-Studio.exe
+3. Aguarde alguns segundos. Uma janela pequena do JH Studio aparece
+   com o estado do aplicativo.
+4. O navegador padrão abre automaticamente com a interface.
+   Se ele não abrir, clique em "Abrir aplicativo" na janela.
+5. Use o JH Studio normalmente no navegador.
+6. Para encerrar corretamente, clique em "Encerrar aplicativo" na
+   janela de controle (ou feche essa janela). Não é necessário usar
+   Ctrl+C.
+
+Não é necessário instalar Python, Flask, SQLite, FFmpeg, Git, Visual
+Studio Code nem qualquer outro programa. Não são necessários
+privilégios de administrador. A primeira execução já cria o banco de
+dados e carrega um projeto demonstrativo fictício.
+
+--------------------------------------------------------------------
+ ONDE FICAM OS SEUS DADOS
+--------------------------------------------------------------------
+Os dados ficam separados da pasta do programa, em:
+
+   %LOCALAPPDATA%\JHStudio\
+
+   banco\   banco de dados SQLite (jh_studio.sqlite3)
+   config\  configurações locais e chave de sessão
+   logs\    registro técnico (jh_studio.log)
+   demo\    arquivos fictícios do projeto demonstrativo
+   temp\    reservado para arquivos temporários
+
+O aplicativo nunca sobrescreve seus projetos ao atualizar. Para
+guardar uma cópia de segurança, feche o aplicativo e copie a pasta
+inteira %LOCALAPPDATA%\JHStudio para outro local.
+Para remover o aplicativo, feche-o e apague a pasta extraída. Se
+também quiser apagar os projetos e configurações, apague a pasta
+%LOCALAPPDATA%\JHStudio (isso remove os dados e não pode ser desfeito).
+
+O banco de dados do projeto de demonstração contém apenas dados e
+arquivos inventados. Nenhum dado pessoal do autor é incluído.
+
+--------------------------------------------------------------------
+ COMO O APLICATIVO SE CONECTA
+--------------------------------------------------------------------
+O servidor local aceita conexões somente deste computador
+(127.0.0.1), nunca da rede local ou da internet. O endereço padrão é
+http://127.0.0.1:5000. Se essa porta estiver ocupada por outro
+programa, o JH Studio tenta automaticamente as portas 5001 a 5020 e
+mostra o endereço correto na janela de controle. Ele nunca encerra
+outros programas. Se o JH Studio já estiver aberto, uma nova execução
+abre a instância existente depois de confirmar a identidade do
+serviço. A porta e a identificação são verificadas, não presumidas.
+
+--------------------------------------------------------------------
+ FFPROBE (INSPEÇÃO DE MÍDIA) — OPCIONAL
+--------------------------------------------------------------------
+O FFprobe/FFmpeg NÃO acompanha esta distribuição por motivos de
+licença e tamanho (veja LICENCAS\COMPONENTES_E_LICENCAS.md). Sem ele,
+todo o fluxo principal funciona: inventário básico, cenas, versões,
+checkpoints, renderizações, validação, relatórios e contexto para IA.
+Somente a leitura de metadados de mídia (duração, resolução, codecs e
+FPS dos vídeos) fica marcada como "não verificado".
+
+Se você já tiver uma cópia licenciada do FFprobe para Windows x64 e
+quiser ativar a inspeção de mídia, coloque o arquivo em:
+
+   JH-Studio\Recursos internos\bin\ffprobe.exe
+
+e reinicie o aplicativo. A responsabilidade pelo uso e pela licença
+desse arquivo externo é de quem o adiciona. Não baixe ferramentas de
+sites não confiáveis.
+
+--------------------------------------------------------------------
+ SEGURANÇA E ASSINATURA DIGITAL
+--------------------------------------------------------------------
+Esta versão 1.0.0 é distribuída SEM assinatura digital pública
+(Authenticode). Ela não foi assinada com certificado autoassinado
+para parecer confiável. Ao baixar o ZIP pela internet, o Windows
+(SmartScreen) ou o navegador pode mostrar um aviso; isso não é uma
+garantia de que o arquivo é seguro ou inseguro. Não ignore alertas
+de segurança sem verificar a origem e o hash SHA-256.
+
+Antes de executar, confira o hash SHA-256 do ZIP e do executável
+contra o arquivo SHA256SUMS.txt que acompanha a distribuição. No
+PowerShell, na pasta do ZIP:
+
+   Get-FileHash .\JH-Studio-v1.0-Windows-x64.zip -Algorithm SHA256
+
+Depois de extrair, na pasta JH-Studio:
+
+   Get-FileHash .\JH-Studio.exe -Algorithm SHA256
+
+O hash confirma que o arquivo não mudou depois de publicado, mas NÃO
+substitui uma assinatura digital de um publicador reconhecido.
+O processo de assinatura futura está documentado em
+ESTADO_ASSINATURA_DIGITAL.md, fora do ZIP.
+
+--------------------------------------------------------------------
+ PROBLEMAS COMUNS
+--------------------------------------------------------------------
+* O navegador não abriu: clique em "Abrir aplicativo" na janela de
+  controle ou digite o endereço mostrado nela.
+* A janela mostra erro ao iniciar: confira se você pode gravar em
+  %LOCALAPPDATA% e consulte %LOCALAPPDATA%\JHStudio\logs\jh_studio.log.
+* Uma porta está ocupada: aguarde o aplicativo escolher outra porta
+  (5001 a 5020). Se todas estiverem ocupadas, feche outros programas.
+* O Windows bloqueou o arquivo: verifique a origem e o hash; use os
+  canais oficiais do Windows se acreditar que é um falso positivo.
+* O projeto demonstrativo foi removido e você quer vê-lo de novo:
+  use "Carregar demonstração" na página Projetos. Ele só é carregado
+  automaticamente na primeira execução de um banco vazio.
+
+--------------------------------------------------------------------
+ LICENÇAS
+--------------------------------------------------------------------
+Os componentes de terceiros incluídos (Python, Flask, Waitress,
+PyInstaller bootloader, Tcl/Tk e bibliotecas nativas) têm suas
+licenças e avisos na pasta LICENCAS. O código próprio do JH Studio
+ainda não tem uma licença pública definitiva escolhida pelo autor;
+consulte o autor antes de redistribuir o código-fonte.
+
+Obrigado por usar o JH Studio.

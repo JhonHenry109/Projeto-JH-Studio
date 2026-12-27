@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <p>Importe arquivos SRT, TXT ou Markdown como material de referência. O JH Studio mostra os blocos com seus tempos e permite levá-los ao formulário de cena. Nenhuma cena é criada automaticamente.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-secondary" href="{{ url_for('pages.scenes_page', project_id=active_project.id) }}"><svg class="icon" aria-hidden="true"><use href="#i-scenes"></use></svg>Ir para Cenas</a>
+  </div>
+</div>
+
+<div class="banner banner-info" role="note">
+  <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+  <div><strong>Importação é só uma referência.</strong> Use o botão "Usar como referência" em um bloco para abrir o formulário de cena com o texto e os tempos preenchidos. Você revisa e salva a cena manualmente.</div>
+</div>
+
+<section class="card" aria-labelledby="upload-title">
+  <div class="card-header">
+    <div>
+      <h2 id="upload-title">Importar material</h2>
+      <p class="card-sub">Aceita .srt, .txt e .md com até 512 KB. O arquivo é lido como texto e guardado no banco do projeto; nada é executado.</p>
+    </div>
+  </div>
+  <div class="card-body">
+    <form id="script-form" novalidate>
+      <div class="form-error" role="alert" hidden></div>
+      <div class="filters filters-end">
+        <div class="field grow">
+          <label for="script-file">Arquivo de roteiro ou legenda</label>
+          <input type="file" id="script-file" name="file" accept=".srt,.txt,.md,.markdown,text/plain,text/markdown,application/x-subrip" required>
+          <span class="help">SRT: blocos com tempos são extraídos. TXT/MD: parágrafos separados por linha em branco viram trechos de referência.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" id="script-submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Importar referência</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="script-layout section-gap">
+  <section class="card" aria-labelledby="scripts-list-title">
+    <div class="card-header with-border">
+      <div>
+        <h2 id="scripts-list-title">Materiais importados</h2>
+        <p class="card-sub" id="scripts-count">Carregando...</p>
+      </div>
+    </div>
+    <div id="scripts-loading" class="loading-state" role="status"><span class="spinner" aria-hidden="true"></span><span>Carregando...</span></div>
+    <div id="scripts-list" class="script-list"></div>
+  </section>
+
+  <section class="card" id="script-detail-card" hidden aria-labelledby="script-detail-title">
+    <div class="card-header with-border">
+      <div class="min-w-0">
+        <h2 id="script-detail-title" class="break">—</h2>
+        <p class="card-sub" id="script-detail-meta"></p>
+      </div>
+    </div>
+    <div class="card-body" id="script-detail"></div>
+  </section>
+
+  <div class="card empty-state" id="script-detail-empty">
+    <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg></span>
+    <h2>Nenhum material selecionado</h2>
+    <p>Importe um SRT, TXT ou Markdown para ver os blocos aqui. Depois use um bloco como referência para cadastrar uma cena.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scripts.js') }}" defer></script>{% endblock %}

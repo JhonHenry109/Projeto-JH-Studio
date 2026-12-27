@@ -1,0 +1,548 @@
+{
+  "data_execucao_utc": "2026-12-27T00:25:13Z",
+  "duracao_total_s": 37.96,
+  "ambiente": {
+    "Sistema": "Microsoft Windows 11 Pro",
+    "Versao": "10.0.26200",
+    "Build": "26200",
+    "RamTotalGB": 15.96,
+    "RamLivreGB": 7.46,
+    "Processador": "Intel(R) Core(TM) i5-3470 CPU @ 3.20GHz",
+    "Nucleos": 4,
+    "Logical": 4,
+    "Arquitetura": "64 bits",
+    "python_do_harness": "3.12.10",
+    "harness_elevado": false
+  },
+  "resultado": "aprovado",
+  "totais": {
+    "aprovados": 16,
+    "falhos": 0,
+    "nao_verificados": 4
+  },
+  "medicoes": {
+    "primeira_inicializacao_s": 5.73,
+    "banco_inicial": {
+      "projects": 1,
+      "scenes": 16,
+      "files": 19,
+      "versions": 3,
+      "checkpoints": 2,
+      "renders": 5,
+      "schema": 1,
+      "demo": {
+        "id": 1,
+        "name": "A Última Sessão — Documentário Demonstrativo (Fictício)",
+        "demo_key": "documental-a-ultima-sessao"
+      },
+      "validation": {
+        "status": "erro",
+        "errors": 10,
+        "warnings": 2,
+        "checks_not_verified": 1,
+        "issues_total": 12
+      }
+    },
+    "paginas_primeira_execucao": [
+      {
+        "pagina": "/",
+        "rotulo": "Visão geral",
+        "ms": 36.9,
+        "bytes": 13695
+      },
+      {
+        "pagina": "/projetos",
+        "rotulo": "Projetos",
+        "ms": 16.2,
+        "bytes": 13629
+      },
+      {
+        "pagina": "/projetos/1/cenas",
+        "rotulo": "Cenas",
+        "ms": 14.1,
+        "bytes": 17673
+      },
+      {
+        "pagina": "/projetos/1/roteiros",
+        "rotulo": "Roteiros e legendas",
+        "ms": 12.4,
+        "bytes": 11920
+      },
+      {
+        "pagina": "/projetos/1/arquivos",
+        "rotulo": "Arquivos",
+        "ms": 13.1,
+        "bytes": 15450
+      },
+      {
+        "pagina": "/projetos/1/versoes",
+        "rotulo": "Versões",
+        "ms": 13.1,
+        "bytes": 13002
+      },
+      {
+        "pagina": "/projetos/1/checkpoints",
+        "rotulo": "Checkpoints",
+        "ms": 12.8,
+        "bytes": 13951
+      },
+      {
+        "pagina": "/projetos/1/renderizacoes",
+        "rotulo": "Renderizações",
+        "ms": 13.0,
+        "bytes": 13880
+      },
+      {
+        "pagina": "/projetos/1/validacao",
+        "rotulo": "Validação",
+        "ms": 13.1,
+        "bytes": 12087
+      },
+      {
+        "pagina": "/projetos/1/relatorios",
+        "rotulo": "Relatórios e IA",
+        "ms": 12.2,
+        "bytes": 12673
+      }
+    ],
+    "navegador_empacotado": {
+      "segundos": 4.23,
+      "paginas": [
+        "cenas",
+        "visão geral",
+        "projetos"
+      ],
+      "titulo": "Projetos · JH Studio",
+      "erros_console": 0
+    },
+    "encerramento_s": 0.23,
+    "reinicio_quente_s": 1.63,
+    "desempenho": {
+      "arquivos": 41,
+      "bytes_totais": 67798266,
+      "arquivo_grande_bytes": 67108864,
+      "paginas_ms": [
+        38.2,
+        13.2,
+        16.5,
+        14.2,
+        13.5,
+        13.1,
+        12.4,
+        12.9,
+        13.1,
+        12.9
+      ],
+      "paginas_media_ms": 16.0,
+      "paginas_max_ms": 38.2,
+      "dashboard_api_ms": [
+        10.3,
+        10.7,
+        11.3,
+        11.3,
+        12.0
+      ],
+      "dashboard_api_media_ms": 11.1,
+      "ram_ociosa_working_set_mb": 58.72,
+      "ram_ociosa_privada_mb": 35.39,
+      "ram_apos_inventario_working_set_mb": 58.82,
+      "ram_apos_inventario_privada_mb": 35.39,
+      "cpu_ociosa_percentual_1_nucleo": 0.0,
+      "inventario_s": 0.177,
+      "inventario_cpu_s": 0.062,
+      "hash_s": 0.469,
+      "hash_cpu_s": 0.438,
+      "hash_mb_por_s": 137.8
+    },
+    "conflito_porta": {
+      "porta_servico_falso": 5001,
+      "porta_escolhida": 5002,
+      "inicio_s": 2.75,
+      "encerramento_s": 0.19
+    }
+  },
+  "distribuicao": {
+    "zip_nome": "JH-Studio-v1.0-Windows-x64.zip",
+    "zip_tamanho_bytes": 15731487,
+    "zip_sha256": "ab5930c999343256833e9df7b8bb964cab60933ce2e321ad094f61852625663c",
+    "zip_entradas": 1089,
+    "exe_sha256": "980aa2531e40807eb7555757b9514744555cca7b6b6257a6c6e242f116dc6884",
+    "exe_tamanho_bytes": 4386446,
+    "exe_arquitetura_pe": "x64 (0x8664)",
+    "pasta_arquivos": 1089,
+    "pasta_tamanho_bytes": 33904237,
+    "versao_pe": {
+      "FileVersion": "1.0.0",
+      "ProductVersion": "1.0.0",
+      "ProductName": "JH Studio",
+      "FileDescription": "JH Studio - Gest�o local de produ��o audiovisual",
+      "CompanyName": "JH Studio",
+      "OriginalFilename": "JH-Studio.exe"
+    },
+    "assinatura_authenticode": {
+      "Status": "NotSigned",
+      "StatusMessage": "O arquivo C:\\Users\\joaov\\AppData\\Local\\Temp\\JH Studio Testes � �\\Ambiente Isolado\\C�pia Extra�da com Espa�os e A��car\\JH-Studio\\JH-Studio.exe n�o est� assinado digitalmente. N�o � poss�vel executar este script no sistema atual. Para obter mais informa��es sobre como executar scripts e definir a pol�tica de execu��o, consulte about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170",
+      "Signatario": null
+    },
+    "health": {
+      "api": 1,
+      "aplicacao": "JH Studio",
+      "ffprobe_disponivel": false,
+      "identificador": "jh-studio",
+      "schema": 1,
+      "status": "ok",
+      "versao": "1.0.0"
+    },
+    "demo_id": 1,
+    "csrf_token_length": 43,
+    "base_teste": "C:\\Users\\joaov\\AppData\\Local\\Temp\\JH Studio Testes ç ã\\Ambiente Isolado"
+  },
+  "verificacoes": [
+    {
+      "id": "INT-01",
+      "nome": "ZIP íntegro, caminhos seguros e executável PE x64",
+      "status": "aprovado",
+      "detalhes": "ZIP íntegro com 1089 entradas; executável PE x64 com 4386446 bytes.",
+      "dados": {
+        "zip_nome": "JH-Studio-v1.0-Windows-x64.zip",
+        "zip_tamanho_bytes": 15731487,
+        "zip_sha256": "ab5930c999343256833e9df7b8bb964cab60933ce2e321ad094f61852625663c",
+        "zip_entradas": 1089,
+        "exe_sha256": "980aa2531e40807eb7555757b9514744555cca7b6b6257a6c6e242f116dc6884",
+        "exe_tamanho_bytes": 4386446,
+        "exe_arquitetura_pe": "x64 (0x8664)"
+      }
+    },
+    {
+      "id": "INT-02",
+      "nome": "Conteúdo sem dados privados, banco pessoal, credenciais ou FFmpeg/FFprobe",
+      "status": "aprovado",
+      "detalhes": "1089 arquivos, 33904237 bytes; sem banco pessoal, credenciais, caminhos particulares, FFprobe ou FFmpeg.",
+      "dados": {
+        "arquivos": 1089,
+        "bytes": 33904237
+      }
+    },
+    {
+      "id": "INT-03",
+      "nome": "SHA256SUMS e manifesto conferem; metadados PE e Authenticode",
+      "status": "aprovado",
+      "detalhes": "Hashes conferem; versão PE 1.0.0; Authenticode: NotSigned (sem signatário).",
+      "dados": {
+        "versao": {
+          "FileVersion": "1.0.0",
+          "ProductVersion": "1.0.0",
+          "ProductName": "JH Studio",
+          "FileDescription": "JH Studio - Gest�o local de produ��o audiovisual",
+          "CompanyName": "JH Studio",
+          "OriginalFilename": "JH-Studio.exe"
+        },
+        "assinatura": {
+          "Status": "NotSigned",
+          "StatusMessage": "O arquivo C:\\Users\\joaov\\AppData\\Local\\Temp\\JH Studio Testes � �\\Ambiente Isolado\\C�pia Extra�da com Espa�os e A��car\\JH-Studio\\JH-Studio.exe n�o est� assinado digitalmente. N�o � poss�vel executar este script no sistema atual. Para obter mais informa��es sobre como executar scripts e definir a pol�tica de execu��o, consulte about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170",
+          "Signatario": null
+        }
+      }
+    },
+    {
+      "id": "EXE-01",
+      "nome": "Primeira execução: servidor, identidade, versão, schema e cabeçalhos",
+      "status": "aprovado",
+      "detalhes": "Servidor pronto em 5.73s em http://127.0.0.1:5001; identidade e cabeçalhos confirmados; FFprobe ausente como esperado.",
+      "dados": {
+        "porta": 5001,
+        "inicio_s": 5.73,
+        "health": {
+          "api": 1,
+          "aplicacao": "JH Studio",
+          "ffprobe_disponivel": false,
+          "identificador": "jh-studio",
+          "schema": 1,
+          "status": "ok",
+          "versao": "1.0.0"
+        }
+      }
+    },
+    {
+      "id": "DAD-01",
+      "nome": "Layout de dados do usuário separado e demo copiada",
+      "status": "aprovado",
+      "detalhes": "banco/, config/, logs/, demo/ (18 arquivos) e temp/ criados em %LOCALAPPDATA%\\JHStudio; nada persistente na pasta do programa.",
+      "dados": {
+        "pastas": [
+          "banco",
+          "config",
+          "logs",
+          "demo",
+          "temp"
+        ]
+      }
+    },
+    {
+      "id": "DAD-02",
+      "nome": "Banco inicializado e demonstração fictícia carregada na primeira execução",
+      "status": "aprovado",
+      "detalhes": "16 cenas, 19 arquivos, 3 versões, 2 checkpoints, 5 renderizações; validação com 10 erros e 2 avisos (1 verificação de FPS não verificada sem FFprobe).",
+      "dados": {
+        "contagens": {
+          "projects": 1,
+          "scenes": 16,
+          "files": 19,
+          "versions": 3,
+          "checkpoints": 2,
+          "renders": 5,
+          "schema": 1,
+          "demo": {
+            "id": 1,
+            "name": "A Última Sessão — Documentário Demonstrativo (Fictício)",
+            "demo_key": "documental-a-ultima-sessao"
+          },
+          "validation": {
+            "status": "erro",
+            "errors": 10,
+            "warnings": 2,
+            "checks_not_verified": 1,
+            "issues_total": 12
+          }
+        }
+      }
+    },
+    {
+      "id": "UI-01",
+      "nome": "Dez páginas e recursos estáticos servidos pelo executável",
+      "status": "aprovado",
+      "detalhes": "10 páginas e recursos estáticos responderam HTTP 200; maior tempo 36.9 ms.",
+      "dados": {
+        "tempos_ms": [
+          {
+            "pagina": "/",
+            "rotulo": "Visão geral",
+            "ms": 36.9,
+            "bytes": 13695
+          },
+          {
+            "pagina": "/projetos",
+            "rotulo": "Projetos",
+            "ms": 16.2,
+            "bytes": 13629
+          },
+          {
+            "pagina": "/projetos/1/cenas",
+            "rotulo": "Cenas",
+            "ms": 14.1,
+            "bytes": 17673
+          },
+          {
+            "pagina": "/projetos/1/roteiros",
+            "rotulo": "Roteiros e legendas",
+            "ms": 12.4,
+            "bytes": 11920
+          },
+          {
+            "pagina": "/projetos/1/arquivos",
+            "rotulo": "Arquivos",
+            "ms": 13.1,
+            "bytes": 15450
+          },
+          {
+            "pagina": "/projetos/1/versoes",
+            "rotulo": "Versões",
+            "ms": 13.1,
+            "bytes": 13002
+          },
+          {
+            "pagina": "/projetos/1/checkpoints",
+            "rotulo": "Checkpoints",
+            "ms": 12.8,
+            "bytes": 13951
+          },
+          {
+            "pagina": "/projetos/1/renderizacoes",
+            "rotulo": "Renderizações",
+            "ms": 13.0,
+            "bytes": 13880
+          },
+          {
+            "pagina": "/projetos/1/validacao",
+            "rotulo": "Validação",
+            "ms": 13.1,
+            "bytes": 12087
+          },
+          {
+            "pagina": "/projetos/1/relatorios",
+            "rotulo": "Relatórios e IA",
+            "ms": 12.2,
+            "bytes": 12673
+          }
+        ]
+      }
+    },
+    {
+      "id": "SEG-01",
+      "nome": "Servidor restrito a 127.0.0.1 e executando sem privilégios administrativos",
+      "status": "aprovado",
+      "detalhes": "Somente loopback ([{'LocalAddress': '127.0.0.1', 'LocalPort': 5001}]); processo sem elevação administrativa (TokenElevation=0).",
+      "dados": {
+        "listeners": [
+          {
+            "LocalAddress": "127.0.0.1",
+            "LocalPort": 5001
+          }
+        ],
+        "elevado": false
+      }
+    },
+    {
+      "id": "SEG-02",
+      "nome": "CSRF e validação de pasta do sistema no executável",
+      "status": "aprovado",
+      "detalhes": "POST sem token bloqueado (403); pasta C:\\Windows\\System32 recusada (400); token CSRF obtido para a sessão.",
+      "dados": {
+        "csrf_token_bytes": 43
+      }
+    },
+    {
+      "id": "UI-02",
+      "nome": "Interface completa em Edge headless contra o servidor empacotado",
+      "status": "aprovado",
+      "detalhes": "Edge headless abriu cenas (16 linhas), visão geral e projetos em 4.23s, sem erros de console/CSP.",
+      "dados": {
+        "segundos": 4.23,
+        "paginas": [
+          "cenas",
+          "visão geral",
+          "projetos"
+        ],
+        "titulo": "Projetos · JH Studio",
+        "erros_console": 0
+      }
+    },
+    {
+      "id": "EXE-02",
+      "nome": "Segunda execução reutiliza a instância existente após confirmar identidade",
+      "status": "aprovado",
+      "detalhes": "Segunda execução terminou com código 0 sem criar outro servidor; a instância existente (porta 5001) foi confirmada e preservada.",
+      "dados": {
+        "codigo_saida": 0
+      }
+    },
+    {
+      "id": "EXE-03",
+      "nome": "Criação de dados, encerramento seguro pela janela e liberação de porta/trava",
+      "status": "aprovado",
+      "detalhes": "Projeto e cena criados pela API; WM_CLOSE encerrou em 0.23s com código 0, porta liberada e registro removido.",
+      "dados": {
+        "shutdown_seconds": 0.23,
+        "exit_code": 0,
+        "porta_liberada": true,
+        "registro_removido": true
+      }
+    },
+    {
+      "id": "EXE-04",
+      "nome": "Persistência após reiniciar e proteção contra recarga da demonstração",
+      "status": "aprovado",
+      "detalhes": "Reinício em 1.63s manteve projeto e cena; demo não foi duplicada e o marcador de primeira execução foi respeitado.",
+      "dados": {
+        "inicio_s": 1.63,
+        "projetos": [
+          "Projeto Persistente ç",
+          "A Última Sessão — Documentário Demonstrativo (Fictício)"
+        ],
+        "porta": 5001
+      }
+    },
+    {
+      "id": "DES-01",
+      "nome": "Medições reais de página, RAM, CPU em repouso, inventário e hash de 64 MiB",
+      "status": "aprovado",
+      "detalhes": "RAM ociosa 58.72 MB (working set); CPU ociosa 0.0%; páginas média 16.0 ms (máx 38.2 ms); inventário de 41 arquivos/64.7 MiB em 0.177s; hash SHA-256 de 64.7 MiB em 0.469s (137.8 MiB/s).",
+      "dados": {
+        "arquivos": 41,
+        "bytes_totais": 67798266,
+        "arquivo_grande_bytes": 67108864,
+        "paginas_ms": [
+          38.2,
+          13.2,
+          16.5,
+          14.2,
+          13.5,
+          13.1,
+          12.4,
+          12.9,
+          13.1,
+          12.9
+        ],
+        "paginas_media_ms": 16.0,
+        "paginas_max_ms": 38.2,
+        "dashboard_api_ms": [
+          10.3,
+          10.7,
+          11.3,
+          11.3,
+          12.0
+        ],
+        "dashboard_api_media_ms": 11.1,
+        "ram_ociosa_working_set_mb": 58.72,
+        "ram_ociosa_privada_mb": 35.39,
+        "ram_apos_inventario_working_set_mb": 58.82,
+        "ram_apos_inventario_privada_mb": 35.39,
+        "cpu_ociosa_percentual_1_nucleo": 0.0,
+        "inventario_s": 0.177,
+        "inventario_cpu_s": 0.062,
+        "hash_s": 0.469,
+        "hash_cpu_s": 0.438,
+        "hash_mb_por_s": 137.8
+      }
+    },
+    {
+      "id": "EXE-05",
+      "nome": "Encerramento seguro após uso intenso",
+      "status": "aprovado",
+      "detalhes": "Segundo encerramento seguro em 0.22s; porta e registro liberados.",
+      "dados": {
+        "shutdown_seconds": 0.22,
+        "exit_code": 0,
+        "porta_liberada": true,
+        "registro_removido": true
+      }
+    },
+    {
+      "id": "EXE-06",
+      "nome": "Conflito de porta: ignora serviço estranho, usa porta alternativa e não encerra terceiros",
+      "status": "aprovado",
+      "detalhes": "Serviço falso em 5001 e porta 5000 ocupada; JH Studio escolheu 5002, preservou o serviço falso e encerrou com segurança.",
+      "dados": {
+        "porta_servico_falso": 5001,
+        "porta_escolhida": 5002,
+        "servico_falso_preservado": true
+      }
+    },
+    {
+      "id": "AMB-01",
+      "nome": "Windows recém-instalado / máquina virtual limpa",
+      "status": "nao_verificado",
+      "detalhes": "Não havia Windows Sandbox nem VM limpa autorizada. O teste usou cópia isolada na máquina atual (Windows 11), com PATH mínimo sem Python/FFprobe e LOCALAPPDATA temporário; não é prova em Windows recém-instalado."
+    },
+    {
+      "id": "AMB-02",
+      "nome": "Execução com a rede/internet fisicamente desconectada",
+      "status": "nao_verificado",
+      "detalhes": "Não foi desligada a rede do computador do usuário. O aplicativo só abre servidor em 127.0.0.1 e não possui chamadas de rede externas no código; a abertura do navegador padrão é feita pelo sistema operacional."
+    },
+    {
+      "id": "AMB-03",
+      "nome": "Outro usuário real do Windows e Windows 10",
+      "status": "nao_verificado",
+      "detalhes": "Não foram criadas contas de usuário nem máquinas virtuais. Caminhos com espaços/acentos e perfis simulados por variáveis de ambiente foram testados; Windows 10 não foi executado."
+    },
+    {
+      "id": "AMB-04",
+      "nome": "Navegador padrão aberto visualmente na área de trabalho",
+      "status": "nao_verificado",
+      "detalhes": "Os testes automatizados usaram JH_STUDIO_NO_BROWSER=1. A chamada de abertura do navegador é registrada no log; a confirmação visual do navegador padrão é manual."
+    }
+  ],
+  "falha_fatal": null,
+  "observacao": "Os caminhos pessoais foram substituídos por marcadores (<PROJETO>, <AMBIENTE_ISOLADO>, %USERPROFILE%)."
+}

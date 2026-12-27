@@ -1,0 +1,41 @@
+# Ambiente virtual e caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Banco de dados local, segredo de sessão e arquivos privados da instância
+instance/*
+!instance/.gitkeep
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+
+# Credenciais e arquivos locais
+.env
+.env.*
+*.pem
+*.key
+
+# Ferramentas locais / editores
+.freebuff/
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Artefatos de navegador/testes
+playwright-report/
+test-results/
+capturas_tmp/
+
+# Build local (a distribuição final fica em DISTRIBUICAO/)
+build/

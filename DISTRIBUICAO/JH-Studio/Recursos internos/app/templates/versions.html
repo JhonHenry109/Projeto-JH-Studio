@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <p>Registre marcos do projeto com descrição das alterações e arquivos associados. Cada versão guarda os hashes que já existiam no momento do registro. Versões não copiam arquivos e não podem ser sobrescritas.</p>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-primary" type="button" id="btn-new-version"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Nova versão</button>
+  </div>
+</div>
+
+<div class="banner banner-info" role="note">
+  <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+  <div><strong>Hashe primeiro, registre depois.</strong> Se um arquivo ainda não tem SHA-256 no inventário, ele entra na versão sem hash. Para fixar hashes, use "Registrar hash" em <a href="{{ url_for('pages.files_page', project_id=active_project.id) }}">Arquivos</a> antes de criar a versão.</div>
+</div>
+
+<div id="versions-loading" class="loading-state" role="status"><span class="spinner" aria-hidden="true"></span><span>Carregando versões...</span></div>
+<div id="versions-empty" class="card empty-state" hidden></div>
+<div id="versions-list" hidden></div>
+
+<dialog id="version-dialog" class="dialog dialog-lg" aria-labelledby="version-dialog-title">
+  <form id="version-form" class="dialog-form" novalidate>
+    <div class="dialog-head">
+      <div>
+        <h2 id="version-dialog-title">Nova versão</h2>
+        <p class="card-sub">O nome da versão é único no projeto. Para mudar arquivos depois, crie uma nova versão.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-error" role="alert" hidden></div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="version-name">Nome da versão <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="version-name" maxlength="60" required autocomplete="off" placeholder="Ex.: v0.4 — Capítulo 2 montado">
+        </div>
+        <div class="field">
+          <label for="version-date">Data</label>
+          <input type="date" id="version-date">
+        </div>
+        <div class="field">
+          <label for="version-status">Estado</label>
+          <select id="version-status">
+            <option value="rascunho">Rascunho</option>
+            <option value="em_revisao">Em revisão</option>
+            <option value="aprovada">Aprovada</option>
+            <option value="publicada">Publicada</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="version-description">Descrição</label>
+          <textarea id="version-description" maxlength="2000" placeholder="O que esta versão representa?"></textarea>
+        </div>
+        <div class="field span-2">
+          <label for="version-changes">Alterações desta versão</label>
+          <textarea id="version-changes" maxlength="4000" placeholder="Liste o que mudou em relação à versão anterior."></textarea>
+        </div>
+        <div class="field span-2">
+          <label for="version-notes">Observações</label>
+          <textarea id="version-notes" maxlength="4000" placeholder="Pendências, decisões ou contexto."></textarea>
+        </div>
+        <div class="field span-3">
+          <span class="field-label">Arquivos associados e hashes registrados</span>
+          <div class="checks-box">
+            <div class="checks-toolbar">
+              <input type="search" id="version-file-search" placeholder="Filtrar arquivos por nome ou caminho" aria-label="Filtrar arquivos" autocomplete="off">
+              <span class="count" id="version-file-count">0 selecionados</span>
+            </div>
+            <div class="check-list" id="version-files-list"></div>
+          </div>
+          <span class="help">O hash de cada arquivo é copiado do inventário para a versão no momento em que você salva.</span>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-secondary" data-close-dialog>Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="version-submit">Registrar versão</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/versions.js') }}" defer></script>{% endblock %}

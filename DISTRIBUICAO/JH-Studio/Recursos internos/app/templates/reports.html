@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <p>Gere relatórios em Markdown e JSON, além de um contexto organizado e copiável para agentes de IA. Todo o conteúdo vem do banco SQLite do projeto e funciona sem internet ou APIs externas.</p>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-primary" type="button" id="btn-generate-context"><svg class="icon" aria-hidden="true"><use href="#i-report"></use></svg>GERAR CONTEXTO PARA IA</button>
+  </div>
+</div>
+
+<div class="banner banner-info" role="note">
+  <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+  <div><strong>Nada é enviado automaticamente.</strong> O JH Studio não chama modelos de linguagem nem serviços externos. O botão "Gerar contexto para IA" apenas monta um texto local; você decide se copia e para onde leva.</div>
+</div>
+
+<section class="card" aria-label="Opções do relatório">
+  <div class="report-controls">
+    <div class="tabs" role="tablist" aria-label="Formato do relatório">
+      <button class="tab-btn" type="button" role="tab" data-format="md" aria-selected="true">Markdown</button>
+      <button class="tab-btn" type="button" role="tab" data-format="json" aria-selected="false">JSON</button>
+      <button class="tab-btn" type="button" role="tab" data-format="context" aria-selected="false">Contexto para IA</button>
+    </div>
+    <label class="checkbox-line" for="include-paths">
+      <input type="checkbox" id="include-paths">
+      <span>Incluir o caminho local absoluto da pasta do projeto</span>
+    </label>
+  </div>
+  <div class="card-body pt-0">
+    <p class="small muted m-0">Por padrão, o caminho absoluto da pasta é omitido. Os caminhos relativos dos arquivos continuam porque fazem parte dos dados do projeto. O JH Studio não armazena senhas, credenciais ou chaves de API.</p>
+  </div>
+</section>
+
+<section class="card section-gap" id="report-card" aria-labelledby="report-preview-title">
+  <div class="report-preview-head">
+    <div class="min-w-0">
+      <h2 id="report-preview-title" class="break">Prévia do relatório</h2>
+      <p class="card-sub" id="report-meta">Carregando...</p>
+    </div>
+    <div class="card-actions">
+      <button class="btn btn-secondary btn-sm" type="button" id="btn-refresh"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>Atualizar prévia</button>
+      <button class="btn btn-secondary btn-sm" type="button" id="btn-copy" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"></use></svg><span id="btn-copy-label">Copiar</span></button>
+      <button class="btn btn-primary btn-sm" type="button" id="btn-download" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg>Baixar arquivo</button>
+    </div>
+  </div>
+  <div id="report-error" class="banner banner-danger report-error" hidden role="alert"></div>
+  <div id="report-loading" class="loading-state" role="status"><span class="spinner" aria-hidden="true"></span><span>Gerando relatório a partir do banco...</span></div>
+  <pre class="report-preview" id="report-preview" tabindex="0" aria-label="Conteúdo do relatório gerado" hidden></pre>
+</section>
+
+<div class="card section-gap">
+  <div class="card-body">
+    <h2 class="mb-8">O que o contexto para IA informa</h2>
+    <p class="small muted mb-10">O texto é montado exclusivamente com dados registrados. Se um dado não existe, ele aparece como não informado ou não disponível; nada é inventado.</p>
+    <ul class="details-list">
+      <li>Qual projeto está sendo desenvolvido, objetivos e estado atual.</li>
+      <li>Cenas concluídas e tarefas pendentes por estado.</li>
+      <li>Problemas identificados na última validação, com evidência e ação sugerida.</li>
+      <li>Última versão, checkpoint mais recente e arquivos pertinentes.</li>
+      <li>Próxima ação sugerida, calculada por regras determinísticas.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/reports.js') }}" defer></script>{% endblock %}

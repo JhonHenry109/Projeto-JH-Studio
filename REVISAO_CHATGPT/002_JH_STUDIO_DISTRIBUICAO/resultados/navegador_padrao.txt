@@ -1,0 +1,14 @@
+VERIFICAÇÃO REAL DE ABERTURA DO NAVEGADOR PADRÃO
+Ambiente: cópia extraída do ZIP em pasta com espaços/acentos; LOCALAPPDATA, APPDATA, USERPROFILE e TEMP temporários; JH_STUDIO_NO_BROWSER ausente.
+Processos brave.exe antes do teste: 21
+Tempo até o servidor ficar pronto: 6.7s (porta 5001)
+Processo do navegador aberto automaticamente pelo shell do Windows: PID 18292 (brave)
+Linha de comando do processo: "%USERPROFILE%\AppData\Local\BraveSoftware\Brave-Browser\Application\brave.exe" --single-argument http://127.0.0.1:5001/
+Título da janela do navegador: Visão geral · JH Studio - Brave
+SHA-256 do JH-Studio.exe testado: 980aa2531e40807eb7555757b9514744555cca7b6b6257a6c6e242f116dc6884
+Linhas do log do JH Studio sobre o navegador:
+2026-12-26 21:24:48,061 INFO jh_studio.launcher: Iniciando JH Studio 1.0.0 (empacotado=True, dados=<AMBIENTE_ISOLADO>\LocalAppData ç\JHStudio).
+2026-12-26 21:24:52,395 INFO jh_studio.launcher: Abertura do navegador padrão solicitada: ok.
+Código de saída do JH Studio após fechamento pela janela: 0
+O navegador foi fechado pelo teste usando CloseMainWindow no processo identificado pela URL. Os processos Brave do usuário não foram tocados.
+Resultado: o shell do Windows abriu o navegador padrão com a URL local do JH Studio. O conteúdo visual da página no navegador não foi inspecionado por este teste (a interface foi validada em Edge headless no teste principal).

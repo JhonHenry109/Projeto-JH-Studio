@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head-text">
+    <p>Cadastre cenas, acompanhe estados, associe arquivos do inventário e configure quais sequências exigem cobertura contínua. Pausas em sequências sem cobertura contínua não geram alertas.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-secondary" href="{{ url_for('pages.scripts_page', project_id=active_project.id) }}"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>Importar roteiro ou SRT</a>
+    <button class="btn btn-primary" type="button" id="btn-new-scene"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Nova cena</button>
+  </div>
+</div>
+
+<section class="card card-body" aria-label="Filtros de cenas">
+  <div class="filters">
+    <div class="field grow">
+      <label for="filter-q">Pesquisar</label>
+      <input type="search" id="filter-q" placeholder="Código, título ou trecho narrativo" autocomplete="off">
+    </div>
+    <div class="field narrow">
+      <label for="filter-status">Estado</label>
+      <select id="filter-status">
+        <option value="">Todos</option>
+        <option value="planejada">Planejada</option>
+        <option value="em_producao">Em produção</option>
+        <option value="em_revisao">Em revisão</option>
+        <option value="concluida">Concluída</option>
+        <option value="bloqueada">Bloqueada</option>
+      </select>
+    </div>
+    <div class="field narrow">
+      <label for="filter-chapter">Capítulo</label>
+      <select id="filter-chapter"><option value="">Todos</option></select>
+    </div>
+    <div class="field narrow">
+      <label for="filter-sort">Ordenar por</label>
+      <select id="filter-sort">
+        <option value="start">Início</option>
+        <option value="code">Código</option>
+        <option value="title">Título</option>
+        <option value="chapter">Capítulo</option>
+        <option value="end">Fim</option>
+        <option value="status">Estado</option>
+        <option value="updated">Atualização</option>
+      </select>
+    </div>
+    <div class="field narrow order-direction">
+      <label for="filter-order">Direção</label>
+      <select id="filter-order">
+        <option value="asc">Crescente</option>
+        <option value="desc">Decrescente</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" type="button" id="btn-clear-filters">Limpar</button>
+  </div>
+  <p class="small muted scenes-summary" id="scenes-summary" aria-live="polite"></p>
+</section>
+
+<div id="scenes-loading" class="card loading-state section-gap" role="status">
+  <span class="spinner" aria-hidden="true"></span>
+  <span>Carregando cenas...</span>
+</div>
+<div id="scenes-empty" class="card empty-state section-gap" hidden></div>
+
+<div class="card section-gap" id="scenes-table-card" hidden>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Código</th>
+          <th scope="col">Cena</th>
+          <th scope="col">Capítulo</th>
+          <th scope="col">Intervalo</th>
+          <th scope="col">Duração</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Arquivos</th>
+          <th scope="col" class="text-right">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="scenes-tbody"></tbody>
+    </table>
+  </div>
+  <div class="table-footer" id="scenes-footer"></div>
+</div>
+
+<section class="card section-gap" aria-labelledby="sequences-title">
+  <div class="card-header with-border">
+    <div>
+      <h2 id="sequences-title">Cobertura das sequências</h2>
+      <p class="card-sub">Sobreposições e lacunas só são avaliadas em sequências com cobertura contínua. Marque "Permitir sobreposições" apenas quando a sobreposição for intencional.</p>
+    </div>
+    <div class="card-actions">
+      <button class="btn btn-secondary btn-sm" type="button" id="btn-save-sequences"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>Salvar cobertura</button>
+    </div>
+  </div>
+  <div class="card-body" id="sequences-list"></div>
+</section>
+
+<dialog id="scene-dialog" class="dialog dialog-xl" aria-labelledby="scene-dialog-title">
+  <form id="scene-form" class="dialog-form" novalidate>
+    <div class="dialog-head">
+      <div>
+        <h2 id="scene-dialog-title">Nova cena</h2>
+        <p class="card-sub">A duração é calculada pelo fim menos o início. Os tempos são gravados em segundos.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-error" role="alert" hidden></div>
+      <input type="hidden" id="scene-id">
+      <div class="form-grid">
+        <div class="field">
+          <label for="scene-code">Identificador <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="scene-code" maxlength="20" required autocomplete="off" placeholder="Ex.: C01">
+          <span class="help">Letras, números, hífen ou sublinhado. Único dentro do projeto.</span>
+        </div>
+        <div class="field">
+          <label for="scene-status">Estado</label>
+          <select id="scene-status">
+            <option value="planejada">Planejada</option>
+            <option value="em_producao">Em produção</option>
+            <option value="em_revisao">Em revisão</option>
+            <option value="concluida">Concluída</option>
+            <option value="bloqueada">Bloqueada</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="scene-title">Título <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="scene-title" maxlength="160" required autocomplete="off" placeholder="Ex.: O sótão">
+        </div>
+        <div class="field">
+          <label for="scene-chapter">Capítulo / sequência</label>
+          <input type="text" id="scene-chapter" maxlength="120" list="chapter-options" autocomplete="off" placeholder="Ex.: Capítulo 1 — A Descoberta">
+          <datalist id="chapter-options"></datalist>
+          <span class="help">Capítulos novos criam uma sequência sem cobertura contínua por padrão.</span>
+        </div>
+        <div class="field">
+          <label for="scene-technique">Técnica audiovisual</label>
+          <input type="text" id="scene-technique" maxlength="160" autocomplete="off" placeholder="Ex.: Animação 2D, motion design, filmagem">
+        </div>
+        <div class="field">
+          <label for="scene-start">Início (segundos) <span class="req" aria-hidden="true">*</span></label>
+          <input type="number" id="scene-start" min="0" step="0.001" inputmode="decimal" required placeholder="Ex.: 0">
+        </div>
+        <div class="field">
+          <label for="scene-end">Fim (segundos) <span class="req" aria-hidden="true">*</span></label>
+          <input type="number" id="scene-end" min="0" step="0.001" inputmode="decimal" required placeholder="Ex.: 60">
+        </div>
+        <div class="span-2 form-note" id="scene-duration-preview" aria-live="polite">Informe início e fim para ver a duração calculada.</div>
+        <div class="field span-2">
+          <label for="scene-description">Descrição</label>
+          <textarea id="scene-description" maxlength="4000" placeholder="O que acontece nesta cena?"></textarea>
+        </div>
+        <div class="field span-2">
+          <label for="scene-excerpt">Trecho narrativo</label>
+          <textarea id="scene-excerpt" maxlength="20000" placeholder="Texto, narração, diálogo ou referência importada."></textarea>
+        </div>
+        <div class="field span-2">
+          <label for="scene-notes">Observações</label>
+          <textarea id="scene-notes" maxlength="4000" placeholder="Pendências, decisões ou alertas intencionais."></textarea>
+        </div>
+        <div class="span-3 field">
+          <span class="field-label">Arquivos associados do inventário</span>
+          <div class="checks-box">
+            <div class="checks-toolbar">
+              <input type="search" id="scene-file-search" placeholder="Filtrar arquivos por nome ou caminho" aria-label="Filtrar arquivos" autocomplete="off">
+              <span class="count" id="scene-file-count">0 selecionados</span>
+            </div>
+            <div class="check-list" id="scene-files-list"></div>
+          </div>
+          <span class="help">Somente arquivos já inventariados neste projeto. Para adicionar novos, atualize o inventário em Arquivos.</span>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-danger foot-left" type="button" id="scene-delete-btn" hidden><svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"></use></svg>Excluir cena</button>
+      <button type="button" class="btn btn-secondary" data-close-dialog>Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="scene-submit">Salvar cena</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scenes.js') }}" defer></script>{% endblock %}
