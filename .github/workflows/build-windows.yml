@@ -46,11 +46,11 @@ jobs:
       - name: Publicar artefatos do build (não é release)
         uses: actions/upload-artifact@v4
         with:
-          name: JH-Studio-v1.0-Windows-x64-build
+          name: JH-Studio-v1.1.0-Windows-x64-build
           if-no-files-found: error
           retention-days: 14
           path: |
-            DISTRIBUICAO/JH-Studio-v1.0-Windows-x64.zip
+            DISTRIBUICAO/JH-Studio-v1.1.0-Windows-x64.zip
             DISTRIBUICAO/SHA256SUMS.txt
             DISTRIBUICAO/manifesto_distribuicao.json
             DISTRIBUICAO/INFORMACOES_DA_VERSAO.txt
