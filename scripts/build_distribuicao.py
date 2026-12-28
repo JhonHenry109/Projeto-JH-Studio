@@ -6,7 +6,7 @@ Uso (ambiente de build):
 Pré-requisitos: .venv com requirements-build.txt instalado.
 Gera:
     DISTRIBUICAO/JH-Studio/                       (one-folder PyInstaller + LEIA-ME + LICENCAS)
-    DISTRIBUICAO/JH-Studio-v1.0-Windows-x64.zip
+    DISTRIBUICAO/JH-Studio-v1.1.0-Windows-x64.zip
     DISTRIBUICAO/manifesto_distribuicao.json
     DISTRIBUICAO/SHA256SUMS.txt
 
@@ -32,7 +32,7 @@ if str(ROOT) not in sys.path:
 
 from app import APP_VERSION  # noqa: E402
 
-VERSION_LABEL = "v1.0"
+VERSION_LABEL = "v1.1.0"
 ZIP_NAME = f"JH-Studio-{VERSION_LABEL}-Windows-x64.zip"
 DIST_DIR = ROOT / "DISTRIBUICAO"
 BUILD_DIR = ROOT / "build"

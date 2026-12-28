@@ -10,7 +10,7 @@ from flask import Flask, jsonify, render_template, request
 from .database import close_db, init_db
 from .errors import AppError
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 APP_IDENTIFIER = "jh-studio"
 
 

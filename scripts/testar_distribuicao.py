@@ -40,7 +40,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ZIP = ROOT / "DISTRIBUICAO" / "JH-Studio-v1.0-Windows-x64.zip"
+DEFAULT_ZIP = ROOT / "DISTRIBUICAO" / "JH-Studio-v1.1.0-Windows-x64.zip"
 EVIDENCE_DIR = ROOT / "REVISAO_CHATGPT" / "002_JH_STUDIO_DISTRIBUICAO"
 RESULT_DIR = EVIDENCE_DIR / "resultados"
 LOG_DIR = RESULT_DIR / "logs"
@@ -374,6 +374,12 @@ class PackagedApp:
         if not self.proc:
             raise RuntimeError("Processo não iniciado.")
         started = time.perf_counter()
+        # A janela WebView2 fica pronta logo depois do servidor local.
+        deadline = time.monotonic() + timeout
+        while not any(w[1] == "JH Studio" for w in find_process_windows(self.proc.pid)):
+            if self.proc.poll() is not None or time.monotonic() > deadline:
+                break
+            time.sleep(.15)
         windows = find_process_windows(self.proc.pid)
         hwnd = request_close_window(self.proc.pid)
         if not hwnd:
@@ -688,7 +694,7 @@ class Harness:
                 {"JH_TEST_PATH": str(bundle_dir / "JH-Studio.exe")},
             )
             version = json.loads(version_output)
-            if not str(version.get("FileVersion", "")).startswith("1.0.0"):
+            if not str(version.get("FileVersion", "")).startswith("1.1.0"):
                 raise AssertionError(f"Versão PE inesperada: {version}")
             signature_output = run_powershell(
                 "$s=Get-AuthenticodeSignature -LiteralPath $env:JH_TEST_PATH;"
@@ -723,7 +729,7 @@ class Harness:
                         raise AssertionError(f"Health inválido: {health['status']}")
                     if payload.get("aplicacao") != "JH Studio" or payload.get("identificador") != "jh-studio" or payload.get("status") != "ok":
                         raise AssertionError(f"Identidade inesperada: {payload}")
-                    if payload.get("versao") != "1.0.0" or payload.get("schema") != 1 or payload.get("api") != 1:
+                    if payload.get("versao") != "1.1.0" or payload.get("schema") != 1 or payload.get("api") != 1:
                         raise AssertionError(f"Versão/schema inesperados: {payload}")
                     if payload.get("ffprobe_disponivel") is not False:
                         raise AssertionError("FFprobe não deveria estar disponível no PATH mínimo.")
@@ -1144,7 +1150,7 @@ class Harness:
         json_text = sanitize(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", self.replacements)
         (RESULT_DIR / "testes_distribuicao.json").write_text(json_text, encoding="utf-8")
         lines = [
-            "TESTES DA DISTRIBUIÇÃO PORTÁTIL — JH STUDIO 1.0.0",
+            "TESTES DA DISTRIBUIÇÃO PORTÁTIL — JH STUDIO 1.1.0",
             f"Execução (UTC): {self.started_at}",
             f"Duração total: {duration}s",
             f"Resultado: {summary['resultado'].upper()}",

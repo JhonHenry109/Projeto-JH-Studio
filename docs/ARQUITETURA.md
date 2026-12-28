@@ -174,3 +174,7 @@ A arquitetura interna da aplicação (Flask, serviços, repositórios, SQLite, t
 - **Desenvolvimento x produção:** `run.py`, `setup.bat` e `iniciar.bat` continuam para desenvolvimento e usam `instance/`; o executável portátil usa `%LOCALAPPDATA%\JHStudio` e não depende do `.venv`.
 - Documentação operacional: `docs/BUILD_E_DISTRIBUICAO.md` e os relatórios em `DISTRIBUICAO/`.
 
+
+## Revisão desktop
+
+O executável abre em janela própria com pywebview e o runtime WebView2 do Windows. Esta edição substitui a antiga janela Tk e a abertura automática do navegador. O serviço e os dados continuam locais. O runtime do Windows deve estar presente. Ctrl+K abre a busca de seções. As medições e hashes da versão anterior permanecem históricos. Confira os valores atuais em DISTRIBUICAO/SHA256SUMS.txt.

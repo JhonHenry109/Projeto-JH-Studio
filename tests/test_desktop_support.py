@@ -70,7 +70,7 @@ def _health_server(payload=None, status_code=200, raw_body=None, delay=0.0):
 
 
 def _jh_payload():
-    return {"status": "ok", "aplicacao": "JH Studio", "identificador": "jh-studio", "versao": "1.0.0"}
+    return {"status": "ok", "aplicacao": "JH Studio", "identificador": "jh-studio", "versao": "1.1.0"}
 
 
 def test_resolve_data_dir_uses_localappdata_and_override(tmp_path):
@@ -110,7 +110,7 @@ def test_registry_roundtrip_and_existing_instance_only_after_identity(tmp_path):
     ensure_data_layout(data_dir)
     assert read_registry(data_dir) is None
     with _health_server(_jh_payload()) as port:
-        record = write_registry(data_dir, port, "1.0.0")
+        record = write_registry(data_dir, port, "1.1.0")
         assert record["port"] == port
         assert read_registry(data_dir)["url"] == f"http://127.0.0.1:{port}"
         assert find_existing_url(data_dir, ports=(port,)) == f"http://127.0.0.1:{port}"
@@ -118,7 +118,7 @@ def test_registry_roundtrip_and_existing_instance_only_after_identity(tmp_path):
         assert read_registry(data_dir) is None
     # Um registro apontando para um serviço que não é o JH Studio não é reutilizado.
     with _health_server({"status": "ok", "aplicacao": "Outro"}) as port:
-        write_registry(data_dir, port, "1.0.0")
+        write_registry(data_dir, port, "1.1.0")
         assert find_existing_url(data_dir, ports=(port,)) is None
     remove_registry(data_dir)
 
@@ -155,5 +155,5 @@ def test_health_endpoint_exposes_version_and_identifier(client):
     response = client.get("/api/health")
     data = response.get_json()
     assert data["identificador"] == "jh-studio"
-    assert data["versao"] == "1.0.0"
+    assert data["versao"] == "1.1.0"
     assert data["api"] == 1

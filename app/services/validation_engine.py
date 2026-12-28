@@ -491,7 +491,7 @@ def validate_project(db, project_id: int) -> dict:
         status = "erro"
     elif warnings:
         status = "aviso"
-    elif verified_checks == 0:
+    elif verified_checks == 0 or not (files or scenes or checkpoints_exist):
         status = "nao_verificado"
     else:
         status = "aprovado"

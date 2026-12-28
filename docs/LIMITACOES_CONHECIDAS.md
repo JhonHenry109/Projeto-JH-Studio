@@ -109,3 +109,7 @@ Este documento lista o que o MVP 001 **não** faz ou faz com limites claros. As 
 - **Licença do código próprio pendente:** não há `LICENSE` próprio; a decisão é de João Victor. O repositório local não tem Git nem remoto; o workflow `.github/workflows/build-windows.yml` foi criado, mas não executado no GitHub.
 - **Limitações herdadas da aplicação:** monousuário, sem autenticação, servidor local apenas em loopback; jobs em memória; checkpoints não são backup; sem renderização automática; FPS inteiro; sem restauração destrutiva.
 
+
+## Revisão desktop
+
+O executável abre em janela própria com pywebview e o runtime WebView2 do Windows. Esta edição substitui a antiga janela Tk e a abertura automática do navegador. O serviço e os dados continuam locais. O runtime do Windows deve estar presente. Ctrl+K abre a busca de seções. As medições e hashes da versão anterior permanecem históricos. Confira os valores atuais em DISTRIBUICAO/SHA256SUMS.txt.

@@ -86,3 +86,7 @@ João Victor. Não há `LICENSE` na raiz do projeto nesta missão. Até que o
 autor escolha uma licença (por exemplo MIT, Apache 2.0 ou GPL), o código
 próprio permanece sem licença pública definitiva, e essa escolha é
 pré-requisito para a assinatura gratuita pela SignPath Foundation.
+
+## Janela desktop
+
+A janela usa pywebview 6.2.1 com pythonnet e o Microsoft Edge WebView2 Runtime instalado no Windows. O motor do sistema não é distribuído no ZIP.

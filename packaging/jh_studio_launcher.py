@@ -1,10 +1,4 @@
-"""Iniciador desktop do JH Studio (usado pelo executável empacotado).
-
-Fluxo: localiza recursos internos, prepara a pasta de dados do usuário, cria ou
-migra o banco, carrega a demonstração na primeira execução, inicia o servidor
-local com Waitress em 127.0.0.1, confirma /api/health, abre o navegador padrão
-e mantém uma janela de controle com "Abrir aplicativo" e "Encerrar aplicativo".
-"""
+"""Executa o Studio em janela própria com serviços locais."""
 from __future__ import annotations
 
 import json
@@ -30,10 +24,8 @@ from app.database import get_db  # noqa: E402
 from app.desktop_support import (  # noqa: E402
     PORT_RANGE,
     InstanceLock,
-    browser_disabled,
     ensure_data_layout,
     find_existing_url,
-    open_browser,
     port_available,
     probe_jh_studio,
     remove_registry,
@@ -246,14 +238,7 @@ class ServerController:
             self.url = url
             write_registry(self.data_dir, port, APP_VERSION)
             LOGGER.info("JH Studio disponível em %s (porta %s).", url, port)
-            browser_state = "disabled"
-            if browser_disabled():
-                LOGGER.info("Abertura automática do navegador desativada por %s.", "JH_STUDIO_NO_BROWSER")
-            else:
-                opened = open_browser(url)
-                LOGGER.info("Abertura do navegador padrão solicitada: %s.", "ok" if opened else "falhou")
-                browser_state = "ok" if opened else "failed"
-            self._emit("ready", {"url": url, "port": port, "browser": browser_state})
+            self._emit("ready", {"url": url, "port": port})
         except ExistingInstance as exc:
             LOGGER.info("Instância existente detectada na porta %s.", exc.port)
             self._emit("existing", {"url": f"http://127.0.0.1:{exc.port}"})
@@ -282,288 +267,10 @@ class ServerController:
         self.close_server()
 
 
-class ControlWindow:
-    """Janela Tk leve com estado, botão Abrir aplicativo e botão Encerrar aplicativo."""
-
-    BG = "#0f141a"
-    PANEL = "#161b22"
-    TEXT = "#e6edf3"
-    MUTED = "#8b949e"
-    ACCENT = "#5b8def"
-    ACCENT_ACTIVE = "#7aa5f5"
-    DANGER = "#f85149"
-    OK = "#3fb950"
-
-    def __init__(self, root, app, data_dir: Path, lock: InstanceLock, events: queue.Queue, log_path: Path):
-        import tkinter as tk
-
-        self.tk = tk
-        self.root = root
-        self.data_dir = data_dir
-        self.lock = lock
-        self.events = events
-        self.log_path = log_path
-        self.controller = ServerController(app, data_dir, lock, events)
-        self.url: str | None = None
-        self._closing = False
-        self._window_x = 0
-        self._window_y = 0
-
-        root.title(WINDOW_TITLE)
-        root.configure(bg=self.BG)
-        root.resizable(False, False)
-        root.protocol("WM_DELETE_WINDOW", self.begin_shutdown)
-        root.report_callback_exception = self._tk_exception
-        self._center(540, 460)
-
-        icon = resource_path("recursos", "jh_studio.ico")
-        if icon.is_file():
-            try:
-                root.iconbitmap(default=str(icon))
-            except Exception:
-                LOGGER.debug("Não foi possível aplicar o ícone da janela.", exc_info=True)
-
-        panel = tk.Frame(root, bg=self.BG, padx=26, pady=22)
-        panel.pack(fill="both", expand=True)
-
-        tk.Label(panel, text="JH Studio", font=("Segoe UI", 22, "bold"), bg=self.BG, fg=self.TEXT, anchor="w").pack(fill="x")
-        tk.Label(
-            panel,
-            text="Gestão local de produção audiovisual",
-            font=("Segoe UI", 10),
-            bg=self.BG,
-            fg=self.MUTED,
-            anchor="w",
-        ).pack(fill="x", pady=(0, 14))
-
-        self.status_label = tk.Label(
-            panel,
-            text="Iniciando o JH Studio...",
-            font=("Segoe UI", 11, "bold"),
-            bg=self.BG,
-            fg=self.ACCENT,
-            anchor="w",
-            justify="left",
-            wraplength=480,
-        )
-        self.status_label.pack(fill="x")
-
-        self.detail_label = tk.Label(
-            panel,
-            text="Aguarde enquanto o banco de dados e o servidor local são preparados.",
-            font=("Segoe UI", 9),
-            bg=self.BG,
-            fg=self.MUTED,
-            anchor="w",
-            justify="left",
-            wraplength=480,
-        )
-        self.detail_label.pack(fill="x", pady=(4, 16))
-
-        buttons = tk.Frame(panel, bg=self.BG)
-        buttons.pack(fill="x")
-        self.open_button = tk.Button(
-            buttons,
-            text="Abrir aplicativo",
-            command=self.open_app,
-            state="disabled",
-            font=("Segoe UI", 10, "bold"),
-            bg=self.ACCENT,
-            fg="#ffffff",
-            activebackground=self.ACCENT_ACTIVE,
-            activeforeground="#ffffff",
-            disabledforeground="#c9d1d9",
-            relief="flat",
-            bd=0,
-            padx=18,
-            pady=9,
-            cursor="hand2",
-        )
-        self.open_button.pack(side="left")
-        self.close_button = tk.Button(
-            buttons,
-            text="Encerrar aplicativo",
-            command=self.begin_shutdown,
-            font=("Segoe UI", 10),
-            bg="#30363d",
-            fg=self.TEXT,
-            activebackground="#484f58",
-            activeforeground=self.TEXT,
-            relief="flat",
-            bd=0,
-            padx=18,
-            pady=9,
-            cursor="hand2",
-        )
-        self.close_button.pack(side="left", padx=(10, 0))
-
-        footer = (
-            "Os dados ficam em %LOCALAPPDATA%\\JHStudio. "
-            "O servidor aceita conexões apenas deste computador."
-        )
-        tk.Label(
-            panel,
-            text=footer,
-            font=("Segoe UI", 8),
-            bg=self.BG,
-            fg=self.MUTED,
-            anchor="w",
-            justify="left",
-            wraplength=480,
-        ).pack(side="bottom", fill="x", pady=(18, 0))
-        self.panel = panel
-        self.root.after_idle(self._fit_window)
-
-    def _center(self, width: int, height: int) -> None:
-        self.root.update_idletasks()
-        screen_w = self.root.winfo_screenwidth()
-        screen_h = self.root.winfo_screenheight()
-        self._window_x = max(0, (screen_w - width) // 2)
-        self._window_y = max(0, (screen_h - height) // 3)
-        self.root.geometry(f"{width}x{height}+{self._window_x}+{self._window_y}")
-
-    def _fit_window(self) -> None:
-        """Ajusta a altura para todo o conteúdo ficar visível, mesmo com textos longos."""
-        try:
-            if not self.root.winfo_exists():
-                return
-            self.root.update_idletasks()
-            required_h = max(460, self.panel.winfo_reqheight())
-            self.root.geometry(f"540x{required_h}+{self._window_x}+{self._window_y}")
-        except Exception:
-            LOGGER.debug("Não foi possível ajustar a janela de controle.", exc_info=True)
-
-    def _tk_exception(self, exc_type, exc_value, exc_tb) -> None:
-        LOGGER.error("Erro na janela de controle: %s", "".join(traceback.format_exception(exc_type, exc_value, exc_tb)))
-        try:
-            from tkinter import messagebox
-
-            messagebox.showerror(WINDOW_TITLE, "Ocorreu um erro na janela de controle. Consulte o log do aplicativo.", parent=self.root)
-        except Exception:
-            pass
-
-    def start(self) -> None:
-        self.controller.start()
-        self.root.after(100, self._poll)
-
-    def _poll(self) -> None:
-        if self._closing and self.root.winfo_exists() == 0:
-            return
-        try:
-            while True:
-                kind, payload = self.events.get_nowait()
-                self._handle(kind, payload)
-        except queue.Empty:
-            pass
-        if not self._closing:
-            self.root.after(100, self._poll)
-
-    def _handle(self, kind: str, payload) -> None:
-        if kind == "status":
-            self.status_label.config(text=str(payload), fg=self.ACCENT)
-            self.detail_label.config(text="Aguarde. Isso leva apenas alguns segundos.")
-            self.root.after_idle(self._fit_window)
-        elif kind == "ready":
-            self.url = payload["url"]
-            self.status_label.config(text="Disponível", fg=self.OK)
-            browser_state = payload.get("browser", "ok")
-            if browser_state == "disabled":
-                browser_text = "Abertura automática do navegador desativada."
-            elif browser_state == "failed":
-                browser_text = "Se o navegador não abrir, clique em “Abrir aplicativo”."
-            else:
-                browser_text = "O navegador padrão foi aberto automaticamente."
-            self.detail_label.config(text=f"Endereço local: {self.url}\n{browser_text}")
-            self.open_button.config(state="normal")
-            self.root.after_idle(self._fit_window)
-        elif kind == "existing":
-            self.url = payload["url"]
-            LOGGER.info("Outra instância do JH Studio foi confirmada em %s; abrindo-a.", self.url)
-            if not browser_disabled():
-                open_browser(self.url)
-            self.begin_shutdown()
-        elif kind == "error":
-            LOGGER.error("Erro exibido ao usuário: %s", payload)
-            self.status_label.config(text="Não foi possível iniciar o JH Studio", fg=self.DANGER)
-            self.detail_label.config(
-                text=f"{payload}\nDetalhes técnicos: {self.log_path}"
-            )
-            self.open_button.config(state="disabled")
-            self.close_button.config(text="Fechar")
-            self.root.after_idle(self._fit_window)
-            try:
-                from tkinter import messagebox
-
-                messagebox.showerror(
-                    WINDOW_TITLE,
-                    f"{payload}\n\nSe o problema continuar, consulte o log:\n{self.log_path}",
-                    parent=self.root,
-                )
-            except Exception:
-                pass
-        elif kind == "stopped":
-            try:
-                self.root.destroy()
-            except Exception:
-                pass
-
-    def open_app(self) -> None:
-        if not self.url:
-            return
-        if open_browser(self.url):
-            self.detail_label.config(text=f"Endereço local: {self.url}\nO navegador foi chamado novamente.")
-        else:
-            self.detail_label.config(
-                text=f"Não foi possível abrir o navegador automaticamente.\nDigite este endereço no navegador: {self.url}"
-            )
-
-    def begin_shutdown(self) -> None:
-        if self._closing:
-            return
-        self._closing = True
-        self.status_label.config(text="Encerrando o JH Studio...", fg=self.ACCENT)
-        self.detail_label.config(text="Fechando o servidor local e salvando o estado com segurança.")
-        self.open_button.config(state="disabled")
-        self.close_button.config(state="disabled", text="Encerrando...")
-        threading.Thread(target=self._shutdown_worker, name="jh-shutdown", daemon=True).start()
-        self.root.after(100, self._poll_shutdown)
-
-    def _shutdown_worker(self) -> None:
-        try:
-            self.controller.stop()
-        except Exception:
-            LOGGER.exception("Falha ao encerrar o servidor.")
-        finally:
-            remove_registry(self.data_dir)
-            self.lock.release()
-            LOGGER.info("JH Studio encerrado com segurança.")
-            self.events.put(("stopped", None))
-
-    def _poll_shutdown(self) -> None:
-        try:
-            while True:
-                kind, _payload = self.events.get_nowait()
-                if kind == "stopped":
-                    try:
-                        self.root.destroy()
-                    except Exception:
-                        pass
-                    return
-        except queue.Empty:
-            pass
-        try:
-            self.root.after(100, self._poll_shutdown)
-        except Exception:
-            pass
-
-
 def _reuse_existing(url: str) -> int:
+    from app.desktop_window import activate
     LOGGER.info("Instância do JH Studio já ativa em %s.", url)
-    if browser_disabled():
-        LOGGER.info("Navegador não aberto por JH_STUDIO_NO_BROWSER; instância existente preservada.")
-    else:
-        opened = open_browser(url)
-        LOGGER.info("Navegador direcionado à instância existente: %s.", "ok" if opened else "falhou")
+    activate(WINDOW_TITLE)
     return 0
 
 
@@ -642,19 +349,29 @@ def main() -> int:
         )
         return 1
 
-    import tkinter as tk
-
-    root = tk.Tk()
-    window = ControlWindow(root, app, data_dir, lock, queue.Queue(), log_path)
-    window.start()
+    from app.desktop_window import show
+    events = queue.Queue()
+    controller = ServerController(app, data_dir, lock, events)
+    controller.start()
     try:
-        root.mainloop()
+        while True:
+            kind, payload = events.get(timeout=90)
+            if kind == "existing":
+                return _reuse_existing(payload["url"])
+            if kind == "error":
+                raise RuntimeError(payload)
+            if kind == "ready":
+                show(WINDOW_TITLE, payload["url"], controller.stop_event, "#10141e")
+                return 0
+    except Exception:
+        LOGGER.exception("Falha ao abrir a janela")
+        show_native_error(WINDOW_TITLE, "Não foi possível abrir o Studio. Confira o Microsoft Edge WebView2 e o log do aplicativo.")
+        return 1
     finally:
-        try:
+        controller.stop()
+        if controller.url:
             remove_registry(data_dir)
-        finally:
-            lock.release()
-    return 0
+        lock.release()
 
 
 if __name__ == "__main__":

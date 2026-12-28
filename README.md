@@ -1,5 +1,10 @@
 # JH Studio — MVP 001
 
+**[Baixar para Windows x64](https://github.com/JhonHenry109/Projeto-JH-Studio/releases/download/v1.1.0/JH-Studio-v1.1.0-Windows-x64.zip)** · Extraia a pasta inteira e abra `JH-Studio.exe`. Python incluído. A janela usa o Microsoft Edge WebView2 Runtime.
+
+Em Cenas, o Studio sugere um código livre e o início após a última cena. Confira o tempo de fim. Você pode vincular os arquivos depois. Em Validação, consulte quais verificações realmente tiveram dados.
+
+
 Gerenciador local de produção audiovisual para organizar projetos, inventariar arquivos, acompanhar cenas, registrar versões e checkpoints, acompanhar renderizações, validar integridade e gerar relatórios e contexto para agentes de IA.
 
 Aplicação web local em **Python + Flask + SQLite + HTML5 + CSS3 + JavaScript sem frameworks**. Funciona em `127.0.0.1`, sem serviços externos, sem APIs pagas e sem conexão permanente com a internet. O FFprobe é opcional: quando disponível, enriquece o inventário e a inspeção de mídia.
@@ -8,11 +13,17 @@ Aplicação web local em **Python + Flask + SQLite + HTML5 + CSS3 + JavaScript s
 
 ![Visão geral do JH Studio com o projeto demonstrativo](REVISAO_CHATGPT/001_JH_STUDIO_MVP/capturas/01_dashboard.png)
 
+## Janela desktop
+
+A edição desktop usa uma janela própria do Windows, com Microsoft Edge WebView2 Runtime e a interface local do Studio. O serviço Waitress permanece restrito ao computador. A abertura com claquete pode ser pulada por Esc ou clique e respeita a preferência do sistema por menos movimento. Ctrl+K abre a busca de seções. Feche a janela para encerrar. Para desenvolvimento sem janela, defina JH_STUDIO_NO_BROWSER=1 ao iniciar run.py.
+
+As orientações da edição 1.0 original sobre a janela de controle e o navegador descrevem a distribuição anterior.
+
 ## Sumário
 
 - [O que está implementado](#o-que-está-implementado)
 - [Execução rápida no Windows](#execução-rápida-no-windows)
-- [Versão portátil 1.0.0 (Missão 002)](#versão-portátil-100-missão-002)
+- [Versão portátil 1.1.0 (Missão 002)](#versão-portátil-100-missão-002)
 - [Execução manual](#execução-manual)
 - [Projeto demonstrativo](#projeto-demonstrativo)
 - [Estrutura do repositório](#estrutura-do-repositório)
@@ -60,11 +71,11 @@ Para testes automatizados e de interface, instale também as dependências de de
 
 Os testes de interface usam Microsoft Edge headless via Playwright; nenhum download de navegador é necessário. Guia completo: [docs/GUIA_DE_INSTALACAO.md](docs/GUIA_DE_INSTALACAO.md).
 
-## Versão portátil 1.0.0 (Missão 002)
+## Versão portátil 1.1.0 (Missão 002)
 
 Para usar o JH Studio **sem instalar Python**, utilize a distribuição portátil para Windows x64 em [`DISTRIBUICAO/`](DISTRIBUICAO/):
 
-1. Extraia `DISTRIBUICAO/JH-Studio-v1.0-Windows-x64.zip` para uma pasta sua (não é preciso privilégio de administrador).
+1. Extraia `DISTRIBUICAO/JH-Studio-v1.1.0-Windows-x64.zip` para uma pasta sua (não é preciso privilégio de administrador).
 2. Execute `JH-Studio.exe` na pasta extraída. Mantenha a pasta `Recursos internos/` junto do executável.
 3. Aguarde a janela de controle (“Disponível”) e use **Abrir aplicativo** ou **Encerrar aplicativo**. O navegador padrão abre sozinho quando o servidor local fica pronto.
 
@@ -136,7 +147,7 @@ JH-Studio/
 ├── scripts/                 # init_db, seed_demo, assets demo, capturas, build, teste e assinatura
 ├── demo/projeto_demonstracao/ # arquivos fictícios pequenos
 ├── docs/                    # documentação técnica e educacional
-├── DISTRIBUICAO/            # versão portátil 1.0.0: ZIP, pasta extraída, licenças e relatórios
+├── DISTRIBUICAO/            # versão portátil 1.1.0: ZIP, pasta extraída, licenças e relatórios
 ├── REVISAO_CHATGPT/001_JH_STUDIO_MVP/ # capturas reais e relatório da Missão 001
 ├── REVISAO_CHATGPT/002_JH_STUDIO_DISTRIBUICAO/ # relatório, materiais e evidências da Missão 002
 ├── .github/workflows/       # build manual Windows (não executado no GitHub)
@@ -181,12 +192,12 @@ O teste ignorado é o de link simbólico no Windows (o ambiente não permitiu cr
 - [Guia de aprendizado](docs/GUIA_DE_APRENDIZADO.md)
 - [Registro da participação da IA](docs/REGISTRO_PARTICIPACAO_IA.md)
 - [Limitações conhecidas](docs/LIMITACOES_CONHECIDAS.md)
-- [Build e distribuição 1.0.0](docs/BUILD_E_DISTRIBUICAO.md)
+- [Build e distribuição 1.1.0](docs/BUILD_E_DISTRIBUICAO.md)
 - [Leia-me da distribuição](DISTRIBUICAO/LEIA-ME.txt)
 - [Requisitos do sistema](DISTRIBUICAO/REQUISITOS_DO_SISTEMA.md)
 - [Relatório de compatibilidade](DISTRIBUICAO/RELATORIO_COMPATIBILIDADE.md)
 - [Relatório de desempenho](DISTRIBUICAO/RELATORIO_DESEMPENHO.md)
-- [Notas da versão 1.0.0](DISTRIBUICAO/NOTAS_DA_VERSAO.md)
+- [Notas da versão 1.1.0](DISTRIBUICAO/NOTAS_DA_VERSAO.md)
 - [Estado da assinatura digital](DISTRIBUICAO/ESTADO_ASSINATURA_DIGITAL.md)
 - [Licenças dos componentes](DISTRIBUICAO/LICENCAS/COMPONENTES_E_LICENCAS.md)
 - [Relatório de implementação da Missão 001](REVISAO_CHATGPT/001_JH_STUDIO_MVP/RELATORIO_IMPLEMENTACAO.md)
@@ -196,7 +207,7 @@ O teste ignorado é o de link simbólico no Windows (o ambiente não permitiu cr
 
 ## Limitações resumidas
 
-MVP local para um único usuário, sem autenticação. O estado das tarefas em segundo plano fica em memória e não sobrevive a um reinício. Hashes leem o arquivo inteiro e podem ser lentos em arquivos muito grandes. Checkpoints não são backup. Não há renderização automática nem restauração destrutiva. FPS é tratado como inteiro no projeto; timecode por quadro e FPS fracionário não têm suporte específico nesta missão. A distribuição 1.0.0 é **não assinada**, não inclui FFprobe/FFmpeg, não tem instalador e ainda não foi testada em Windows limpo/Windows 10; a licença do código próprio está pendente. Lista completa em [docs/LIMITACOES_CONHECIDAS.md](docs/LIMITACOES_CONHECIDAS.md).
+MVP local para um único usuário, sem autenticação. O estado das tarefas em segundo plano fica em memória e não sobrevive a um reinício. Hashes leem o arquivo inteiro e podem ser lentos em arquivos muito grandes. Checkpoints não são backup. Não há renderização automática nem restauração destrutiva. FPS é tratado como inteiro no projeto; timecode por quadro e FPS fracionário não têm suporte específico nesta missão. A distribuição 1.1.0 é **não assinada**, não inclui FFprobe/FFmpeg, não tem instalador e ainda não foi testada em Windows limpo/Windows 10; a licença do código próprio está pendente. Lista completa em [docs/LIMITACOES_CONHECIDAS.md](docs/LIMITACOES_CONHECIDAS.md).
 
 ## Participação da IA
 

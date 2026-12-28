@@ -183,6 +183,8 @@ def test_scene_filters_sort_empty_state_and_new_dialog_validation(ui_page):
     expect(page.locator("#scene-dialog")).to_be_visible()
     expect(page.locator("#scene-dialog-title")).to_have_text("Nova cena")
     page.select_option("#scene-status", "em_producao")
+    expect(page.locator("#scene-code")).to_have_value("C17")
+    page.fill("#scene-code", "")
     page.fill("#scene-title", "Cena sem código")
     page.fill("#scene-start", "100")
     page.fill("#scene-end", "100")
@@ -304,7 +306,7 @@ def test_import_srt_view_blocks_and_use_as_reference_without_auto_scene(ui_page,
     expect(page.locator("#scene-start")).to_have_value("1")
     expect(page.locator("#scene-end")).to_have_value("3.5")
     expect(page.locator("#scene-excerpt")).to_have_value("Primeira fala da interface")
-    expect(page.locator("#scene-code")).to_have_value("")
+    expect(page.locator("#scene-code")).to_have_value("C17")
     page.locator("#scene-dialog [data-close-dialog]").first.click()
     expect(page.locator("#scene-dialog")).to_be_hidden()
     # A importação e o uso como referência não criaram cenas.
@@ -529,7 +531,7 @@ def test_mobile_responsive_menu_dialog_escape_overflow_and_accessibility(ui_page
     )
     assert unnamed_buttons == [], f"Botões sem nome acessível: {unnamed_buttons}"
     # Rótulos visíveis dos campos principais
-    for label_text in ["Identificador", "Título", "Início (segundos)", "Fim (segundos)"]:
+    for label_text in ["Código da cena", "Título", "Início (segundos)", "Fim (segundos)"]:
         expect(page.locator("#scene-dialog")).to_contain_text(label_text)
     page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
