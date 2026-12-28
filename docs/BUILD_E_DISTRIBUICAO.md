@@ -1,4 +1,4 @@
-# Build e distribuição — JH Studio 1.0.0
+# Build e distribuição — JH Studio 1.1.0
 
 Este guia descreve como gerar, testar e publicar a distribuição portátil
 Windows x64 do JH Studio. O processo foi executado localmente na Missão
@@ -28,11 +28,11 @@ O script `scripts/build_distribuicao.py`:
 
 1. gera o ícone `packaging/assets/jh_studio.ico`/`.png` com Pillow, se preciso;
 2. chama o PyInstaller com `packaging/JH-Studio.spec` (one-folder, sem
-   console, x64, versão 1.0.0, nome `JH-Studio.exe`);
+   console, x64, versão 1.1.0, nome `JH-Studio.exe`);
 3. monta `DISTRIBUICAO/JH-Studio/` com `Recursos internos/` (runtime,
    Flask, Waitress, SQLite, Tcl/Tk, templates, estáticos), `LEIA-ME.txt` e
    `LICENCAS/`;
-4. gera `JH-Studio-v1.0-Windows-x64.zip` (datas fixas no ZIP; a pasta e o
+4. gera `JH-Studio-v1.1.0-Windows-x64.zip` (datas fixas no ZIP; a pasta e o
    executável são a fonte);
 5. gera `DISTRIBUICAO/manifesto_distribuicao.json`, `SHA256SUMS.txt` e
    `INFORMACOES_DA_VERSAO.txt`.
@@ -113,22 +113,12 @@ sha256sum -c SHA256SUMS.txt
 No PowerShell:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\DISTRIBUICAO\JH-Studio-v1.0-Windows-x64.zip
+Get-FileHash -Algorithm SHA256 .\DISTRIBUICAO\JH-Studio-v1.1.0-Windows-x64.zip
 Get-FileHash -Algorithm SHA256 .\DISTRIBUICAO\JH-Studio\JH-Studio.exe
 ```
 
-Valores da versão final local (compilada em `2026-12-27T00:23:43Z`):
-
-| Item | Tamanho | SHA-256 |
-| --- | --- | --- |
-| `JH-Studio-v1.0-Windows-x64.zip` | 15.731.487 bytes | `ab5930c999343256833e9df7b8bb964cab60933ce2e321ad094f61852625663c` |
-| `JH-Studio/JH-Studio.exe` | 4.386.446 bytes | `980aa2531e40807eb7555757b9514744555cca7b6b6257a6c6e242f116dc6884` |
-| `manifesto_distribuicao.json` | — | `9d664987599f4dd02c48b11ee5a919af4ccd82326856e462e375cfe71c3d02ef` |
-
-A pasta `DISTRIBUICAO/JH-Studio/` tem 1.089 arquivos (33.904.237 bytes).
-O manifesto lista tamanho e SHA-256 de cada arquivo. `SHA256SUMS.txt` e
-`manifesto_distribuicao.json` são regenerados a cada build; os números
-acima valem apenas para este build local.
+Os hashes desta versão estão em [SHA256SUMS.txt](../DISTRIBUICAO/SHA256SUMS.txt).
+Confira o manifesto do pacote após cada compilação.
 
 Se você reconstruir a distribuição, **atualize os hashes** nos documentos
 que os citam (`NOTAS_DA_VERSAO.md`, `INFORMACOES_DA_VERSAO.txt` gerado e
@@ -194,8 +184,8 @@ Arquivo: `.github/workflows/build-windows.yml`.
 2. Confirmar a política de privacidade e o texto de licença em `LICENCAS/`.
 3. Rodar build e harness localmente; opcionalmente rodar o workflow manual.
 4. Se houver assinatura legítima, assinar, remontar ZIP/manifesto e testar.
-5. Criar a tag/release `v1.0` no GitHub (manual) com:
-   `JH-Studio-v1.0-Windows-x64.zip`, `SHA256SUMS.txt`,
+5. Criar a tag/release `v1.1.0` no GitHub (manual) com:
+   `JH-Studio-v1.1.0-Windows-x64.zip`, `SHA256SUMS.txt`,
    `NOTAS_DA_VERSAO.md`, `LEIA-ME.txt`, `LICENCAS/` e hashes no texto.
 6. Publicar o link no portfólio somente depois de revisar os materiais de
    `REVISAO_CHATGPT/002_JH_STUDIO_DISTRIBUICAO/MATERIAIS_PORTFOLIO.md`.
@@ -207,7 +197,7 @@ Arquivo: `.github/workflows/build-windows.yml`.
 - **`PyInstaller` não encontrado:** instale `requirements-build.txt` no
   `.venv`; não use o Python global.
 - **Arquivo em uso ao reconstruir:** feche instâncias do `JH-Studio.exe`
-  (incluindo a janela de controle). O build não encerra processos de
+  (incluindo a janela do Studio). O build não encerra processos de
   terceiros.
 - **Harness falha na porta 5000/5001:** verifique se há outro JH Studio
   antigo; ele é ignorado se não tiver identidade nova, mas o teste precisa
@@ -217,3 +207,7 @@ Arquivo: `.github/workflows/build-windows.yml`.
 - **`NotSigned` ao verificar:** esperado nesta versão; não é falha de
   integridade do hash.
 - **FFprobe:** não incluído; consulte `LICENCAS/COMPONENTES_E_LICENCAS.md`.
+
+## Revisão desktop
+
+O executável abre em janela própria com pywebview e o runtime WebView2 do Windows. Esta edição substitui a antiga janela Tk e a abertura automática do navegador. O serviço e os dados continuam locais. O runtime do Windows deve estar presente. Ctrl+K abre a busca de seções. As medições e hashes da versão anterior permanecem históricos. Confira os valores atuais em DISTRIBUICAO/SHA256SUMS.txt.

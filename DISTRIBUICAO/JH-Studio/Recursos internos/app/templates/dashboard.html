@@ -2,7 +2,13 @@
 {% block content %}
 <div class="page-head">
   <div class="page-head-text">
-    <p>Indicadores calculados em tempo real a partir do banco SQLite do projeto ativo. Nenhum valor é fixo ou simulado no dashboard.</p>
+    {% if active_project %}
+    <nav class="jh-shortcuts" aria-label="Atalhos de produção">
+      {% for section, icon, label in [('cenas','scenes','Ver cenas'), ('roteiros','doc','Roteiros'), ('renderizacoes','render','Renderizações')] %}
+      <a href="/projetos/{{ active_project.id }}/{{ section }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ icon }}"></use></svg>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    {% else %}<p>Escolha um projeto para acompanhar a produção.</p>{% endif %}
   </div>
   <div class="page-actions">
     <a class="btn btn-secondary" href="/projetos">Gerenciar projetos</a>

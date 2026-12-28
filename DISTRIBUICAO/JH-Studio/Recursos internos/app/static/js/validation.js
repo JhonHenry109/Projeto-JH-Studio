@@ -83,9 +83,16 @@
     sub.textContent = all.length
       ? all.length + ' ' + plural(all.length, 'ocorrência', 'ocorrências') + ': ' + errors + ' ' + plural(errors, 'erro', 'erros') + ' e ' + warnings + ' ' + plural(warnings, 'aviso', 'avisos') + '. Nenhuma correção é aplicada automaticamente.'
       : 'Nenhuma ocorrência registrada nesta execução.';
+    const summary = validation.summary || {};
+    if (!all.length && (!summary.checks_verified || (!summary.files && !summary.scenes && !summary.checkpoints))) {
+      sub.textContent = 'Sem verificações concluídas.';
+      box.replaceChildren(h('div', { class: 'banner' }, h('strong', { text: 'Ainda não há dados suficientes.' }),
+        ' Crie uma cena ou atualize o inventário em Arquivos. Depois execute a validação novamente. Confira abaixo o que ficou pendente.'));
+      return;
+    }
     if (!all.length) {
       box.replaceChildren(h('div', { class: 'banner banner-success mb-0' }, icon('check'),
-        h('div', {}, h('strong', { text: 'Nenhum erro ou aviso detectado.' }), ' As verificações executadas não encontraram problemas nas regras atuais.')
+        h('div', {}, h('strong', { text: 'Sem problemas nas verificações concluídas (' + summary.checks_verified + ' de ' + summary.checks_total + ').' }), ' As verificações executadas não encontraram problemas nas regras atuais.')
       ));
       return;
     }

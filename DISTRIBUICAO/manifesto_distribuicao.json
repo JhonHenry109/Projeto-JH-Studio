@@ -1,9 +1,9 @@
 {
   "produto": "JH Studio",
-  "versao": "1.0.0",
-  "rotulo_release": "v1.0",
+  "versao": "1.1.0",
+  "rotulo_release": "v1.1.0",
   "arquitetura": "Windows x64",
-  "data_compilacao_utc": "2026-12-27T00:23:43Z",
+  "data_compilacao_utc": "2026-12-28T02:39:02Z",
   "gerado_por": "scripts/build_distribuicao.py",
   "python_build": "3.12.10",
   "sistema_build": "Windows-11-10.0.26200-SP0",
@@ -47,36 +47,36 @@
   },
   "artefatos": {
     "zip": {
-      "caminho": "JH-Studio-v1.0-Windows-x64.zip",
-      "tamanho_bytes": 15731487,
-      "sha256": "ab5930c999343256833e9df7b8bb964cab60933ce2e321ad094f61852625663c"
+      "caminho": "JH-Studio-v1.1.0-Windows-x64.zip",
+      "tamanho_bytes": 17593844,
+      "sha256": "dadad773f5f786025fc2f2559780d2c91bad9889dcdc28bd841efd6e0b985b59"
     },
     "executavel": {
       "caminho": "JH-Studio/JH-Studio.exe",
-      "tamanho_bytes": 4386446,
-      "sha256": "980aa2531e40807eb7555757b9514744555cca7b6b6257a6c6e242f116dc6884"
+      "tamanho_bytes": 5210061,
+      "sha256": "74a99d2f0dba222f142eae43816dea65ea8a9596a8f744315d791ffb586e9201"
     },
     "pasta_distribuicao": {
       "caminho": "JH-Studio",
-      "tamanho_bytes": 33904237,
-      "arquivos": 1089
+      "tamanho_bytes": 37349620,
+      "arquivos": 1116
     }
   },
   "arquivos_distribuicao": [
     {
       "caminho": "JH-Studio/INFORMACOES_DA_VERSAO.txt",
-      "tamanho_bytes": 741,
-      "sha256": "e11c248c7c9e09e8487cbae50c8401b79c651aabbc1a977b25f5a11d4f89ea8c"
+      "tamanho_bytes": 743,
+      "sha256": "57bc7e357ba4a8b284c22aac56b0819fe08bf68e64e91969bf6d903d21dab70c"
     },
     {
       "caminho": "JH-Studio/JH-Studio.exe",
-      "tamanho_bytes": 4386446,
-      "sha256": "980aa2531e40807eb7555757b9514744555cca7b6b6257a6c6e242f116dc6884"
+      "tamanho_bytes": 5210061,
+      "sha256": "74a99d2f0dba222f142eae43816dea65ea8a9596a8f744315d791ffb586e9201"
     },
     {
       "caminho": "JH-Studio/LEIA-ME.txt",
-      "tamanho_bytes": 6768,
-      "sha256": "ab71b366ebf9ab784468dd5b927da1be49880deb671b58c45bf7a1c0163f8e93"
+      "tamanho_bytes": 6698,
+      "sha256": "c22ef714baae7a89b927836cd42d06e7b332bffc0af35c6d2bf3bac26acb6e0b"
     },
     {
       "caminho": "JH-Studio/LICENCAS/blinker.txt",
@@ -100,8 +100,8 @@
     },
     {
       "caminho": "JH-Studio/LICENCAS/COMPONENTES_E_LICENCAS.md",
-      "tamanho_bytes": 5753,
-      "sha256": "f6f88f52dd8457082292da6ac5f754e61bfd106863c531c067b737560cac568d"
+      "tamanho_bytes": 6014,
+      "sha256": "029fb57a4eb319562c4b1c88bb9e4640eb8c7d693e209b7d2dab1d527adf6d13"
     },
     {
       "caminho": "JH-Studio/LICENCAS/Flask.txt",
@@ -159,6 +159,11 @@
       "sha256": "3e671db11df687516cc1db5b3d65e4aa383eaca3c20cea3faf53a0f7335d0a3c"
     },
     {
+      "caminho": "JH-Studio/LICENCAS/WEBVIEW_LICENCAS.md",
+      "tamanho_bytes": 22001,
+      "sha256": "0cdaf4b715bcd363cb229889507cbd9806793fa2fcbbbc5f21a1518477350db5"
+    },
+    {
       "caminho": "JH-Studio/LICENCAS/Werkzeug.txt",
       "tamanho_bytes": 1475,
       "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
@@ -179,6 +184,11 @@
       "sha256": "65f610646d10d5babea080e060d244b546ec52c54012e5e937dc72dcc2e2e7bc"
     },
     {
+      "caminho": "JH-Studio/Recursos internos/_cffi_backend.cp312-win_amd64.pyd",
+      "tamanho_bytes": 181248,
+      "sha256": "9af5e4f68a41f26b726f2e9424f9d58a4f5666189f6a48be95f406b257102aec"
+    },
+    {
       "caminho": "JH-Studio/Recursos internos/_ctypes.pyd",
       "tamanho_bytes": 127480,
       "sha256": "0e56107a891100535f2da79d85a5ae65ff1227b4765bd108f8593ac1a1110d81"
@@ -187,6 +197,11 @@
       "caminho": "JH-Studio/Recursos internos/_decimal.pyd",
       "tamanho_bytes": 262000,
       "sha256": "aeacfead2befcc0768063a037bb64bd32109ae09cb144e5f571b04dd7965db9d"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/_elementtree.pyd",
+      "tamanho_bytes": 135160,
+      "sha256": "5009a9a53c03ef8387443b5cf6ce08e5c3a79727466a0b931c5bbca915bf89ca"
     },
     {
       "caminho": "JH-Studio/Recursos internos/_hashlib.pyd",
@@ -4850,198 +4865,218 @@
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-console-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "f0f7cb2a9ffccb43400db88d6bf99f2fcc3161de1ac96c48501d4d522c48c2ca"
+      "tamanho_bytes": 22872,
+      "sha256": "015bd08815c7b934a8952c3a7578e9ce59f21136e8a880d42bbd414bec2c6058"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-datetime-l1-1-0.dll",
-      "tamanho_bytes": 20952,
-      "sha256": "55e5f10d0dd9c85ff1c6dc7798e46b3a4422fb7ebc583bb00d06a7df2494397b"
+      "tamanho_bytes": 22896,
+      "sha256": "5534812cdbdae94ba45cb216e5eb9af686b853948df54365103555abbbaf9d9a"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-debug-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "092b72832c47f9c4edcde61f1a111c20eb73452984e0a6109482de74eb03c34d"
+      "tamanho_bytes": 22872,
+      "sha256": "837d2b1b2cd03e03fc6ccb050698b6b5763af17c201304872342a5eae9e0a2d2"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-errorhandling-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "13bc8b3f90da149030897b8f9f08d71e5d1561e3ae604472a82f58dab2b103f9"
+      "tamanho_bytes": 22872,
+      "sha256": "de43b165f568c276c00e95acd454e3092f352a18e95874595f4f4658c06d2ec7"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-fibers-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "bb2d740333afaea2a73a163f95fa102d018ccd68def28b6815a2be0696ab57db"
+      "tamanho_bytes": 22872,
+      "sha256": "3cebc45bf479ad74cfabf2c6bfd4994d7ad639ed1221025981d19cedf9ce0416"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/api-ms-win-core-fibers-l1-1-1.dll",
+      "tamanho_bytes": 22872,
+      "sha256": "5ef70308bcca628ce6b0e2856b15b1c7ae340c3f9bbbc4c1071d8c191a34a5c3"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-file-l1-1-0.dll",
-      "tamanho_bytes": 25048,
-      "sha256": "f353b6c2df7aadb457263a02bce59c44bbab55f98ae6509674cfbc3751f761b9"
+      "tamanho_bytes": 27008,
+      "sha256": "250ac829f2617bcac1c6e5b8c4f630462e20765863ba573526a3e11bbfb94a9a"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-file-l1-2-0.dll",
-      "tamanho_bytes": 20960,
-      "sha256": "03bd3217eae0ef68521b39556e7491292db540f615da873dd8da538693b81862"
+      "tamanho_bytes": 22888,
+      "sha256": "ae14079a114733f60ce87b92cba42acd8083c2cd67594e53bc37dc0b97a4b465"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-file-l2-1-0.dll",
-      "tamanho_bytes": 20960,
-      "sha256": "f957a4c261506484b53534a9be8931c02ec1a349b3f431a858f8215cecfec3f7"
+      "tamanho_bytes": 22912,
+      "sha256": "914bf26a298713119477ea0a8e7bd43171b91344ebe24fb47ad77c49686e3d87"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-handle-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "625667ea50b2bd0bae1d6eb3c7e732e9e3a0dea21b2f9eac3a94c71c5e57f537"
+      "tamanho_bytes": 22896,
+      "sha256": "ab5489955e371b15f77906c08ec3c7affe2c7a46a08c514ca628768b4478974b"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-heap-l1-1-0.dll",
-      "tamanho_bytes": 20960,
-      "sha256": "e36b72eafffffb09b3f3a615678a72d561b9469a09f3b4891aba9d809da937a5"
+      "tamanho_bytes": 22872,
+      "sha256": "c70f9644d8377fa39c5b71f2e9734c1400d7598904fdeb772e8502099982dcb7"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-interlocked-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "fbb9032835d0d564f2f53bbc4192f8a732131b8a89f52f5ef3ff0daa2f71465f"
+      "tamanho_bytes": 22888,
+      "sha256": "f8129710188e407bb0e6f46d30aeba277d67b947ece5fe09e883fde2323f3ae6"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "tamanho_bytes": 22888,
+      "sha256": "5200b16cb2ddc61cfc07373a9a84aa85a3ab50806ca96c879c883275832944c1"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-libraryloader-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "e9a3d7f8a08ab5bc94acb1ec1bffda90469fec3b7eecdf7cf5408f3e3682d527"
+      "tamanho_bytes": 22872,
+      "sha256": "48786fb88b001dcd1f63acea903d3ca9cc0b3060d5a325e3f2f3cbc3bfd53166"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-localization-l1-2-0.dll",
-      "tamanho_bytes": 20960,
-      "sha256": "e9539fce90ad8be582b25ab2d5645772c2a5fb195e602ecdbf12b980656e436a"
+      "tamanho_bytes": 22872,
+      "sha256": "9ec3898f7eba91faa28b51616c211a2689e3a13aeef8de6e13cb674e49d689eb"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-memory-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "ef77b3e4fdff944f92908b6feb9256a902588f0cf1c19eb9bf063bb6542abfff"
+      "tamanho_bytes": 22896,
+      "sha256": "3a6cbc524c99e1cd80d5368f5601402a37ad602528b1ab628093573ef638eb3b"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-namedpipe-l1-1-0.dll",
-      "tamanho_bytes": 20960,
-      "sha256": "0bfedb0d28e41e70bf9e4da11e83f3a94c2191b5cd5dd45d9e9d439673b830ce"
+      "tamanho_bytes": 22888,
+      "sha256": "97145ef89c44949fcf0f04ac834a8bc7d687ef49ee73ae9fc32f3c11136b7201"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-processenvironment-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "25af1bc31c4a3fb9f1036c9aa51cb0ae8899c499b3eef4cf7281515c1ea27b47"
+      "tamanho_bytes": 22872,
+      "sha256": "8bc7c10b1851aea644e9c9f381cdb935e091fee6b0be3d3aedc6fffaac96adb7"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-processthreads-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "0d22ce9d987efd6886a8de66a6a678c287d29b15963b4373f73d79dde42c9827"
+      "tamanho_bytes": 22912,
+      "sha256": "d8030b777617c71f0f94564607699dbf7561487d779db9756aed378c5675213f"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-processthreads-l1-1-1.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "a8e2fc077d9a7d2faa85e1e6833047c90b22c6086487b98fc0e6a86b7bf8bf09"
+      "tamanho_bytes": 22872,
+      "sha256": "f5e676713340f73a03a3d41a6ec9883b431da7d16c7f07bd0a920fb80e6c0753"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-profile-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "5e6ad9502c8411f29bc072efd08c4fcd09bc3367814269deda74a78536fb8375"
+      "tamanho_bytes": 22872,
+      "sha256": "f023d47e44d3eea6b0743580f57e8c6ba81e79d5ebfa7da26250076c647b980e"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-rtlsupport-l1-1-0.dll",
-      "tamanho_bytes": 20960,
-      "sha256": "40eb38d84dfd13c8a58211b8273c4b4965148742f08eb6fe8b0830392c37abc1"
+      "tamanho_bytes": 22888,
+      "sha256": "9746d8930704153578a628c010638a5f818ffe5a927e25591b108e256dc6afca"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-string-l1-1-0.dll",
-      "tamanho_bytes": 20960,
-      "sha256": "285a481d7ba9859cc28bededd8f05a90bd648a34d66b8c797118920b40e15e4e"
+      "tamanho_bytes": 22896,
+      "sha256": "7c53ae24c982d16ffd1bf7f918d115b11b7f30e57bc7feaa18cb9781e4abb926"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-synch-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "e050e1bfbb75a278412380c912266225c3dee15031468dae2f6b77ff0617aa91"
+      "tamanho_bytes": 22896,
+      "sha256": "56d9d62ca5dba79a6581b8d574a7d8b2a64a5ecb71e47dcf06ed0285708b1859"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-synch-l1-2-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "9dfd114e4182662a669a3b9054dd2a24d96dd66ed96a8b2ac05601928b2084d5"
+      "tamanho_bytes": 22888,
+      "sha256": "f6482bbec5612c39ecb4822787a333f2b7570f7a5f922a4059be41ba957bb372"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-sysinfo-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "45d4f1e398e4cc73fd1aaad80219d2a9d3205a228167c819eb6787d7b01fc186"
+      "tamanho_bytes": 22896,
+      "sha256": "272d02765fdd3582618236c2d309abba069642f9bc1062ede069d0c144e17007"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/api-ms-win-core-sysinfo-l1-2-0.dll",
+      "tamanho_bytes": 22912,
+      "sha256": "8a0900788859d0eb51c2f48f50cc6ed376a120b518100fa20e11d7702ccde260"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-timezone-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "1627b921934053f1f7d2a19948aee06fac5db8ee8d4182e6f071718d0681f235"
+      "tamanho_bytes": 22896,
+      "sha256": "ff35de6c03812b332e140f17dade25c5dd4775156da9eeb1eaae3fddd27236ec"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-core-util-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "2631cadce7f97b9a9e6df4e88f00f5a43ef73b070ee024ed71f0b447a387ff2f"
+      "tamanho_bytes": 22896,
+      "sha256": "191ef3e98641a57296f19d572d8eb62489470ff1ef6030d136af170c2f835173"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-conio-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "966ddbf59e1d6c2a80b8abbf4a30d37475de097bf13fb72ba78684d65975cd97"
+      "tamanho_bytes": 22872,
+      "sha256": "54ee5ec719a051496ff60aa00dbeaa94b9a7d2cdac27fe9b7317f1a666b6a2aa"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-convert-l1-1-0.dll",
-      "tamanho_bytes": 25056,
-      "sha256": "14694879f9c3c52fbd7dde96bf5d67b9768b067c80d5567be55b37262e9dbd54"
+      "tamanho_bytes": 26992,
+      "sha256": "8b94662429171019fcd63c70bbf2095a075170599704a5e7dcdbe3da13f3a429"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-environment-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "00f84c438aab40500a2f2df22c7a4ec147a50509c8d0cdac6a83e4269e387478"
+      "tamanho_bytes": 22912,
+      "sha256": "39e5929593709e8af3bc9e0a75ec1155778d6f4a247f4cdfc58928ad6db88434"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-filesystem-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "30bcf934cbcc9ed72ff364b6e352a70a9e2afa46eceadea5c47183cb46cfd16e"
+      "tamanho_bytes": 22872,
+      "sha256": "5a8ecebac32edf4e1f3c5c6c1c8ea1a1add6cda4f9c9cb26f752fb295bea6865"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-heap-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "6c0e0d22b65329f4948fcf36c8048a54ccccbf6c05b330b2c1a686f3e686eed0"
+      "tamanho_bytes": 22872,
+      "sha256": "c71080cbcb43bf1f8f3e391deb12a582eb0abefc80946f340675a2c616e4feb4"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-locale-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "c048a3d7ab951dce1d6d3f5f497b50353f640a1787c6c65677a13c55c8e99983"
+      "tamanho_bytes": 22896,
+      "sha256": "6c68648e524187e03c4ad9aaa4a99113c6ee9f29fb39cc0ed93f951975138e63"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-math-l1-1-0.dll",
-      "tamanho_bytes": 29144,
-      "sha256": "f7c5d7394643c95fe14c07773a8a206e74a28db125f9b3976f9e1c8c599f2af1"
+      "tamanho_bytes": 31064,
+      "sha256": "d4fbcccbe29371cbce431e43b2eb4f7ba9a6f04a3d740a071f02457a505e9dc8"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-process-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "4166a32551989f960dac7c0e296ffb28092f45f6539e7c450fa04bf17612be73"
+      "tamanho_bytes": 22896,
+      "sha256": "47c1935942e3ac0812e4dcf18c0e265e565f0194a3349111c299712f5565f7ac"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-runtime-l1-1-0.dll",
-      "tamanho_bytes": 25040,
-      "sha256": "315ded39d9e157cec05d83711c09858c23602857c9d8c88beef121c24c43be84"
+      "tamanho_bytes": 26968,
+      "sha256": "72adc1b3677e0814d9c4ebf0964000e84bb2acf67336c8963061665e44f78029"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-stdio-l1-1-0.dll",
-      "tamanho_bytes": 25040,
-      "sha256": "3b59a50457f6b6eaa6d35e42722d4562e88bcd716bae113be1271ead0feb7af3"
+      "tamanho_bytes": 26968,
+      "sha256": "900afc3989673c9bb1a687ed38c192f46db9e6ba6d11a668898a539e7fc23798"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-string-l1-1-0.dll",
-      "tamanho_bytes": 25040,
-      "sha256": "44ddab31c182235ac5405d31c1cba048316cc230698e392a732ac941ec683bad"
+      "tamanho_bytes": 26968,
+      "sha256": "fcf12466cc12fd3b73611fc0763a5a1f9d44e90349513c34a0c83b0f36421793"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-time-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "a409e25a9d3c252cc0a5af9df85d3733e946087b06cd1fb2cf1bf640eb0d49ba"
+      "tamanho_bytes": 22912,
+      "sha256": "886e57c4a6adb299b38f02945369f590a67da4e79a798359fc60aaa067212d7c"
     },
     {
       "caminho": "JH-Studio/Recursos internos/api-ms-win-crt-utility-l1-1-0.dll",
-      "tamanho_bytes": 20944,
-      "sha256": "cfb2ee4e426bb00b76163c1a66cf8cfef8d7450cbf9bbce3bc9eb2053f51e0e5"
+      "tamanho_bytes": 22912,
+      "sha256": "5f8f26b216ade615b67a41f6fbbb910972fc6153315a65bb8f09912be50215b1"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/app/static/css/desktop.css",
+      "tamanho_bytes": 6395,
+      "sha256": "168bc2b204e6d48dd66f7b9e19788d1c01caec39b11e19235178c938ad8f0dc1"
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/static/css/style.css",
@@ -5069,6 +5104,11 @@
       "sha256": "ece0d7a72bb35a1423b28d565fb5634c41345558d4006c3273d00bc203dca443"
     },
     {
+      "caminho": "JH-Studio/Recursos internos/app/static/js/desktop.js",
+      "tamanho_bytes": 2935,
+      "sha256": "b275a69e794006f451499247ddbb64a357aa5bac285b466f6f12f79d3175b45e"
+    },
+    {
       "caminho": "JH-Studio/Recursos internos/app/static/js/files.js",
       "tamanho_bytes": 20264,
       "sha256": "34e32e5660549b8acb3014f1d6bee5b64c4c985c1eba5f1fc79b4094a3f3ac27"
@@ -5090,8 +5130,8 @@
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/static/js/scenes.js",
-      "tamanho_bytes": 19219,
-      "sha256": "3dadb916cb8d7baf487a1afcbcbc7b5c7798606b9df4f16890e39f55d380fe73"
+      "tamanho_bytes": 20570,
+      "sha256": "ba7596024cc76b73ac6cd87874059ee64c963279ad1dfa62c35a842d0cf5e3f0"
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/static/js/scripts.js",
@@ -5100,8 +5140,8 @@
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/static/js/validation.js",
-      "tamanho_bytes": 12028,
-      "sha256": "07c7222a0f6003dcf3e000f67a0a35b07531ae464da28a5475877f5a6aeb01fa"
+      "tamanho_bytes": 12847,
+      "sha256": "4e519bdb8686ba13544c53e801f822b7273f1dd8f4b690de3a257d6ecd3a47f1"
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/static/js/versions.js",
@@ -5110,8 +5150,8 @@
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/templates/base.html",
-      "tamanho_bytes": 11035,
-      "sha256": "8330e079adbcca65adaf64352506a0f3993357ead7b374fed633b5b7dd3798ff"
+      "tamanho_bytes": 12743,
+      "sha256": "27bfdcc6386a3034f253ec77f3380d1a54dce15d68c2b19d5a4a5245515b667f"
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/templates/checkpoints.html",
@@ -5120,8 +5160,8 @@
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/templates/dashboard.html",
-      "tamanho_bytes": 5148,
-      "sha256": "12e1a9939da34db11d75ab62fd4e94c6b24d32616cf79cef915d5a545ec19d65"
+      "tamanho_bytes": 5628,
+      "sha256": "5052f11bda85ebdd982944ee03f59c542f80ba20c538a5df569b70f523d56bb0"
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/templates/erro.html",
@@ -5150,8 +5190,8 @@
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/templates/scenes.html",
-      "tamanho_bytes": 9238,
-      "sha256": "d698b22f83d3d739b784803b58b0dfd2134ffa6abb3932aee3cf905445ed66fd"
+      "tamanho_bytes": 9598,
+      "sha256": "6867a434e9e61e817adba206032b12fc55968da78ab6a644e967505a82f09da3"
     },
     {
       "caminho": "JH-Studio/Recursos internos/app/templates/scripts.html",
@@ -5171,7 +5211,7 @@
     {
       "caminho": "JH-Studio/Recursos internos/base_library.zip",
       "tamanho_bytes": 1333717,
-      "sha256": "7bb236531da30b2c431fe2db0453183e267926d81f6e3ab999e48606c587e7ad"
+      "sha256": "503362049e99a9f3ade92e812f1d59c60953aeebaf01c87980ff76156d34c223"
     },
     {
       "caminho": "JH-Studio/Recursos internos/click-8.5.1.dist-info/INSTALLER",
@@ -5197,6 +5237,16 @@
       "caminho": "JH-Studio/Recursos internos/click-8.5.1.dist-info/WHEEL",
       "tamanho_bytes": 82,
       "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/clr_loader/ffi/dlls/amd64/ClrLoader.dll",
+      "tamanho_bytes": 10752,
+      "sha256": "07f62bcb1b70320f221ffb2cfc5ce6133815195f3e7cdb8d833222506188c2ac"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/clr_loader/ffi/dlls/x86/ClrLoader.dll",
+      "tamanho_bytes": 10752,
+      "sha256": "3128381d133f4ff746add70100cfef713ce2d78f2b12c02ec24ec453c5dfab0d"
     },
     {
       "caminho": "JH-Studio/Recursos internos/demo/projeto_demonstracao/01_roteiro/roteiro_mestre.md",
@@ -5409,6 +5459,21 @@
       "sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120"
     },
     {
+      "caminho": "JH-Studio/Recursos internos/pythonnet/runtime/Python.Runtime.deps.json",
+      "tamanho_bytes": 5984,
+      "sha256": "1df8757c717cda3d84ba1059d6c0c8d728a64013afcb2564f0edb5fe4582053f"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/pythonnet/runtime/Python.Runtime.dll",
+      "tamanho_bytes": 451584,
+      "sha256": "2ebd4492e28442ef1f1af587afe5b3a090c2ebfa220758ded4f1450f2a27f13a"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/pythonnet/runtime/Python.Runtime.xml",
+      "tamanho_bytes": 189214,
+      "sha256": "e4f896b8c692f79c55a766c4269c74d0bb2149a7fcef327c4eaf9faff8d28677"
+    },
+    {
       "caminho": "JH-Studio/Recursos internos/recursos/jh_studio.ico",
       "tamanho_bytes": 25832,
       "sha256": "88dab44b3066cda1506b2b1d5403e0ee28d984bde49ac0692f320a4715624d66"
@@ -5460,8 +5525,8 @@
     },
     {
       "caminho": "JH-Studio/Recursos internos/ucrtbase.dll",
-      "tamanho_bytes": 1122768,
-      "sha256": "c04daeba7e7c4b711d33993ab4c51a2e087f98f4211aea0dcb3a216656ba0ab7"
+      "tamanho_bytes": 1362264,
+      "sha256": "3239227d27667ba20d10a880751924e5719de0078f9fce232d149d383f7681f6"
     },
     {
       "caminho": "JH-Studio/Recursos internos/unicodedata.pyd",
@@ -5477,6 +5542,76 @@
       "caminho": "JH-Studio/Recursos internos/VCRUNTIME140_1.dll",
       "tamanho_bytes": 49776,
       "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/js/api.js",
+      "tamanho_bytes": 8612,
+      "sha256": "cb68b8bed427fa356aea26376e497552f55d91329c093c026a65230d074e2b27"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/js/customize.js",
+      "tamanho_bytes": 4443,
+      "sha256": "ed14d0b594266dfe3834cc8565b44a8157420432aeef4f733ab505bd6ed89b8a"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/js/finish.js",
+      "tamanho_bytes": 357,
+      "sha256": "751443083dd1d2b2ef4142692f25bc4f6e04f8de4d82c455c73473700f00c8cb"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/js/lib/dom_json.js",
+      "tamanho_bytes": 26097,
+      "sha256": "70fae2a8a8ebc790dc616aa7976074cedd802275c173c90ad4bf3bd14163f9c4"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/js/lib/polyfill.js",
+      "tamanho_bytes": 27434,
+      "sha256": "481a08f5337a770acf49b38c2f58dd0c95f92bf9dbd92bf82b596836ea343ab5"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/js/state.js",
+      "tamanho_bytes": 1828,
+      "sha256": "68ee87ec01563cbcab77a57704a32f19b47436c9d5e254bfba9675a51c132075"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/lib/Microsoft.Web.WebView2.Core.dll",
+      "tamanho_bytes": 649800,
+      "sha256": "8219a3135436c147f8eb02fb831e99596103eebc18b6d7b794ca93f4c67018a2"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/lib/Microsoft.Web.WebView2.WinForms.dll",
+      "tamanho_bytes": 39016,
+      "sha256": "c48f8d729dc531288d2c53a6241effe7922ed1b947850b2442008a945c098c48"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/lib/pywebview-android.jar",
+      "tamanho_bytes": 14309,
+      "sha256": "3f9d3eeeda09ce58badbd742a981a463c067c339c8b4e70b404c00ebb4ec73a3"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/lib/runtimes/win-arm64/native/WebView2Loader.dll",
+      "tamanho_bytes": 147016,
+      "sha256": "0937030efc718f3da77c5e0978fb5046e381d0bb7b01acaad31a535a1b588a33"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/lib/runtimes/win-x64/native/WebView2Loader.dll",
+      "tamanho_bytes": 161864,
+      "sha256": "eb5335edeaa6f2122c044e82aab2351dc8c9b4e0fe5e578c71922fb61be285e7"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/lib/runtimes/win-x86/native/WebView2Loader.dll",
+      "tamanho_bytes": 121928,
+      "sha256": "04814b2c59314c6452d61b821a4a3a5c5f8e8577b55b985f6a7a4b59f8907ec5"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/lib/WebBrowserInterop.x64.dll",
+      "tamanho_bytes": 7168,
+      "sha256": "f6a646470f0e1058224a52e8e2e217501dca46939b30bfc9a5dd4dcdd43f088d"
+    },
+    {
+      "caminho": "JH-Studio/Recursos internos/webview/lib/WebBrowserInterop.x86.dll",
+      "tamanho_bytes": 7168,
+      "sha256": "4e527297fbea7c5a0419f3a6af307c2681787beb0bf0ef3fea849a7fd85a08dc"
     },
     {
       "caminho": "JH-Studio/Recursos internos/werkzeug-3.1.9.dist-info/INSTALLER",

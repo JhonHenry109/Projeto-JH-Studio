@@ -107,9 +107,10 @@
     <div class="dialog-body">
       <div class="form-error" role="alert" hidden></div>
       <input type="hidden" id="scene-id">
+      <p id="new-scene-help" class="help">Dê um título à cena e indique quando ela termina. Revise o código e o início sugeridos. Os tempos contam desde o começo do vídeo, em segundos.</p>
       <div class="form-grid">
         <div class="field">
-          <label for="scene-code">Identificador <span class="req" aria-hidden="true">*</span></label>
+          <label for="scene-code">Código da cena <span class="req" aria-hidden="true">*</span></label>
           <input type="text" id="scene-code" maxlength="20" required autocomplete="off" placeholder="Ex.: C01">
           <span class="help">Letras, números, hífen ou sublinhado. Único dentro do projeto.</span>
         </div>
@@ -167,7 +168,7 @@
             </div>
             <div class="check-list" id="scene-files-list"></div>
           </div>
-          <span class="help">Somente arquivos já inventariados neste projeto. Para adicionar novos, atualize o inventário em Arquivos.</span>
+          <span class="help">Opcional. Marque os arquivos usados nesta cena. Os originais continuam na mesma pasta.</span>
         </div>
       </div>
     </div>

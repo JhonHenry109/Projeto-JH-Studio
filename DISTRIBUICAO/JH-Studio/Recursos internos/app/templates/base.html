@@ -8,6 +8,7 @@
   <title>{{ title }} · JH Studio</title>
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="/static/css/desktop.css">
 </head>
 <body data-page="{{ page }}" data-project-id="{{ active_project.id if active_project else '' }}" data-archived="{{ '1' if active_project and active_project.archived else '0' }}">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -45,11 +46,12 @@
     <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
       <a class="brand" href="/" aria-label="JH Studio — Visão geral">
         <span class="brand-mark" aria-hidden="true">JH</span>
-        <span class="brand-text"><strong>JH Studio</strong><small>Gestão de produção audiovisual</small></span>
+        <span class="brand-text"><strong>JH Studio</strong><small>Produção audiovisual</small></span>
       </a>
+      <button type="button" class="jh-find" aria-haspopup="dialog" aria-keyshortcuts="Control+k"><span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l5 5"/></svg>Buscar seção</span><kbd>Ctrl K</kbd></button>
       <nav class="nav" aria-label="Seções">
         <div class="nav-group">
-          <p class="nav-label">Geral</p>
+          <p class="nav-label">Espaço de trabalho</p>
           <a class="nav-link {{ 'active' if active_section == 'dashboard' else '' }}" href="/" {% if active_section == 'dashboard' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg>Visão geral</a>
           <a class="nav-link {{ 'active' if active_section == 'projects' else '' }}" href="/projetos" {% if active_section == 'projects' %}aria-current="page"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>Projetos</a>
         </div>
@@ -69,8 +71,8 @@
         {% endif %}
       </nav>
       <div class="sidebar-foot">
-        <span class="local-pill"><span class="dot dot-green" aria-hidden="true"></span>Local · loopback</span>
-        <small>MVP 001 · Dados no seu computador</small>
+        <span class="local-pill"><span class="dot dot-green" aria-hidden="true"></span>Aplicativo local</span>
+        <small>Dados neste computador</small>
       </div>
     </aside>
     <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Fechar menu" tabindex="-1" hidden></button>
@@ -133,5 +135,23 @@
 
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
   {% block scripts %}{% endblock %}
+  {% if request.args.get('abertura') == '1' %}
+  <div class="jh-launch" role="dialog" aria-label="Abertura">
+    <svg viewBox="0 0 150 110" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path class="jh-draw" pathLength="1" d="M25 48H125V89Q125 98 116 98H34Q25 98 25 89Z"/>
+      <g class="jh-plate"><rect x="25" y="32" width="100" height="16" rx="3" fill="#254383"/><path d="M38 47l12-14m12 14 12-14m12 14 12-14m12 14 11-13"/></g>
+      <path class="jh-dot" fill="currentColor" d="M67 62L87 73L67 84Z"/>
+    </svg>
+    <strong>JH Studio</strong>
+    <small>Produção audiovisual</small>
+    <button type="button" autofocus>Pular abertura · Esc</button>
+  </div>
+  {% endif %}
+  <dialog class="jh-go" aria-labelledby="go-title">
+    <header><strong id="go-title">Ir para uma seção</strong><button type="button" aria-label="Fechar busca">✕</button></header>
+    <input type="search" placeholder="Digite o nome de uma seção" aria-label="Pesquisar seções" autocomplete="off">
+    <section aria-label="Resultados"></section>
+  </dialog>
+  <script src="/static/js/desktop.js" defer></script>
 </body>
 </html>

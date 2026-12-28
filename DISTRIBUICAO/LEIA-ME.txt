@@ -1,6 +1,6 @@
 ====================================================================
  JH STUDIO 1.0 — GESTÃO LOCAL DE PRODUÇÃO AUDIOVISUAL
- Versão 1.0.0 — Windows x64 (portátil)
+ Versão 1.1.0 — Windows x64 (portátil)
 ====================================================================
 
 O JH Studio organiza projetos audiovisuais: inventário de arquivos,
@@ -15,14 +15,10 @@ computador. O aplicativo não envia dados para a internet.
    Não execute o programa diretamente de dentro do ZIP.
 2. Abra a pasta extraída "JH-Studio" e dê dois cliques em:
       JH-Studio.exe
-3. Aguarde alguns segundos. Uma janela pequena do JH Studio aparece
-   com o estado do aplicativo.
-4. O navegador padrão abre automaticamente com a interface.
-   Se ele não abrir, clique em "Abrir aplicativo" na janela.
-5. Use o JH Studio normalmente no navegador.
-6. Para encerrar corretamente, clique em "Encerrar aplicativo" na
-   janela de controle (ou feche essa janela). Não é necessário usar
-   Ctrl+C.
+3. A janela do Studio abre com uma claquete animada. Pule com Esc.
+4. Use Ctrl+K para buscar uma seção ou os atalhos do projeto ativo.
+5. Para sair, feche a janela. A janela usa o Microsoft Edge WebView2
+   Runtime do Windows. O navegador padrão não precisa estar aberto.
 
 Não é necessário instalar Python, Flask, SQLite, FFmpeg, Git, Visual
 Studio Code nem qualquer outro programa. Não são necessários
@@ -59,7 +55,7 @@ O servidor local aceita conexões somente deste computador
 (127.0.0.1), nunca da rede local ou da internet. O endereço padrão é
 http://127.0.0.1:5000. Se essa porta estiver ocupada por outro
 programa, o JH Studio tenta automaticamente as portas 5001 a 5020 e
-mostra o endereço correto na janela de controle. Ele nunca encerra
+seleciona a primeira porta livre. Ele nunca encerra
 outros programas. Se o JH Studio já estiver aberto, uma nova execução
 abre a instância existente depois de confirmar a identidade do
 serviço. A porta e a identificação são verificadas, não presumidas.
@@ -86,7 +82,7 @@ sites não confiáveis.
 --------------------------------------------------------------------
  SEGURANÇA E ASSINATURA DIGITAL
 --------------------------------------------------------------------
-Esta versão 1.0.0 é distribuída SEM assinatura digital pública
+Esta versão 1.1.0 é distribuída SEM assinatura digital pública
 (Authenticode). Ela não foi assinada com certificado autoassinado
 para parecer confiável. Ao baixar o ZIP pela internet, o Windows
 (SmartScreen) ou o navegador pode mostrar um aviso; isso não é uma
@@ -97,7 +93,7 @@ Antes de executar, confira o hash SHA-256 do ZIP e do executável
 contra o arquivo SHA256SUMS.txt que acompanha a distribuição. No
 PowerShell, na pasta do ZIP:
 
-   Get-FileHash .\JH-Studio-v1.0-Windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\JH-Studio-v1.1.0-Windows-x64.zip -Algorithm SHA256
 
 Depois de extrair, na pasta JH-Studio:
 
@@ -111,8 +107,7 @@ ESTADO_ASSINATURA_DIGITAL.md, fora do ZIP.
 --------------------------------------------------------------------
  PROBLEMAS COMUNS
 --------------------------------------------------------------------
-* O navegador não abriu: clique em "Abrir aplicativo" na janela de
-  controle ou digite o endereço mostrado nela.
+* Se a janela não abrir, confira o Microsoft Edge WebView2 Runtime.
 * A janela mostra erro ao iniciar: confira se você pode gravar em
   %LOCALAPPDATA% e consulte %LOCALAPPDATA%\JHStudio\logs\jh_studio.log.
 * Uma porta está ocupada: aguarde o aplicativo escolher outra porta

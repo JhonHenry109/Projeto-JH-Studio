@@ -1,3 +1,18 @@
+# JH Studio 1.1.0
+
+Janela própria com introdução, busca rápida e sugestões de código e início ao criar uma cena. A validação avisa quando faltam dados. Consulte SHA256SUMS.txt para verificar a distribuição atual.
+
+# Edição desktop
+
+Esta versão abre em janela própria com Microsoft Edge WebView2 Runtime. A abertura aceita Esc. Ctrl+K localiza as seções. Fechar a janela encerra o aplicativo. Nenhuma instalação de Python é necessária. Consulte LEIA-ME.txt e o manifesto atual para os dados do pacote.
+
+A assinatura continua ausente. Os testes no Windows 11 x64 verificaram o aplicativo e o ZIP em pasta temporária, sem Python no PATH. Os hashes da compilação são os de SHA256SUMS.txt.
+
+
+---
+
+## Histórico da distribuição original antes da mudança para WebView2
+
 # Notas da versão — JH Studio 1.0.0 (v1.0)
 
 **Data da compilação (UTC):** 2026-12-27T00:23:43Z (confira

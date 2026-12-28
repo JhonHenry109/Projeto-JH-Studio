@@ -23,7 +23,7 @@ As orientações da edição 1.0 original sobre a janela de controle e o navegad
 
 - [O que está implementado](#o-que-está-implementado)
 - [Execução rápida no Windows](#execução-rápida-no-windows)
-- [Versão portátil 1.1.0 (Missão 002)](#versão-portátil-100-missão-002)
+- [Versão portátil 1.1.0 (Missão 002)](#versão-portátil-110-missão-002)
 - [Execução manual](#execução-manual)
 - [Projeto demonstrativo](#projeto-demonstrativo)
 - [Estrutura do repositório](#estrutura-do-repositório)
@@ -56,7 +56,7 @@ setup.bat
 iniciar.bat
 ```
 
-Depois abra `http://127.0.0.1:5000` no navegador. Na página **Projetos**, use **Carregar projeto demonstrativo** para explorar o sistema com dados fictícios.
+Na janela do aplicativo, na página **Projetos**, use **Carregar projeto demonstrativo** para explorar o sistema com dados fictícios.
 
 - `setup.bat` cria o `.venv` do projeto, instala as dependências de execução (`requirements.txt`) e inicializa o banco local.
 - `iniciar.bat` inicializa o esquema (idempotente) e sobe o servidor em `127.0.0.1:5000`.
@@ -77,15 +77,15 @@ Para usar o JH Studio **sem instalar Python**, utilize a distribuição portáti
 
 1. Extraia `DISTRIBUICAO/JH-Studio-v1.1.0-Windows-x64.zip` para uma pasta sua (não é preciso privilégio de administrador).
 2. Execute `JH-Studio.exe` na pasta extraída. Mantenha a pasta `Recursos internos/` junto do executável.
-3. Aguarde a janela de controle (“Disponível”) e use **Abrir aplicativo** ou **Encerrar aplicativo**. O navegador padrão abre sozinho quando o servidor local fica pronto.
+3. O Studio abre em janela própria. Pressione Esc para pular a introdução ou Ctrl+K para procurar uma seção.
 
 - Dados do usuário (banco, configuração, logs, demo, temporários) ficam em `%LOCALAPPDATA%\JHStudio`, nunca na pasta do executável.
 - Na primeira execução com banco vazio, a demonstração fictícia é carregada uma única vez. Reinícios não duplicam dados nem sobrescrevem um banco existente.
-- Portas: o app tenta `127.0.0.1` nas portas 5000–5020; se a 5000 estiver ocupada por outro programa, usa a próxima livre, sem encerrar terceiros. Uma instância existente do JH Studio 1.0 é detectada pelo `/api/health` e reutilizada.
+- Portas: o app tenta `127.0.0.1` nas portas 5000–5020; se a 5000 estiver ocupada por outro programa, usa a próxima livre, sem encerrar terceiros. Uma instância existente do JH Studio é detectada pelo `/api/health` e reutilizada.
 - **Não assinado digitalmente:** `NotSigned`; o SmartScreen pode avisar. Veja [ESTADO_ASSINATURA_DIGITAL.md](DISTRIBUICAO/ESTADO_ASSINATURA_DIGITAL.md).
 - **FFprobe/FFmpeg não incluídos** por licença (GPLv3) e tamanho; sem eles o aplicativo funciona, mas a inspeção de metadados de mídia fica limitada. Detalhes em [LICENCAS/COMPONENTES_E_LICENCAS.md](DISTRIBUICAO/LICENCAS/COMPONENTES_E_LICENCAS.md).
 - Guia do usuário: [DISTRIBUICAO/LEIA-ME.txt](DISTRIBUICAO/LEIA-ME.txt). Requisitos, compatibilidade e desempenho: [REQUISITOS_DO_SISTEMA.md](DISTRIBUICAO/REQUISITOS_DO_SISTEMA.md), [RELATORIO_COMPATIBILIDADE.md](DISTRIBUICAO/RELATORIO_COMPATIBILIDADE.md), [RELATORIO_DESEMPENHO.md](DISTRIBUICAO/RELATORIO_DESEMPENHO.md).
-- Hashes da versão final local (build de 27/12/2026 UTC): ZIP `15.731.487` bytes, SHA-256 `ab5930c999343256833e9df7b8bb964cab60933ce2e321ad094f61852625663c`; executável `4.386.446` bytes, SHA-256 `980aa2531e40807eb7555757b9514744555cca7b6b6257a6c6e242f116dc6884`.
+- Confira os hashes da versão 1.1.0 em [SHA256SUMS.txt](DISTRIBUICAO/SHA256SUMS.txt).
 
 A distribuição foi testada localmente em Windows 11 x64 com PATH mínimo sem Python/FFprobe e perfil simulado em pasta com espaços/acentos. **Não foi testada em VM limpa, Windows 10 ou máquina sem Python instalado**; leia as limitações antes de publicar. O rebuild e os testes estão em [docs/BUILD_E_DISTRIBUICAO.md](docs/BUILD_E_DISTRIBUICAO.md).
 
@@ -99,7 +99,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python.exe run.py
 ```
 
-Acesse `http://127.0.0.1:5000`. O servidor usa somente loopback e `debug=False`.
+O Studio abre a própria janela. O servidor usa somente loopback e `debug=False`.
 
 Variáveis de ambiente opcionais:
 

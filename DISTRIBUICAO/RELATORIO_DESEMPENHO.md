@@ -1,3 +1,13 @@
+# Edição desktop
+
+Esta versão abre em janela própria com Microsoft Edge WebView2 Runtime. A abertura aceita Esc. Ctrl+K localiza as seções. Fechar a janela encerra o aplicativo. Nenhuma instalação de Python é necessária. Consulte LEIA-ME.txt e o manifesto atual para os dados do pacote.
+
+Os testes completos desta compilação ficam em build/desktop/REVISAO_CHATGPT. As medições de desempenho da distribuição original foram preservadas com aquela versão.
+
+---
+
+## Histórico da distribuição original antes da mudança para WebView2
+
 # Relatório de desempenho — JH Studio 1.0.0
 
 ## Método

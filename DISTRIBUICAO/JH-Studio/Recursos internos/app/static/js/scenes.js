@@ -60,8 +60,8 @@
     });
     box.replaceChildren();
     if (!state.files.length) {
-      box.appendChild(h('div', { class: 'check-list-empty' }, 'Nenhum arquivo inventariado. Atualize o inventário em ',
-        h('a', { href: pageUrl('/arquivos') }, 'Arquivos'), ' para poder associar arquivos.'));
+      box.appendChild(h('div', { class: 'check-list-empty' }, 'Você pode salvar sem arquivos. Depois, abra ',
+        h('a', { href: pageUrl('/arquivos') }, 'Arquivos'), ' e clique em Atualizar inventário. Volte aqui para escolher os arquivos da cena.'));
     } else if (!filtered.length) {
       box.appendChild(h('div', { class: 'check-list-empty', text: 'Nenhum arquivo corresponde ao filtro.' }));
     } else {
@@ -105,7 +105,18 @@
     box.textContent = 'Duração calculada: ' + formatDuration(end - start) + ' (' + (end - start).toLocaleString('pt-BR', { maximumFractionDigits: 3 }) + ' s).';
   }
 
-  function openSceneDialog(scene, reference) {
+  let dialogRequest = 0;
+  async function openSceneDialog(scene, reference) {
+    const request = ++dialogRequest;
+    let timeline = null;
+    if (!scene) {
+      try {
+        timeline = (await JH.api(projectUrl('/scenes'))).scenes;
+      } catch (error) {
+        toast('Sem sugestão automática. Preencha o código e os tempos da cena.', 'info');
+      }
+      if (request !== dialogRequest) return;
+    }
     form.reset();
     showFormError(form, '');
     state.selectedFiles = new Set(scene && scene.file_ids ? scene.file_ids : []);
@@ -140,7 +151,18 @@
     }
     updateDurationPreview();
     renderFileChecklist();
-    openDialog(dialog, '#scene-code');
+    if (timeline) {
+      const used = new Set(timeline.map(item => item.code.toUpperCase()));
+      let number = 1;
+      while (used.has('C' + String(number).padStart(2, '0'))) number++;
+      byId('scene-code').value = 'C' + String(number).padStart(2, '0');
+      if (!reference) {
+        byId('scene-start').value = timeline.reduce((end, item) => Math.max(end, Number(item.end_seconds) || 0), 0);
+        updateDurationPreview();
+      }
+    }
+    byId('new-scene-help').hidden = Boolean(scene);
+    openDialog(dialog, timeline ? '#scene-title' : '#scene-code');
     if (reference) toast('Trecho carregado como referência. Revise os campos e salve para cadastrar a cena.', 'info');
   }
 
