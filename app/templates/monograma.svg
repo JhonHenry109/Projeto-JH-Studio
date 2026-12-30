@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true">
+  <path class="monogram-j" fill="#F4F0FF" d="M20 29L56 29L56 76C56 94 46 103 30 103C15 103 7 93 7 78L25 78C25 83 27 86 31 86C36 86 38 83 38 77L38 46L10 46Z"/>
+  <path class="monogram-play" fill="#F4F0FF" d="M11 53L28 62L11 71Z"/>
+  <path class="monogram-in" fill="#B49AFF" d="M64 29L81 29L81 56L96 56L86 73L81 73L81 101L64 101Z"/>
+  <path class="monogram-out" fill="#B49AFF" d="M102 29L119 29L119 101L102 101L102 73L92 73L102 56Z"/>
+</svg>

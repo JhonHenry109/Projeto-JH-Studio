@@ -47,7 +47,7 @@
   <div class="app-shell" id="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
       <a class="brand" href="/" aria-label="JH Studio — Visão geral">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#b49aff" d="M4 8 34 3l2 7-31 5z"/><path fill="#eee9ff" d="M5 17h31v15q0 4-4 4H9q-4 0-4-4z"/><path fill="#262132" d="M16 20.5v12l11-6z"/><path d="m11 8 4 4m6-6 4 4" stroke="#29243a" stroke-width="2.8"/></svg></span>
+        <span class="brand-mark" aria-hidden="true">{% include "monograma.svg" %}</span>
         <span class="brand-text"><strong>JH Studio</strong><small>Produção audiovisual</small></span>
       </a>
       <button type="button" class="jh-find" aria-haspopup="dialog" aria-keyshortcuts="Control+k"><span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l5 5"/></svg>Buscar seção</span><kbd>Ctrl K</kbd></button>
@@ -143,11 +143,7 @@
   {% block scripts %}{% endblock %}
   {% if request.args.get('abertura') == '1' %}
   <div class="jh-launch" role="dialog" aria-label="Abertura">
-    <svg viewBox="0 0 150 110" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-      <path class="jh-draw" pathLength="1" d="M25 48H125V89Q125 98 116 98H34Q25 98 25 89Z"/>
-      <g class="jh-plate"><rect x="25" y="32" width="100" height="16" rx="3" fill="#584188"/><path d="M38 47l12-14m12 14 12-14m12 14 12-14m12 14 11-13"/></g>
-      <path class="jh-dot" fill="currentColor" d="M67 62L87 73L67 84Z"/>
-    </svg>
+    {% include "monograma.svg" %}
     <strong>JH Studio</strong>
     <small>Produção audiovisual</small>
     <button type="button" autofocus>Pular abertura · Esc</button>

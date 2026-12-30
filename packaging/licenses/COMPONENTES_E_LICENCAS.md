@@ -75,7 +75,7 @@ usuário.
 - Nenhum arquivo de fonte é redistribuído. A interface usa fontes do
   sistema operacional (por exemplo Segoe UI, com alternativas genéricas).
 - O ícone `jh_studio.ico` e o favicon SVG foram criados para o projeto.
-- A claquete é gerada por geometria simples no build, sem arquivos de fonte.
+- O monograma JH é desenhado por geometria vetorial própria, sem arquivos de fonte.
 
 ## Licença do código próprio do JH Studio
 

@@ -1,5 +1,7 @@
 """Janela Windows para a interface local. Sem API Python exposta à página."""
 import ctypes
+import sys
+from pathlib import Path
 from urllib.parse import urlsplit
 
 
@@ -44,4 +46,8 @@ def show(title, url, stop, color):
 
     window.events.before_show += mount
     window.events.closed += stop.set
-    webview.start(watch, gui="edgechromium", private_mode=True, debug=False)
+    root = Path(__file__).resolve().parent.parent
+    assets = root / "recursos" if getattr(sys, "frozen", False) else root / "packaging" / "assets"
+    icon = assets / "jh_studio.ico"
+    webview.start(watch, gui="edgechromium", private_mode=True, debug=False,
+                  icon=str(icon) if icon.is_file() else None)

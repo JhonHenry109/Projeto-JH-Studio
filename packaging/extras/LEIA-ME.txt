@@ -15,7 +15,7 @@ computador. O aplicativo não envia dados para a internet.
    Não execute o programa diretamente de dentro do ZIP.
 2. Abra a pasta extraída "JH-Studio" e dê dois cliques em:
       JH-Studio.exe
-3. A janela do Studio abre com uma claquete animada. Pule com Esc.
+3. A janela abre com o monograma JH. Para pular, pressione Esc.
 4. Use Ctrl+K para buscar seções e Ctrl+B para recolher a navegação.
    Ajuste densidade e movimento em Preferências. Use as setas na
    linha do tempo, depois Abra a ficha para consultar as associações.

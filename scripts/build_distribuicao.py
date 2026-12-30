@@ -132,7 +132,7 @@ def assemble_tree(signed: bool, signature_status: str) -> Path:
         f"Compilado em (UTC): {utc_now()}",
         "",
         "Dados do usuário: %LOCALAPPDATA%\\JHStudio",
-        "Distribuição portátil para revisão local.",
+        "Distribuição portátil oficial do JH Studio.",
     ]
     if signed:
         info_lines.append("Certificado: informado no momento do build; consulte o relatório de assinatura.")

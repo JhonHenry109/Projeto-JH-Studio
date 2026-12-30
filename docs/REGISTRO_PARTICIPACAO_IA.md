@@ -1,5 +1,9 @@
 # Registro da participação da IA
 
+## Edição 1.3.0
+
+João Victor definiu a edição rápida de cenas e a direção do novo símbolo JH. O Codex implementou o corte, os testes e o monograma vetorial. O sinal de reprodução ocupa o espaço interno do J. A diagonal do J reaparece como um corte entre as partes da barra do H. A geometria em `scripts/gerar_icone.py` gera o ícone de janela e do executável, o favicon e a marca da interface. As capturas de divulgação usam a demonstração e um vídeo sintético com a própria marca.
+
 ## Edição 1.2.0 em 29/12/2026
 
 João Victor definiu finalidade, escopo, requisitos e limites de publicação. Codex (GPT-6) executou a análise, a proposta visual, a implementação, os testes locais, a documentação e a montagem. A segunda revisão usou o mesmo modelo. A avaliação artística e a decisão de publicar permanecem humanas. Consulte a [matriz do EXP-002](EXP-002/MATRIZ_REQUISITOS.md).

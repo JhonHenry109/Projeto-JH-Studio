@@ -6,16 +6,16 @@
   color:white; place-content:center; justify-items:center; gap:12px;
   animation:jh-away .24s .39s ease both;
 }
-.jh-launch svg { display:block; width:150px; height:110px; color:var(--jh-glow); }
+.jh-launch svg { display:block; width:132px; height:132px; margin-bottom:-18px; }
 .jh-launch strong { font-size:clamp(32px,4vw,54px); font-weight:650; letter-spacing:-.045em; line-height:1.2; animation:jh-in .25s .08s both; }
 .jh-launch small { font-size:12px; letter-spacing:.21em; text-transform:uppercase; color:var(--jh-glow); animation:jh-in .2s .14s both; }
 .jh-launch button { position:absolute; right:30px; bottom:28px; border:1px solid var(--jh-line); color:#d3e0ee; font:inherit; font-size:13px; border-radius:10px; padding:9px 16px; background:#ffffff08; cursor:pointer; }
 .jh-launch button:hover { background:var(--jh-tint) }
-.jh-draw { stroke-dasharray:1; stroke-dashoffset:1; animation:jh-draw .32s .015s cubic-bezier(.4,0,.2,1) forwards }
-.jh-plate { transform-origin:25px 48px; animation:jh-clap .38s .025s both }
-.jh-dot { animation:jh-in .22s .16s both }
-@keyframes jh-draw { to {stroke-dashoffset:0} }
-@keyframes jh-clap { 0% {transform:rotate(-4deg)} 55% {transform:rotate(-19deg)} 79% {transform:rotate(1deg)} 100% {transform:none} }
+.jh-launch .monogram-j {animation:jh-join .28s var(--cut) both; --offset:-16px}
+.jh-launch .monogram-in {animation:jh-join .26s .04s var(--cut) both; --offset:10px}
+.jh-launch .monogram-out {animation:jh-join .26s .08s var(--cut) both; --offset:24px}
+.jh-launch .monogram-play {animation:jh-join .19s .15s var(--cut) both; --offset:-11px}
+@keyframes jh-join {from {opacity:0;transform:translateX(var(--offset))} to {opacity:1;transform:none}}
 @keyframes jh-in { from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:none} }
 @keyframes jh-away { from {opacity:1;visibility:visible} to {opacity:0;visibility:hidden} }
 .jh-find { display:flex; align-items:center; justify-content:space-between; text-align:left; width:100%; gap:7px; color:#c2d3e8; background:#ffffff05; font:inherit; font-size:13px; padding:10px 11px; border-radius:10px; border:1px solid var(--jh-line); cursor:pointer }

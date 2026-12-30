@@ -21,12 +21,12 @@ O corte trabalha com um vídeo e uma seleção por operação. Se o Windows não
 
 ## Verificação local
 
-Os testes em mídia gerada para a revisão incluíram extração, remoção interna, cor dos quadros, duração, áudio, ausência de áudio, mudança da origem, cancelamento, falha de escrita e indisponibilidade das ferramentas. A suíte aprovou 86 testes. O Windows não permitiu criar o link simbólico de um teste, que ficou ignorado.
+Os testes em mídia gerada para a revisão incluíram extração, remoção interna, cor dos quadros, duração, áudio, ausência de áudio, mudança da origem, cancelamento, falha de escrita e indisponibilidade das ferramentas. A suíte aprovou 87 testes. O Windows não permitiu criar o link simbólico de um teste, que ficou ignorado.
 
-O executável desta montagem não tem assinatura digital. Confira os valores com `Get-FileHash -Algorithm SHA256` e o nome do arquivo. Os mesmos hashes estão em `DISTRIBUICAO/1.3.0/SHA256SUMS.txt`.
+O executável desta montagem não tem assinatura digital. Confira os valores com `Get-FileHash -Algorithm SHA256` e o nome do arquivo. O [arquivo de verificação](https://github.com/JhonHenry109/Projeto-JH-Studio/releases/download/v1.3.0/SHA256SUMS.txt) acompanha o ZIP da publicação. Os valores abaixo correspondem à edição com o monograma JH.
 
 | Arquivo | SHA-256 |
 |---|---|
-| JH-Studio-v1.3.0-Windows-x64.zip | `a494e458ca1e35e043204b444abc5741506012b8892717343bc2f5158f7ccb02` |
-| JH-Studio/JH-Studio.exe | `c75eb4993d9484b72c97450ad6ff51f69ccdf11ec5ac487c1f7520c937d0a90c` |
-| manifesto_distribuicao.json | `8cfcd89fd400e906c266629607d68510570426b7836b86f8d91e11a396b52830` |
+| JH-Studio-v1.3.0-Windows-x64.zip | `6f1c0e49979542f81206ef6a3dfe7b1124140cea43351513aeb8066e34882a31` |
+| JH-Studio/JH-Studio.exe | `7515e8e9909bf291332b22f870d1df99f39f9ae25f028a4128f4b66617f24dcc` |
+| manifesto_distribuicao.json | `23b874d0b123bd7eab6c167c5d2b958b1e6a9c04f6bee1e0e3a5d8e5cb1346e6` |

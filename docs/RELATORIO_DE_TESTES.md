@@ -1,5 +1,24 @@
 # Relatório de testes
 
+## JH Studio 1.3.0 para Windows x64
+
+A edição com o monograma JH foi verificada no Windows 11 usando dados fictícios e perfis temporários. A comparação de integridade usa o [manifesto da edição](https://github.com/JhonHenry109/Projeto-JH-Studio/releases/download/v1.3.0/manifesto_distribuicao.json) e os [hashes publicados](CORTES.md).
+
+| Verificação | Resultado |
+|---|---|
+| Regressão com pytest | 87 aprovações, nenhuma falha e um caso ignorado. O sistema não permitiu criar o link simbólico do teste |
+| Marca | Vetores da abertura e da barra lateral, página de erro, favicon e sete tamanhos do ícone do Windows conferidos |
+| Mídia sintética | Extração e remoção interna com áudio. Conferência dos quadros, duração, cancelamento, falha de escrita e revisão da origem |
+| Corte no executável | Vídeo de seis segundos sem áudio convertido em cópia de quatro segundos. Vínculo e filtro no inventário verificados. SHA-256 da origem preservado |
+| Interface de corte | Prévia e controles em 1366 × 825, 780 × 550 e 390 × 844 no Edge. A faixa estreita é um ensaio de layout no navegador |
+| Pacote | 1.119 entradas comparadas com a montagem. 16 verificações aprovadas, zero falhas e quatro casos sem verificação |
+
+A validação da distribuição incluiu inicialização, criação e persistência de dados fictícios, proteção de requisições locais, conflito de porta, segunda instância, fechamento e leitura de assinatura. O Windows retornou **NotSigned**.
+
+Ficaram sem verificação o Windows recém-instalado, a execução com rede fisicamente desconectada, o Windows 10 com outro perfil real e a abertura visual pelo navegador padrão, que é uma alternativa antiga. A janela atual usa WebView2. As verificações não garantem compatibilidade com todos os formatos de mídia.
+
+## Histórico
+
 Para a versão 1.2.0, consulte [resultados legíveis por máquina](EXP-002/RESULTADO_TESTES.json), [desempenho](EXP-002/RELATORIO_DESEMPENHO.md) e [revisão final](EXP-002/RELATORIO_REVISAO_FINAL.md). A execução abaixo está preservada como histórico.
 
 ## Resumo da execução
