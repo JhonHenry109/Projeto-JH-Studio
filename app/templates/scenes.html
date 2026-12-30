@@ -10,6 +10,7 @@
   </div>
 </div>
 
+<div id="cut-notice" class="cut-notice" role="status" hidden></div>
 <section id="timeline" class="card" aria-label="Linha do tempo" hidden></section>
 
 <section class="card card-body" aria-label="Filtros de cenas">
@@ -181,5 +182,6 @@
     </div>
   </form>
 </dialog>
+{% include "cut_dialog.html" %}
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/scenes.js') }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/cuts.js') }}" defer></script><script src="{{ url_for('static', filename='js/scenes.js') }}" defer></script>{% endblock %}

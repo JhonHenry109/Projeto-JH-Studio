@@ -414,6 +414,8 @@
   });
 
   async function init() {
+    const cut = new URLSearchParams(location.search).get('corte');
+    if (cut && /^corte-[A-Z0-9_-]{1,20}-[a-f0-9]{10}\.mp4$/.test(cut)) byId('files-q').value = cut;
     try {
       const results = await Promise.all([
         JH.api(projectUrl('')),

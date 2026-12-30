@@ -10,7 +10,7 @@ from flask import Flask, jsonify, render_template, request
 from .database import close_db, init_db
 from .errors import AppError
 
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.3.0"
 APP_IDENTIFIER = "jh-studio"
 
 
@@ -51,6 +51,8 @@ def create_app(test_config: dict | None = None) -> Flask:
         template_folder="templates",
         static_folder="static",
     )
+
+    app.jinja_env.globals["studio_version"] = APP_VERSION
 
     app.config.from_mapping(
         DATABASE=os.environ.get("JH_STUDIO_DATABASE", str(default_database)),

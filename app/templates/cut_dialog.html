@@ -1,0 +1,62 @@
+<dialog class="dialog dialog-xl" id="cut-dialog" aria-labelledby="cut-title">
+  <div class="dialog-form">
+    <header class="dialog-head">
+      <div><h2 id="cut-title">Cortar vídeo</h2><p class="card-sub" id="cut-scene"></p></div>
+      <button class="icon-btn" type="button" data-close-dialog aria-label="Fechar corte"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </header>
+    <div class="dialog-body">
+      <div id="cut-sources" class="field">
+        <label for="cut-source">Vídeo de origem</label>
+        <select id="cut-source"></select>
+      </div>
+      <p id="cut-feedback" role="status"></p>
+      <div id="cut-work" hidden>
+        <div class="cut-view">
+          <video id="cut-video" preload="metadata" playsinline controls aria-label="Prévia do vídeo de origem"></video>
+          <p id="cut-fallback" hidden>O Windows não reproduz este formato na prévia. Você ainda pode ajustar as marcas em segundos e gerar a cópia.</p>
+          <div class="cut-clock"><span id="cut-current">00:00,000</span><span id="cut-length"></span></div>
+          <div id="cut-rail">
+            <svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="1000" height="20" rx="3" class="cut-base"/>
+              <rect id="cut-selection" y="0" height="20" rx="3"/>
+              <rect id="cut-cursor" y="0" width="3" height="20"/>
+            </svg>
+            <input type="range" id="cut-left" min="0" step="1" aria-label="Ajustar início">
+            <input type="range" id="cut-right" min="0" step="1" aria-label="Ajustar fim">
+          </div>
+          <div class="cut-transport">
+            <button class="btn btn-secondary btn-sm" id="cut-play" type="button">Prévia do corte</button>
+            <button class="btn btn-ghost btn-sm" id="cut-reset" type="button">Restaurar marcas</button>
+          </div>
+        </div>
+        <div class="cut-controls">
+          <fieldset>
+            <legend>Trecho marcado</legend>
+            <label><input type="radio" name="cut-mode" value="keep" checked> Manter só o trecho</label>
+            <label><input type="radio" name="cut-mode" value="remove"> Remover o trecho</label>
+          </fieldset>
+          <p class="muted small" id="cut-hint"></p>
+          <div class="cut-times">
+            <div class="field">
+              <label for="cut-start">Início (s)</label>
+              <input type="number" id="cut-start" min="0" step="0.001" inputmode="decimal">
+              <button id="cut-in" class="btn btn-secondary btn-sm" type="button" aria-keyshortcuts="I">Marcar início · I</button>
+            </div>
+            <div class="field">
+              <label for="cut-end">Fim (s)</label>
+              <input type="number" id="cut-end" min="0" step="0.001" inputmode="decimal">
+              <button id="cut-out" class="btn btn-secondary btn-sm" type="button" aria-keyshortcuts="O">Marcar fim · O</button>
+            </div>
+          </div>
+          <div class="cut-total">Duração da cópia <strong id="cut-duration">—</strong></div>
+          <p class="small" id="cut-warning" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <footer class="dialog-foot">
+      <span class="small muted foot-left" id="cut-destination">A cópia fica em <b>Cortes JH</b> no projeto e será vinculada à cena. O original e os tempos do roteiro permanecem iguais.</span>
+      <button class="btn btn-secondary" type="button" data-close-dialog>Fechar</button>
+      <button type="button" class="btn btn-primary" id="cut-export" disabled>Salvar cópia MP4</button>
+    </footer>
+  </div>
+</dialog>

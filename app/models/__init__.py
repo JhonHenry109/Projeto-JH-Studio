@@ -243,6 +243,19 @@ def validate_project_payload(data: Any, *, partial: bool = False, existing: dict
     return result
 
 
+def validate_cut_payload(data, duration_ms: int) -> tuple[str, int, int]:
+    data = _as_dict(data)
+    mode = data.get("mode")
+    start, end = data.get("start_ms"), data.get("end_ms")
+    if mode not in ("keep", "remove"):
+        raise ValidationError("Selecione o que fazer com o trecho.")
+    if type(start) is not int or type(end) is not int or not 0 <= start < end <= duration_ms:
+        raise ValidationError("Confira as marcas de início e fim no vídeo.")
+    if end - start < 100 or duration_ms - (end - start) < (100 if mode == "remove" else 1):
+        raise ValidationError("Marque pelo menos 0,1 segundo e deixe uma parte do vídeo fora da seleção.")
+    return mode, start, end
+
+
 def validate_scene_payload(data: Any, *, partial: bool = False, existing: dict | None = None) -> dict:
     data = _as_dict(data)
     existing = existing or {}

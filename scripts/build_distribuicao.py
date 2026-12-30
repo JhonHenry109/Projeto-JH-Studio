@@ -5,10 +5,10 @@ Uso (ambiente de build):
 
 Pré-requisitos: .venv com requirements-build.txt instalado.
 Gera:
-    DISTRIBUICAO/1.2.0/JH-Studio/                       (one-folder PyInstaller + LEIA-ME + LICENCAS)
-    DISTRIBUICAO/1.2.0/JH-Studio-v1.2.0-Windows-x64.zip
-    DISTRIBUICAO/1.2.0/manifesto_distribuicao.json
-    DISTRIBUICAO/1.2.0/SHA256SUMS.txt
+    DISTRIBUICAO/1.3.0/JH-Studio/                       (one-folder PyInstaller + LEIA-ME + LICENCAS)
+    DISTRIBUICAO/1.3.0/JH-Studio-v1.3.0-Windows-x64.zip
+    DISTRIBUICAO/1.3.0/manifesto_distribuicao.json
+    DISTRIBUICAO/1.3.0/SHA256SUMS.txt
 
 O script não instala nada, não publica e não assina sem certificado informado.
 """
@@ -32,7 +32,7 @@ if str(ROOT) not in sys.path:
 
 from app import APP_VERSION  # noqa: E402
 
-VERSION_LABEL = "v1.2.0"
+VERSION_LABEL = "v1.3.0"
 ZIP_NAME = f"JH-Studio-{VERSION_LABEL}-Windows-x64.zip"
 DIST_DIR = ROOT / "DISTRIBUICAO" / APP_VERSION
 BUILD_DIR = ROOT / "build" / APP_VERSION

@@ -1,6 +1,8 @@
-# JH Studio 1.2.0
+# JH Studio 1.3.0
 
-**Edição desktop para revisão local em Windows x64.** A versão 1.2.0 está em `DISTRIBUICAO/1.2.0/` na máquina de montagem. O pacote é portátil, não assinado e não foi publicado. Confira o [guia de execução e integridade](docs/EXP-002/RELATORIO_RELEASE.md) e as [mudanças](docs/EXP-002/CHANGELOG.md).
+**Edição desktop para revisão local em Windows x64.** O ZIP portátil está em `DISTRIBUICAO/1.3.0/` na máquina de montagem. O executável não tem assinatura digital. Consulte o [guia de corte e verificação](docs/CORTES.md). A [documentação de 1.2.0](docs/EXP-002/RELATORIO_RELEASE.md) continua disponível para a edição anterior.
+
+Em **Cenas**, escolha a cena e clique em **Cortar vídeo**. Marque o início e o fim no arquivo de origem com as alças, os campos em segundos ou as teclas **I** e **O**. Mantenha só a seleção ou retire a parte marcada, assista à prévia e clique em **Salvar cópia MP4**. Para esse recurso, mantenha FFmpeg e FFprobe disponíveis na mesma instalação local.
 
 Extraia o ZIP inteiro em uma nova pasta e abra `JH-Studio/JH-Studio.exe`. Use **Ctrl+K** para buscar uma área, **Ctrl+B** para recolher a barra e as **setas** para escolher uma cena no trilho. Em Preferências, ajuste movimento e densidade. Em Versões, escolha dois registros para ver diferenças. Consulte as pendências em Validação antes de copiar um relatório.
 

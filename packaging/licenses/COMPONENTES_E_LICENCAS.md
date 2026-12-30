@@ -1,7 +1,7 @@
-# Componentes distribuídos e licenças — JH Studio 1.2.0
+# Componentes distribuídos e licenças — JH Studio 1.3.0
 
-Esta pasta acompanha o `JH-Studio-v1.2.0-Windows-x64.zip` e a pasta
-`DISTRIBUICAO/1.2.0/JH-Studio`. Os textos integrais das licenças disponíveis
+Esta pasta acompanha o `JH-Studio-v1.3.0-Windows-x64.zip` e a pasta
+`DISTRIBUICAO/1.3.0/JH-Studio`. Os textos integrais das licenças disponíveis
 estão nos arquivos ao lado. Este documento é um resumo informativo e
 não substitui os textos legais.
 

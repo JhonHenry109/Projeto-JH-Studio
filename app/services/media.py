@@ -41,6 +41,18 @@ def _resolve_binary(binary) -> str | None:
     return None
 
 
+def editing_tools() -> tuple[str, str]:
+    """Usa FFmpeg somente da mesma instalação local do FFprobe."""
+    from ..errors import AppError
+
+    probe = _resolve_binary(_config("FFPROBE_BINARY", "ffprobe"))
+    if probe:
+        encoder = Path(probe).with_name("ffmpeg.exe" if os.name == "nt" else "ffmpeg")
+        if encoder.is_file() and not encoder.is_symlink():
+            return probe, str(encoder)
+    raise AppError("Para cortar, disponibilize FFmpeg e FFprobe juntos no PATH do Windows e reabra o Studio.")
+
+
 def ffprobe_available() -> bool:
     return bool(_resolve_binary(_config("FFPROBE_BINARY", "ffprobe")))
 

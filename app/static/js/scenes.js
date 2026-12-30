@@ -219,6 +219,8 @@
       info.replaceChildren(desc,badge(labels.sceneStatus[scene.status],toneFor(scene.status)),
         h('span',{class:'mono',text:formatDuration(scene.start_seconds)+' → '+formatDuration(scene.end_seconds)}),
         h('button',{class:'btn btn-secondary btn-sm',type:'button',onClick:()=>editScene(chosen)},readOnly?'Consultar':'Abrir ficha'));
+      if (!readOnly) info.append(h('button', {class:'btn btn-primary btn-sm', type:'button',
+        onClick:()=>JH.openCut(scene)},icon('cut'),'Cortar vídeo'));
       container.querySelectorAll('.clip').forEach(x=>x.classList.toggle('chosen',x===button));
     }
     for (const [i,scene] of sorted.entries()) {
@@ -291,6 +293,9 @@
         }
       });
       const editBtn = h('button', { class: 'icon-btn', type: 'button', title: 'Editar cena', 'aria-label': 'Editar cena ' + scene.code, disabled: readOnly, onClick: function () { editScene(scene.id); } }, icon('edit'));
+      const cutBtn = h('button', {class: 'icon-btn', type: 'button', title: 'Cortar vídeo',
+        'aria-label': 'Cortar vídeo da cena ' + scene.code, disabled: readOnly,
+        onClick: () => JH.openCut(scene)}, icon('cut'));
       const delBtn = h('button', { class: 'icon-btn danger', type: 'button', title: 'Excluir cena', 'aria-label': 'Excluir cena ' + scene.code, disabled: readOnly, onClick: function () { deleteScene(scene); } }, icon('trash'));
       const desc = (scene.description || '').trim();
       const sub = [scene.technique, desc ? desc.slice(0, 100) + (desc.length > 100 ? '…' : '') : ''].filter(Boolean).join(' · ');
@@ -302,7 +307,7 @@
         h('td', { class: 'nowrap', text: formatDuration(scene.duration_seconds) }),
         h('td', {}, select),
         h('td', { class: 'nowrap' }, scene.file_count ? h('span', { class: 'small', text: scene.file_count + ' ' + plural(scene.file_count, 'arquivo', 'arquivos') }) : badge('Nenhum', 'gray')),
-        h('td', { class: 'actions' }, h('div', { class: 'row-actions' }, editBtn, delBtn))
+        h('td', { class: 'actions' }, h('div', { class: 'row-actions' }, cutBtn, editBtn, delBtn))
       );
       tbody.appendChild(row);
     });
@@ -462,6 +467,11 @@
         await loadSequences();
       } catch (error) { toast(error.message, 'error'); }
     }, 'Salvando...');
+  });
+
+  document.addEventListener('jh-cut-saved', async () => {
+    state.filesReady = false;
+    await loadScenes();
   });
 
   document.addEventListener('DOMContentLoaded', async function () {

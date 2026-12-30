@@ -16,6 +16,8 @@ instance/*
 *.view.json
 REVISAO_CHATGPT/004_EXP-002/
 DISTRIBUICAO/1.2.0/
+DISTRIBUICAO/1.3.0/
+REVISAO_CHATGPT/005_CORTES/
 *.sqlite3-shm
 *.db
 

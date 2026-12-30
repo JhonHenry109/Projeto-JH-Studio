@@ -273,6 +273,7 @@ class ServerController:
     def stop(self) -> None:
         self.stop_event.set()
         self.close_server()
+        self.app.extensions["job_manager"].stop_cuts()
         self.done.wait(timeout=8)
         self.close_server()
 

@@ -9,9 +9,9 @@ executável real, valida páginas/API/banco, testa instância única, conflito d
 porta, persistência, encerramento seguro e mede desempenho.
 
 Não altera o banco real do projeto nem processos de terceiros. Gera:
-    REVISAO_CHATGPT/004_EXP-002/resultados/testes_distribuicao.json
-    REVISAO_CHATGPT/004_EXP-002/resultados/testes_distribuicao.txt
-    REVISAO_CHATGPT/004_EXP-002/resultados/logs/*.log
+    REVISAO_CHATGPT/005_CORTES/resultados/testes_distribuicao.json
+    REVISAO_CHATGPT/005_CORTES/resultados/testes_distribuicao.txt
+    REVISAO_CHATGPT/005_CORTES/resultados/logs/*.log
 """
 from __future__ import annotations
 
@@ -40,8 +40,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ZIP = ROOT / "DISTRIBUICAO" / "1.2.0" / "JH-Studio-v1.2.0-Windows-x64.zip"
-EVIDENCE_DIR = ROOT / "REVISAO_CHATGPT" / "004_EXP-002"
+DEFAULT_ZIP = ROOT / "DISTRIBUICAO" / "1.3.0" / "JH-Studio-v1.3.0-Windows-x64.zip"
+EVIDENCE_DIR = ROOT / "REVISAO_CHATGPT" / "005_CORTES"
 RESULT_DIR = EVIDENCE_DIR / "resultados"
 LOG_DIR = RESULT_DIR / "logs"
 PAGE_PATHS = [
@@ -685,14 +685,14 @@ class Harness:
             return {"detalhes": f"{total_files} arquivos, {total_bytes} bytes; sem banco pessoal, credenciais, caminhos particulares, FFprobe ou FFmpeg.", "arquivos": total_files, "bytes": total_bytes}
 
         def step_hashes_and_metadata():
-            manifest_path = ROOT / "DISTRIBUICAO" / "1.2.0" / "manifesto_distribuicao.json"
+            manifest_path = ROOT / "DISTRIBUICAO" / "1.3.0" / "manifesto_distribuicao.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             if manifest["artefatos"]["zip"]["sha256"] != zinfo["zip_sha256"]:
                 raise AssertionError("Hash do ZIP diverge do manifesto.")
             if manifest["artefatos"]["executavel"]["sha256"] != zinfo["exe_sha256"]:
                 raise AssertionError("Hash do executável diverge do manifesto.")
             sums = {}
-            for line in (ROOT / "DISTRIBUICAO" / "1.2.0" / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+            for line in (ROOT / "DISTRIBUICAO" / "1.3.0" / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
                 digest, name = line.split("  ", 1)
                 sums[name] = digest
             if sums.get(self.zip_path.name) != zinfo["zip_sha256"]:
@@ -706,7 +706,7 @@ class Harness:
                 {"JH_TEST_PATH": str(bundle_dir / "JH-Studio.exe")},
             )
             version = json.loads(version_output)
-            if not str(version.get("FileVersion", "")).startswith("1.2.0"):
+            if not str(version.get("FileVersion", "")).startswith("1.3.0"):
                 raise AssertionError(f"Versão PE inesperada: {version}")
             signature_output = run_powershell(
                 "$s=Get-AuthenticodeSignature -FilePath ([WildcardPattern]::Escape($env:JH_TEST_PATH)) -ErrorAction Stop;"
@@ -741,7 +741,7 @@ class Harness:
                         raise AssertionError(f"Health inválido: {health['status']}")
                     if payload.get("aplicacao") != "JH Studio" or payload.get("identificador") != "jh-studio" or payload.get("status") != "ok":
                         raise AssertionError(f"Identidade inesperada: {payload}")
-                    if payload.get("versao") != "1.2.0" or payload.get("schema") != 1 or payload.get("api") != 1:
+                    if payload.get("versao") != "1.3.0" or payload.get("schema") != 1 or payload.get("api") != 1:
                         raise AssertionError(f"Versão/schema inesperados: {payload}")
                     if payload.get("ffprobe_disponivel") is not False:
                         raise AssertionError("FFprobe não deveria estar disponível no PATH mínimo.")
@@ -809,6 +809,8 @@ class Harness:
                         response = app.api.request("GET", path)
                         if response["status"] != 200 or "JH Studio" not in response["body"] or "Traceback" in response["body"]:
                             raise AssertionError(f"Página {path} falhou: HTTP {response['status']}")
+                        if "1.3.0 · Dados neste computador" not in response["body"]:
+                            raise AssertionError("Versão do rodapé diferente da versão do executável.")
                         timings.append({"pagina": path, "rotulo": label, "ms": response["ms"], "bytes": len(response["body"])})
                     for static_path in ["/static/css/style.css", "/static/js/app.js", "/static/js/dashboard.js", "/static/favicon.svg"]:
                         response = app.api.request("GET", static_path, raw=True)
@@ -1162,7 +1164,7 @@ class Harness:
         json_text = sanitize(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", self.replacements)
         (RESULT_DIR / "testes_distribuicao.json").write_text(json_text, encoding="utf-8")
         lines = [
-            "TESTES DA DISTRIBUIÇÃO PORTÁTIL — JH STUDIO 1.2.0",
+            "TESTES DA DISTRIBUIÇÃO PORTÁTIL — JH STUDIO 1.3.0",
             f"Execução (UTC): {self.started_at}",
             f"Duração total: {duration}s",
             f"Resultado: {summary['resultado'].upper()}",

@@ -1,5 +1,19 @@
 # Rotas HTTP e API
 
+## Corte local na edição 1.3.0
+
+Todas as rotas abaixo são relativas a `/api/projects/<project_id>`. Prepare o vídeo com o mesmo cookie de sessão usado na prévia e na exportação. O identificador do arquivo deve pertencer ao inventário do projeto. A interface prioriza as associações da cena.
+
+| Rota | Operação |
+|---|---|
+| `POST /scenes/<scene_id>/cuts/<file_id>/prepare` | Lê duração e presença de áudio. Retorna duration_ms, has_audio e revision. Autoriza a prévia dessa origem na sessão |
+| `GET /scenes/<scene_id>/cuts/<file_id>/preview` | Transmissão do vídeo preparado. Suporta Range e resposta 206 |
+| `POST /scenes/<scene_id>/cuts/<file_id>` | Envie revision, mode (keep ou remove), start_ms e end_ms inteiros relativos ao arquivo. Retorna 202 e job |
+| `GET /cuts/status` | Última operação de corte. Ao concluir, job.result inclui scene_id, file_id, rel_path e duration_seconds |
+| `POST /cuts/cancel` | Recebe job_id e solicita cancelamento antes da publicação da cópia. Verifique o estado final pelo status |
+
+A sessão só prepara um vídeo por vez. Origem trocada requer nova preparação. Escritas exigem o token CSRF e um projeto ativo. A API não aceita comandos, nomes de saída ou caminhos arbitrários para o corte.
+
 ## Extensões da edição desktop 1.2.0
 
 O contrato continua na versão 1. Verifique a origem, use a porta do serviço e envie o token de sessão nas duas escritas.

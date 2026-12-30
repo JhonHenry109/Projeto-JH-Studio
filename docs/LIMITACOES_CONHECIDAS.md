@@ -1,5 +1,9 @@
 # Limitações conhecidas
 
+## Corte rápido 1.3.0
+
+Um vídeo e um trecho por operação. Os tempos são relativos ao arquivo de origem. A prévia pode depender do codec disponível no Windows e os cortes respeitam os quadros de vídeo. A cópia é recodificada em H.264 com a primeira faixa de áudio em AAC, se houver. Outras faixas, legendas separadas e capítulos não são preservados na cópia. O original é mantido. São necessários FFmpeg com libx264 e AAC e FFprobe com suporte a fd. A exportação usa um limite de 30 minutos de processamento. Uma interrupção abrupta pode deixar um temporário em Cortes JH. Consulte o [guia](CORTES.md).
+
 ## Revisão 1.2.0
 
 Consulte as [limitações verificadas](EXP-002/RELATORIO_REVISAO_FINAL.md) e o [modelo de ameaças](EXP-002/MODELO_AMEACAS.md). Esta edição usa janela WebView2, pagina listas na interface e aceita cancelamento antes da confirmação da transação. A comparação de versões depende dos hashes registrados. Diretórios sem leitura ou acima da profundidade configurada impedem a marcação automática de ausências naquela varredura. O inventário e a renderização manual não acompanham ferramentas externas em tempo real.

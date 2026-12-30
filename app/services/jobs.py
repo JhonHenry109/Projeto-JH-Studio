@@ -28,6 +28,7 @@ class Job:
         self.message = "Operação na fila."
         self.result = None
         self.cancelled = threading.Event()
+        self.finished = threading.Event()
         self.accepting = True
         self.error = None
         self.created_at = now_iso()
@@ -70,7 +71,8 @@ class JobManager:
     def start(self, project_id: int, kind: str, scope: str, target, app) -> dict:
         with self._lock:
             for job in self._jobs.values():
-                if job.project_id == project_id and job.scope == scope and job.state in {"queued", "running"}:
+                same_resource = job.scope == scope or {job.scope, scope} == {"inventory", "cuts"}
+                if job.project_id == project_id and same_resource and job.state in {"queued", "running"}:
                     raise ConflictError("Já existe uma operação em andamento para este projeto. Aguarde a conclusão.")
             if sum(j.state in {"queued", "running"} for j in self._jobs.values()) >= min(3, self._max_jobs):
                 raise ConflictError("Há operações em andamento. Aguarde uma conclusão.")
@@ -87,10 +89,21 @@ class JobManager:
         thread.start()
         return job.to_dict()
 
-    def cancel(self, project_id, job_id):
+    def stop_cuts(self):
+        """No fechamento normal, interrompe o codificador e aguarda a limpeza."""
+        with self._lock:
+            jobs = [job for job in self._jobs.values()
+                    if job.scope == "cuts" and job.state in {"queued", "running"}]
+            for job in jobs:
+                if job.accepting:
+                    job.cancelled.set()
+        for job in jobs:
+            job.finished.wait(timeout=5)
+
+    def cancel(self, project_id, job_id, *, scope="inventory"):
         with self._lock:
             job = self._jobs.get(job_id)
-            if not job or job.project_id != project_id or job.scope != "inventory":
+            if not job or job.project_id != project_id or job.scope != scope:
                 raise ConflictError("Operação não encontrada para o projeto.")
             if not job.accepting or job.state not in {"queued", "running"}:
                 raise ConflictError("A operação já chegou à gravação ou terminou.")
@@ -135,7 +148,8 @@ class JobManager:
                 get_db().rollback()
                 with self._lock:
                     job.state = "cancelled"
-                    job.message = "Operação cancelada. Alterações do inventário descartadas."
+                    job.message = ("Corte cancelado. Original preservado." if job.scope == "cuts"
+                                   else "Operação cancelada. Alterações do inventário descartadas.")
                     job.finished_at = now_iso()
             except AppError as exc:
                 with self._lock:
@@ -150,6 +164,8 @@ class JobManager:
                     job.error = "Falha inesperada durante a operação. Consulte o terminal."
                     job.message = "Operação não concluída."
                     job.finished_at = now_iso()
+            finally:
+                job.finished.set()
 
     def get(self, job_id: str) -> dict | None:
         with self._lock:

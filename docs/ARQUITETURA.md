@@ -1,5 +1,11 @@
 # Arquitetura do JH Studio
 
+## Edição de cenas 1.3.0
+
+O painel de corte usa vídeo HTML e duas marcas sobre o arquivo do inventário. O navegador simula a seleção na prévia. O serviço `cut_service.py` relê o vídeo pelo FFprobe na preparação e verifica a revisão da origem antes de iniciar e concluir. O FFmpeg recebe descritores de entrada e saída já abertos, sem shell. O codificador trabalha em segundo plano e permite cancelamento. O inventário não roda ao mesmo tempo que um corte no mesmo projeto.
+
+O Studio verifica a duração da cópia temporária, registra arquivos, vínculos e atividade em uma transação e publica o MP4 sem substituir um destino. Erros normais revertem o registro e acionam a limpeza. A gravação no disco e a transação SQLite não formam uma operação atômica conjunta em caso de queda de energia. O esquema SQLite e a API continuam na versão 1.
+
 A [arquitetura da edição 1.2.0](EXP-002/ARQUITETURA.md) atualiza o desenho abaixo. O desktop usa WebView2. Preferências ficam em um JSON adjacente ao banco. O inventário aceita cancelamento cooperativo. A inspeção opcional usa somente o descritor do arquivo aberto. As seções anteriores sobre navegador externo ou janela de controle têm valor histórico.
 
 ## 1. Visão geral

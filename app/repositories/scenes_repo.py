@@ -142,6 +142,13 @@ def delete_scene(connection, project_id: int, scene_id: int) -> None:
     connection.execute("DELETE FROM scenes WHERE project_id = ? AND id = ?", (project_id, scene_id))
 
 
+def attach_cut(connection, scene_id: int, file_id: int) -> None:
+    now = now_iso()
+    connection.execute("INSERT INTO scene_files(scene_id, file_id, created_at) VALUES(?,?,?)",
+                       (scene_id, file_id, now))
+    connection.execute("UPDATE scenes SET updated_at = ? WHERE id = ?", (now, scene_id))
+
+
 def set_scene_files(connection, scene_id: int, file_ids: list[int]) -> None:
     connection.execute("DELETE FROM scene_files WHERE scene_id = ?", (scene_id,))
     now = now_iso()
