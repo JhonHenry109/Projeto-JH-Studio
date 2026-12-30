@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
-import shutil
 import subprocess
 from fractions import Fraction
 from pathlib import Path
@@ -25,9 +25,20 @@ def _resolve_binary(binary) -> str | None:
         return None
     text = str(binary)
     path = Path(text)
-    if path.is_absolute() or os.sep in text or "/" in text:
-        return str(path) if path.is_file() else None
-    return shutil.which(text)
+    names = {"ffprobe.exe"} if os.name == "nt" else {"ffprobe"}
+    if path.is_absolute():
+        return str(path) if path.name.lower() in names and path.is_file() and not path.is_symlink() else None
+    if text.lower() not in ("ffprobe", "ffprobe.exe"):
+        return None
+    # Ignora diretório corrente, caminhos relativos e scripts de comandos.
+    for folder in os.get_exec_path():
+        base = Path(folder)
+        if not base.is_absolute() or base.as_posix().startswith("//") or base == Path.cwd():
+            continue
+        candidate = base / ("ffprobe.exe" if os.name == "nt" else "ffprobe")
+        if candidate.is_file():
+            return str(candidate.resolve())
+    return None
 
 
 def ffprobe_available() -> bool:
@@ -42,7 +53,7 @@ def _parse_fraction(raw) -> float | None:
         return None
     try:
         value = float(Fraction(text))
-    except (ValueError, ZeroDivisionError):
+    except (ValueError, ZeroDivisionError, OverflowError):
         return None
     if value <= 0 or value > 1000:
         return None
@@ -54,7 +65,7 @@ def _to_float(raw) -> float | None:
         value = float(raw)
     except (TypeError, ValueError):
         return None
-    if value <= 0 or value != value:
+    if value <= 0 or not math.isfinite(value):
         return None
     return round(value, 3)
 
@@ -69,41 +80,38 @@ def inspect_media_file(path: str | Path) -> dict | None:
         return None
     timeout = int(_config("FFPROBE_TIMEOUT", 15))
     file_path = Path(path)
-    if not file_path.is_file():
+    if not file_path.is_file() or file_path.is_symlink() or file_path.stat().st_nlink > 1:
         return None
     command = [
         binary,
         "-v", "error",
         "-print_format", "json",
-        "-show_format",
-        "-show_streams",
-        str(file_path),
+        "-protocol_whitelist", "fd",
+        "-probesize", "10000000", "-analyzeduration", "8000000",
+        "-show_entries", "format=duration:stream=codec_type,codec_name,duration,width,height,avg_frame_rate,r_frame_rate:stream_disposition=attached_pic",
+        "-i", "fd:",
     ]
     creationflags = 0x08000000 if os.name == "nt" else 0  # CREATE_NO_WINDOW
     try:
-        completed = subprocess.run(
-            command,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout,
-            shell=False,
-            check=False,
-            creationflags=creationflags,
-        )
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        logger.debug("FFprobe falhou para %s: %s", file_path.name, exc)
+        # A entrada é o arquivo aberto. O analisador não recebe um caminho nem permissão de rede.
+        with file_path.open("rb") as handle:
+            completed = subprocess.run(
+                command, stdin=handle, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                timeout=timeout, shell=False, check=False, creationflags=creationflags,
+                env={k:v for k,v in os.environ.items() if k.upper() in {
+                    "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LANG", "SYSTEMDRIVE"
+                }},
+            )
+        if completed.returncode or len(completed.stdout) > 1048576:
+            return None
+        payload = json.loads(completed.stdout)
+    except (OSError, subprocess.TimeoutExpired, ValueError, RecursionError):
         return None
-    if completed.returncode != 0:
-        logger.debug("FFprobe retornou %s para %s: %s", completed.returncode, file_path.name, completed.stderr.strip()[:200])
+    if not isinstance(payload, dict) or not isinstance(payload.get("streams"), list):
         return None
-    try:
-        payload = json.loads(completed.stdout or "{}")
-    except json.JSONDecodeError:
+    if not isinstance(payload.get("format", {}), dict):
         return None
-
-    streams = payload.get("streams") or []
+    streams = [s for s in payload["streams"] if isinstance(s, dict) and isinstance(s.get("disposition", {}), dict)]
     fmt = payload.get("format") or {}
     video_stream = None
     for stream in streams:

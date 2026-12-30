@@ -12,8 +12,14 @@ from ..services import demo_service, project_service
 from ..services.dashboard_service import get_dashboard
 from ..services.media import ffprobe_available
 from .helpers import json_body
+from ..services.preferences import save_view
 
 bp = Blueprint("api_common", __name__, url_prefix="/api")
+
+
+@bp.patch("/preferences")
+def update_preferences():
+    return jsonify(save_view(json_body()))
 
 
 @bp.get("/health")

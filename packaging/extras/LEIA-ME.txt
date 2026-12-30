@@ -1,6 +1,6 @@
 ====================================================================
- JH STUDIO 1.0 — GESTÃO LOCAL DE PRODUÇÃO AUDIOVISUAL
- Versão 1.1.0 — Windows x64 (portátil)
+ JH STUDIO 1.2 — GESTÃO LOCAL DE PRODUÇÃO AUDIOVISUAL
+ Versão 1.2.0 — Windows x64 (portátil)
 ====================================================================
 
 O JH Studio organiza projetos audiovisuais: inventário de arquivos,
@@ -16,7 +16,14 @@ computador. O aplicativo não envia dados para a internet.
 2. Abra a pasta extraída "JH-Studio" e dê dois cliques em:
       JH-Studio.exe
 3. A janela do Studio abre com uma claquete animada. Pule com Esc.
-4. Use Ctrl+K para buscar uma seção ou os atalhos do projeto ativo.
+4. Use Ctrl+K para buscar seções e Ctrl+B para recolher a navegação.
+   Ajuste densidade e movimento em Preferências. Use as setas na
+   linha do tempo, depois Abra a ficha para consultar as associações.
+   A linha organiza o conjunto filtrado da página por tempo de início.
+   Em Versões, selecione duas datas e expanda os grupos de arquivos.
+   Em Arquivos, cancelar antes da gravação descarta a transação.
+   O Studio não inicia renderizações. Registre o estado manualmente.
+   A opção Entrega abre os relatórios locais. Revise antes de copiar.
 5. Para sair, feche a janela. A janela usa o Microsoft Edge WebView2
    Runtime do Windows. O navegador padrão não precisa estar aberto.
 
@@ -70,6 +77,9 @@ checkpoints, renderizações, validação, relatórios e contexto para IA.
 Somente a leitura de metadados de mídia (duração, resolução, codecs e
 FPS dos vídeos) fica marcada como "não verificado".
 
+O analisador precisa aceitar o protocolo fd. FFprobe sem esse recurso
+não consegue determinar a duração. Uma versão verificada no PATH
+também é aceita. Não use mídia de procedência desconhecida.
 Se você já tiver uma cópia licenciada do FFprobe para Windows x64 e
 quiser ativar a inspeção de mídia, coloque o arquivo em:
 
@@ -82,7 +92,7 @@ sites não confiáveis.
 --------------------------------------------------------------------
  SEGURANÇA E ASSINATURA DIGITAL
 --------------------------------------------------------------------
-Esta versão 1.1.0 é distribuída SEM assinatura digital pública
+Esta versão 1.2.0 é distribuída SEM assinatura digital pública
 (Authenticode). Ela não foi assinada com certificado autoassinado
 para parecer confiável. Ao baixar o ZIP pela internet, o Windows
 (SmartScreen) ou o navegador pode mostrar um aviso; isso não é uma
@@ -93,7 +103,7 @@ Antes de executar, confira o hash SHA-256 do ZIP e do executável
 contra o arquivo SHA256SUMS.txt que acompanha a distribuição. No
 PowerShell, na pasta do ZIP:
 
-   Get-FileHash .\JH-Studio-v1.1.0-Windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\JH-Studio-v1.2.0-Windows-x64.zip -Algorithm SHA256
 
 Depois de extrair, na pasta JH-Studio:
 

@@ -1,5 +1,11 @@
 # Limitações conhecidas
 
+## Revisão 1.2.0
+
+Consulte as [limitações verificadas](EXP-002/RELATORIO_REVISAO_FINAL.md) e o [modelo de ameaças](EXP-002/MODELO_AMEACAS.md). Esta edição usa janela WebView2, pagina listas na interface e aceita cancelamento antes da confirmação da transação. A comparação de versões depende dos hashes registrados. Diretórios sem leitura ou acima da profundidade configurada impedem a marcação automática de ausências naquela varredura. O inventário e a renderização manual não acompanham ferramentas externas em tempo real.
+
+## Histórico do MVP
+
 Este documento lista o que o MVP 001 **não** faz ou faz com limites claros. As limitações são intencionais para manter o escopo, a segurança e a compreensibilidade do projeto.
 
 ## Aplicação e ambiente

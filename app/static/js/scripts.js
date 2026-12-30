@@ -52,6 +52,9 @@
       if (state.currentId !== id) return;
       byId('script-detail-title').textContent = script.filename;
       byId('script-detail-meta').textContent = script.kind.toUpperCase() + ' · ' + script.blocks.length + ' ' + plural(script.blocks.length, 'bloco', 'blocos') + ' · ' + formatBytes(script.size_bytes) + ' · importado em ' + formatDateTime(script.created_at);
+      const find=byId('find-block');
+      find.value='';
+      find.oninput=()=>renderBlocks(script);
       renderBlocks(script);
     } catch (error) {
       body.replaceChildren(h('div', { class: 'inline-empty', text: error.message }));
@@ -71,7 +74,14 @@
     } else {
       body.appendChild(h('p', { class: 'small muted', text: 'Parágrafos do roteiro. Arquivos TXT/MD não têm tempos; informe início e fim ao cadastrar a cena.' }));
     }
-    script.blocks.forEach(function (block) {
+    const term=byId('find-block').value.trim().toLocaleLowerCase();
+    const filtered=script.blocks.filter(b=>[b.index,b.text,b.start_label].join(' ').toLocaleLowerCase().includes(term));
+    if (!filtered.length) {
+      body.append(h('p',{class:'inline-empty',text:'Nenhum trecho corresponde à busca.'}));
+      return;
+    }
+    const rows=JH.paginate(body,filtered,state,()=>renderBlocks(script),script.id+':'+term,50);
+    rows.forEach(function (block) {
       const useBtn = h('button', {
         class: 'btn btn-secondary btn-sm', type: 'button', disabled: readOnly,
         title: readOnly ? 'Restaure o projeto para criar cenas.' : 'Abrir o formulário de cena com este trecho',

@@ -13,6 +13,9 @@ instance/*
 !instance/.gitkeep
 *.sqlite3
 *.sqlite3-wal
+*.view.json
+REVISAO_CHATGPT/004_EXP-002/
+DISTRIBUICAO/1.2.0/
 *.sqlite3-shm
 *.db
 

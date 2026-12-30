@@ -5,10 +5,10 @@ Uso (ambiente de build):
 
 Pré-requisitos: .venv com requirements-build.txt instalado.
 Gera:
-    DISTRIBUICAO/JH-Studio/                       (one-folder PyInstaller + LEIA-ME + LICENCAS)
-    DISTRIBUICAO/JH-Studio-v1.1.0-Windows-x64.zip
-    DISTRIBUICAO/manifesto_distribuicao.json
-    DISTRIBUICAO/SHA256SUMS.txt
+    DISTRIBUICAO/1.2.0/JH-Studio/                       (one-folder PyInstaller + LEIA-ME + LICENCAS)
+    DISTRIBUICAO/1.2.0/JH-Studio-v1.2.0-Windows-x64.zip
+    DISTRIBUICAO/1.2.0/manifesto_distribuicao.json
+    DISTRIBUICAO/1.2.0/SHA256SUMS.txt
 
 O script não instala nada, não publica e não assina sem certificado informado.
 """
@@ -32,10 +32,10 @@ if str(ROOT) not in sys.path:
 
 from app import APP_VERSION  # noqa: E402
 
-VERSION_LABEL = "v1.1.0"
+VERSION_LABEL = "v1.2.0"
 ZIP_NAME = f"JH-Studio-{VERSION_LABEL}-Windows-x64.zip"
-DIST_DIR = ROOT / "DISTRIBUICAO"
-BUILD_DIR = ROOT / "build"
+DIST_DIR = ROOT / "DISTRIBUICAO" / APP_VERSION
+BUILD_DIR = ROOT / "build" / APP_VERSION
 PYINSTALLER_DIST = BUILD_DIR / "pyinstaller-dist"
 PYINSTALLER_WORK = BUILD_DIR / "pyinstaller-work"
 BUNDLE_NAME = "JH-Studio"
@@ -68,7 +68,7 @@ def run_pyinstaller() -> None:
         str(PYINSTALLER_WORK),
         str(spec),
     ]
-    BUILD_DIR.mkdir(exist_ok=True)
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
     log_path = BUILD_DIR / "pyinstaller.log"
     print("Executando PyInstaller (one-folder, sem console)...")
     with log_path.open("w", encoding="utf-8") as log:
@@ -89,7 +89,9 @@ def run_pyinstaller() -> None:
 
 def copy_clean(source: Path, destination: Path) -> None:
     if destination.exists():
-        shutil.rmtree(destination)
+        if destination.resolve() != destination or not destination.is_relative_to(DIST_DIR):
+            raise SystemExit("Destino inesperado para a montagem.")
+        raise SystemExit("Esta montagem já existe. Preserve a pasta da versão antes de recompilar.")
     shutil.copytree(source, destination)
 
 
@@ -130,7 +132,7 @@ def assemble_tree(signed: bool, signature_status: str) -> Path:
         f"Compilado em (UTC): {utc_now()}",
         "",
         "Dados do usuário: %LOCALAPPDATA%\\JHStudio",
-        "Site do projeto: ainda não publicado (repositório GitHub futuro)",
+        "Distribuição portátil para revisão local.",
     ]
     if signed:
         info_lines.append("Certificado: informado no momento do build; consulte o relatório de assinatura.")
@@ -190,12 +192,15 @@ def write_manifest(target: Path, zip_path: Path, signed: bool, signature_status:
         "ferramentas": {
             "pyinstaller": "6.16.0",
             "waitress": "3.0.2",
-            "flask": "3.1.2",
+            "flask": "3.1.3",
             "pillow_build_only": "13.0.0",
         },
         "dependencias_incluidas": [
             "Python 3.12.10 (embutido)",
-            "Flask 3.1.2",
+            "Flask 3.1.3",
+            "pywebview 6.2.1", "pythonnet 3.2.1", "clr_loader 0.3.1",
+            "cffi 2.1.1", "bottle 0.13.5", "proxy_tools 0.1.0",
+            "typing_extensions 4.16.0", "pycparser 3.12",
             "Werkzeug 3.1.9",
             "Jinja2 3.1.6",
             "MarkupSafe 3.0.4",
@@ -273,10 +278,14 @@ def sign_with_script(target: Path, thumbprint: str) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Compila a distribuição portátil do JH Studio.")
-    parser.add_argument("--sign-thumbprint", default=os.environ.get("JH_STUDIO_SIGN_CERT_THUMBPRINT", ""), help="Thumbprint de certificado já instalado no repositório do usuário (opcional).")
+    parser.add_argument("--sign-thumbprint", default="", help="Thumbprint de certificado já instalado no repositório do usuário (opcional).")
     parser.add_argument("--skip-build", action="store_true", help="Reaproveita build/pyinstaller-dist existente (montagem rápida).")
     args = parser.parse_args()
 
+    if DIST_DIR.resolve() != DIST_DIR or BUILD_DIR.resolve() != BUILD_DIR:
+        raise SystemExit("Escolha destinos de build locais, sem junções.")
+    if DIST_DIR.exists() and any(DIST_DIR.iterdir()):
+        raise SystemExit("A pasta desta versão já contém arquivos. Preserve a montagem antes de recompilar.")
     icon = ROOT / "packaging" / "assets" / "jh_studio.ico"
     if not icon.is_file():
         subprocess.run([sys.executable, str(ROOT / "scripts" / "gerar_icone.py")], cwd=str(ROOT), check=True)

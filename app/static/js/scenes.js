@@ -65,7 +65,8 @@
     } else if (!filtered.length) {
       box.appendChild(h('div', { class: 'check-list-empty', text: 'Nenhum arquivo corresponde ao filtro.' }));
     } else {
-      filtered.slice(0, 400).forEach(function (file) {
+      const page=state.filePage || (state.filePage={});
+      JH.paginate(box,filtered,page,renderFileChecklist,term,80).forEach(function (file) {
         const checkbox = h('input', { type: 'checkbox', checked: state.selectedFiles.has(file.id), disabled: readOnly, 'aria-label': 'Associar ' + file.rel_path });
         checkbox.addEventListener('change', function () {
           if (checkbox.checked) state.selectedFiles.add(file.id);
@@ -79,9 +80,7 @@
           h('span', { class: 'check-text' }, file.rel_path, h('span', { class: 'check-note', text: notes.join(' · ') }))
         ));
       });
-      if (filtered.length > 400) {
-        box.appendChild(h('div', { class: 'check-list-empty', text: 'Mostrando 400 de ' + filtered.length + ' arquivos. Refine a busca.' }));
-      }
+      box.scrollTop=0;
     }
     updateFileCount();
   }
@@ -108,6 +107,10 @@
   let dialogRequest = 0;
   async function openSceneDialog(scene, reference) {
     const request = ++dialogRequest;
+    if (!state.filesReady) {
+      await loadFiles();
+      if (request!==dialogRequest || !state.filesReady) return;
+    }
     let timeline = null;
     if (!scene) {
       try {
@@ -170,10 +173,65 @@
     try {
       const data = await JH.api(projectUrl('/files'));
       state.files = data.files;
+      state.filesReady = true;
     } catch (error) {
       state.files = [];
       toast('Não foi possível carregar os arquivos do inventário: ' + error.message, 'error');
     }
+  }
+
+  let chosen=Number(location.hash.match(/^#cena-(\d+)$/)?.[1]);
+  const paging={};
+  if (location.hash==='#bloqueadas') byId('filter-status').value='bloqueada';
+
+  window.addEventListener('hashchange',()=>{
+    chosen=Number(location.hash.match(/^#cena-(\d+)$/)?.[1]);
+    paging.query=null;
+    byId('filter-status').value=location.hash==='#bloqueadas' ? 'bloqueada' : '';
+    byId('filter-q').value='';
+    byId('filter-chapter').value='';
+    loadScenes();
+  });
+
+  function timeline(items) {
+    const container=byId('timeline');
+    container.hidden=!items.length;
+    if (!items.length) return;
+    const sorted=items.slice().sort((a,b)=>a.start_seconds-b.start_seconds);
+    const track=h('div',{class:'cuts',role:'group','aria-label':'Cenas em ordem de início'});
+    const info=h('div',{class:'inspector','aria-live':'polite'});
+    let selected=null;
+    function select(i,focus) {
+      const scene=sorted[i];
+      if (!scene) return;
+      chosen=scene.id;
+      const button=track.children[i];
+      selected?.setAttribute('aria-pressed','false');
+      if (selected) selected.tabIndex=-1;
+      selected=button;
+      button.tabIndex=0;
+      button.setAttribute('aria-pressed','true');
+      if (focus) button.focus({preventScroll:true});
+      track.scrollLeft=Math.max(0,button.offsetLeft-track.clientWidth/2+button.offsetWidth/2);
+      const desc=h('div',{class:'scene-ref'},
+        h('strong',{text:scene.code+' · '+scene.title}),
+        h('span',{text:[scene.chapter,scene.technique,scene.file_count+' arq.'].filter(Boolean).join(' / ')}));
+      info.replaceChildren(desc,badge(labels.sceneStatus[scene.status],toneFor(scene.status)),
+        h('span',{class:'mono',text:formatDuration(scene.start_seconds)+' → '+formatDuration(scene.end_seconds)}),
+        h('button',{class:'btn btn-secondary btn-sm',type:'button',onClick:()=>editScene(chosen)},readOnly?'Consultar':'Abrir ficha'));
+      container.querySelectorAll('.clip').forEach(x=>x.classList.toggle('chosen',x===button));
+    }
+    for (const [i,scene] of sorted.entries()) {
+      track.append(h('button',{class:'clip '+scene.status,type:'button','aria-pressed':'false',tabindex:'-1',
+        title:scene.title,'aria-label':scene.code+' '+scene.title+', '+labels.sceneStatus[scene.status],
+        onClick:()=>select(i,true),onKeydown:ev=>{
+          const target={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:sorted.length-1}[ev.key];
+          if (Number.isInteger(target)) {ev.preventDefault();select(target,true);}
+        }},h('b',{text:scene.code}),h('span',{text:formatDuration(scene.duration_seconds)})));
+    }
+    container.replaceChildren(h('div',{class:'cut-head'},h('h2',{text:'Linha do tempo'}),
+      h('span',{class:'muted small',text:'Ordem de início · duração por cena · página atual'})),track,info);
+    select(Math.max(0,sorted.findIndex(s=>s.id===chosen)),false);
   }
 
   function renderScenes() {
@@ -184,6 +242,7 @@
     loading.hidden = true;
     tbody.replaceChildren();
     const scenes = state.scenes;
+    byId('timeline').hidden=true;
     const filtered = byId('filter-q').value.trim() || byId('filter-status').value || byId('filter-chapter').value;
     if (!scenes.length) {
       card.hidden = true;
@@ -207,7 +266,14 @@
     }
     empty.hidden = true;
     card.hidden = false;
-    scenes.forEach(function (scene) {
+    const query=['q','chapter','status','sort','order'].map(x=>byId('filter-'+x).value).join('|');
+    if (!paging.query && chosen) {
+      paging.query=query;
+      paging.page=Math.floor(Math.max(0,scenes.findIndex(s=>s.id===chosen))/60);
+    }
+    const shown=JH.paginate(card,scenes,paging,renderScenes,query);
+    timeline(shown);
+    shown.forEach(function (scene) {
       const select = statusSelect(scene.status, Object.keys(labels.sceneStatus), labels.sceneStatus, { 'aria-label': 'Alterar estado da cena ' + scene.code });
       select.disabled = readOnly;
       select.addEventListener('change', async function () {
@@ -241,7 +307,7 @@
       tbody.appendChild(row);
     });
     const done = scenes.filter(function (scene) { return scene.status === 'concluida'; }).length;
-    byId('scenes-footer').textContent = 'Exibindo ' + scenes.length + ' ' + plural(scenes.length, 'cena', 'cenas') + ' · ' + done + ' ' + plural(done, 'concluída', 'concluídas') + ' · ' + formatPercent(scenes.length ? Math.round(done / scenes.length * 1000) / 10 : null) + ' do resultado filtrado.';
+    byId('scenes-footer').textContent = (shown.length===scenes.length ? 'Exibindo ' : 'Resultado total · ') + scenes.length + ' ' + plural(scenes.length, 'cena', 'cenas') + ' · ' + done + ' ' + plural(done, 'concluída', 'concluídas') + ' · ' + formatPercent(scenes.length ? Math.round(done / scenes.length * 1000) / 10 : null) + ' do resultado filtrado.';
   }
 
   async function loadScenes() {
@@ -251,6 +317,7 @@
     const empty = byId('scenes-empty');
     loading.hidden = false;
     card.hidden = true;
+    byId('timeline').hidden=true;
     empty.hidden = true;
     const params = new URLSearchParams();
     const q = byId('filter-q').value.trim();
@@ -289,6 +356,7 @@
   async function editScene(sceneId) {
     try {
       const scene = await JH.api(projectUrl('/scenes/' + sceneId));
+      chosen=scene.id;
       openSceneDialog(scene, null);
     } catch (error) { toast(error.message, 'error'); }
   }
@@ -407,7 +475,7 @@
       }
     } catch (error) { pendingReference = null; }
     try {
-      await Promise.all([loadFiles(), loadSequences()]);
+      await loadSequences();
     } catch (error) {
       toast(error.message, 'error');
     }

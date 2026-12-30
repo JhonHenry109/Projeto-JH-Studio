@@ -1,0 +1,75 @@
+{
+  "experimento": "EXP-002",
+  "base": "9d5881a",
+  "unidades": [
+    {
+      "unit": "G0/G1",
+      "status": "Base recuperada. Git preservado. Corrigir limite de listas, fluxo de retomada e leitura local.",
+      "files": "antes.bundle e COMANDO.txt em arquivo interno",
+      "evidence": "14 capturas, perf.json, volumeAntes, 66 testes aprovados, 1 ignorado"
+    },
+    {
+      "unit": "U01/U03/U12 · G2",
+      "status": "Integração aprovada. Recarregar antes da resposta podia interromper a gravação. Reteste com confirmação HTTP 200 e leitura no próximo carregamento.",
+      "files": "base, desktop, preferences, css",
+      "evidence": "nav, prefs, vazio, atalhos Ctrl+K e Ctrl+B, Esc"
+    },
+    {
+      "unit": "U02/U04/U11",
+      "status": "Visão e projetos validados. Concordância de ausência corrigida. A retomada usa a atualização gravada e o último projeto, sem inferir edição externa.",
+      "files": "overview.py, dashboard, projects",
+      "evidence": "painel.jpg, producoes.jpg"
+    },
+    {
+      "unit": "U05/U06",
+      "status": "Busca de trechos, 16 cenas, navegação C06→C07 e ficha. Corrigida atualização de filtro ao trocar fragmentos na mesma página.",
+      "files": "scripts, scenes, app.js, style.css",
+      "evidence": "montagem e referencias. Sem erro após o reteste."
+    },
+    {
+      "unit": "U07",
+      "status": "Filtro de ausente e paginação. Cancelamento cooperativo antes do commit. Removida indicação de 12% sem total.",
+      "files": "inventory, jobs, files",
+      "evidence": "acervo.jpg e 8 testes de inventário"
+    },
+    {
+      "unit": "U08",
+      "status": "Versões por par, arquivos agrupados por hash e pendências no checkpoint. Sem restauração automática.",
+      "files": "versions e checkpoints",
+      "evidence": "diferenca.jpg, check.jpg e cinco testes"
+    },
+    {
+      "unit": "U09/U10/U13 e G3",
+      "status": "Renderizações manuais, focos de revisão e navegação no relatório. Corrigida regressão de rótulo do rodapé quando cabem todas as cenas.",
+      "files": "renders, validation, reports, scenes",
+      "evidence": "saidas, pendencias, relato, g3.txt"
+    },
+    {
+      "unit": "G4",
+      "status": "Testes adicionais de privacidade, banco e limites de leitura. Regressão de WAV no modo pipe corrigida com fd. 22/22 após correção. Conferir pacote e revisão adversarial.",
+      "files": "security.py, desktop_support, media, launcher, testes",
+      "evidence": "seguranca, matriz 50 casos, volume2, deps0/deps1"
+    },
+    {
+      "unit": "G5",
+      "status": "Revisão local concluída. Removida a transição global após falhas na automação. Limites de ambiente e sessão longa descritos no relatório.",
+      "files": "desktop.js, style.css, tests, documentação",
+      "evidence": "regression.txt, matriz.json, serie.json, limpeza.json, ab.json, 14 pares e 10 detalhes. 80 aprovações e 1 teste ignorado."
+    },
+    {
+      "unit": "G6",
+      "status": "Preparada a distribuição 1.2.0. Consulta de assinatura e índice de licenças corrigidos. ZIP final conferido. Sem publicação.",
+      "files": "DISTRIBUICAO/1.2.0, scripts, packaging, docs/EXP-002",
+      "evidence": "16 aprovações, zero falhas e quatro casos de ambiente não verificados. verificado.json e resultados/testes_distribuicao.json"
+    }
+  ],
+  "proxima_acao": "Revisar a direção artística, varredura e ambientes pendentes. Definir a licença e o plano de assinatura. Não publicar sem nova decisão do autor.",
+  "data_local": "2026-12-29",
+  "versao": "1.2.0",
+  "registro_de_problemas": "REGISTRO_PROBLEMAS.md",
+  "correcoes_de_seguranca": "REGISTRO_CORRECOES_SEGURANCA.md",
+  "testes": "RESULTADO_TESTES.json",
+  "pendencias": "RELATORIO_REVISAO_FINAL.md",
+  "manifesto": "RELATORIO_RELEASE.md",
+  "sha256_zip": "529a81e35187def676208bc625471c683e0cfd113364ba31ecb117b612d1d916"
+}

@@ -114,6 +114,37 @@
     box.replaceChildren(list);
   }
 
+  function production(ind, ctx) {
+    const missing = ind.arquivos_registros - ind.arquivos_inventariados;
+    const r = ind.renderizacoes;
+    const summary = ind.alertas;
+    const tracks = [
+      ['Roteiro','doc','roteiros',ctx.roteiros + (ctx.roteiros===1?' material':' materiais')],
+      ['Cenas','scenes','cenas',ind.cenas_concluidas + ' de ' + ind.cenas_total + ' prontas'],
+      ['Arquivos','files','arquivos',missing ? missing + (missing === 1 ? ' ausente' : ' ausentes') : ind.arquivos_inventariados + ' disponíveis',missing],
+      ['Versões','version','versoes',ctx.versoes + ' registradas'],
+      ['Renderização','render','renderizacoes',r.total ? (r.por_estado.concluida || 0) + ' de ' + r.total + ' concluídas' : 'Sem registros',r.por_estado.falhou],
+      ['Entrega','report','relatorios','Gerar relatório']
+    ];
+    document.querySelector('.pipeline').replaceChildren(...tracks.map(([title,svg,url,note,warn]) =>
+      h('a',{href:JH.pageUrl('/'+url),class:warn ? 'attention' : ''},
+        icon(svg),h('strong',{text:title}),h('span',{text:note}))));
+    const scene=ctx.cena;
+    const file=ctx.arquivo;
+    const check=summary.id ? (summary.errors + ' erros · ' + summary.warnings + ' avisos') : 'Executar validação';
+    const jump=(heading,text,sub,target) => h('a',{href:JH.pageUrl(target)},
+      h('span',{class:'eyebrow',text:heading}),h('strong',{text}),h('span',{text:sub}));
+    document.querySelector('.resume').replaceChildren(
+      jump('Última atualização de cena',scene ? scene.code + ' · ' + scene.title : 'Criar primeira cena',
+        scene ? labels.sceneStatus[scene.status] + ' · ' + formatDateTime(scene.updated_at) : 'Abrir cenas',
+        scene ? '/cenas#cena-'+scene.id : '/cenas'),
+      jump('Mais recente no inventário',file?.name || 'Ver arquivos',file ? formatDateTime(file.modified_at) : 'Sem data de modificação','/arquivos'),
+      jump('Validação registrada', check, summary.id ? formatDateTime(summary.ran_at) : 'Verificar a integridade','/validacao'),
+      jump('Próxima revisão',ctx.bloqueios ? ctx.bloqueios + (ctx.bloqueios===1?' cena bloqueada':' cenas bloqueadas') : 'Conferir versões',
+        ctx.bloqueios ? 'Ver impedimentos' : 'Revisar alterações',ctx.bloqueios ? '/cenas#bloqueadas' : '/versoes')
+    );
+  }
+
   function render(data) {
     byId('dashboard-loading').hidden = true;
     if (!data.projeto_ativo) {
@@ -150,7 +181,8 @@
         h('h2', { text: project.nome }),
         h('p', { text: project.descricao || 'Projeto sem descrição cadastrada.' })
       ),
-      h('a', { class: 'btn btn-primary', href: JH.pageUrl('/cenas') }, 'Abrir projeto', icon('play', 'icon icon-sm'))
+      h('a', { class: 'btn btn-primary', href: JH.pageUrl('/cenas') }, 'Abrir projeto', icon('play', 'icon icon-sm')),
+      h('a',{class:'manage',href:'/projetos'}, 'Gerenciar projetos')
     );
 
     byId('m-projects').textContent = String(data.totais.projetos_ativos);
@@ -199,6 +231,7 @@
       ? formatDateTime(ind.ultimo_checkpoint.criado_em) + ' · ' + ind.ultimo_checkpoint.file_count + ' no manifesto'
       : 'Crie um checkpoint a partir de uma versão';
 
+    production(ind, data.retomada);
     renderCharts(data);
     renderAlerts(data);
     renderActivities(data);
@@ -214,7 +247,7 @@
       box.hidden = false;
       box.replaceChildren(
         h('span', { class: 'empty-icon' }, icon('alert')),
-        h('h2', { text: 'Não foi possível carregar o dashboard' }),
+        h('h2', { text: 'Não foi possível abrir a visão geral' }),
         h('p', { text: error.message }),
         h('button', { class: 'btn btn-secondary', type: 'button', onClick: function () { window.location.reload(); } }, 'Tentar novamente')
       );

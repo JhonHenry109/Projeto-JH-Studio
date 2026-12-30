@@ -1,4 +1,23 @@
-# Build e distribuição — JH Studio 1.1.0
+# Build e distribuição — JH Studio 1.2.0
+
+A montagem atual cria `build/1.2.0/` e `DISTRIBUICAO/1.2.0/`. O script recusa um destino já preenchido. Preserve a edição verificada e use uma cópia de trabalho limpa para uma nova compilação. No Windows x64 com Python 3.12 e o ambiente virtual ativo do projeto, execute na raiz os comandos abaixo.
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-build.txt -r requirements-dev.txt
+.venv\Scripts\python.exe -m pip check
+.venv\Scripts\python.exe -m pytest -q -rs
+.venv\Scripts\python.exe scripts\build_distribuicao.py
+.venv\Scripts\python.exe scripts\testar_distribuicao.py
+Get-FileHash -Algorithm SHA256 .\DISTRIBUICAO\1.2.0\JH-Studio-v1.2.0-Windows-x64.zip
+```
+
+Compare cada montagem com o manifesto que ela gerou. O carimbo de data e hora pode mudar os hashes. Veja o [registro da distribuição verificada](EXP-002/RELATORIO_RELEASE.md). O fluxo remoto é manual e não foi acionado.
+
+---
+
+# Arquivo histórico da edição 1.1.0
+
+As instruções e os hashes a seguir pertencem à montagem anterior. Não os use para publicar ou verificar a edição 1.2.0.
 
 Este guia descreve como gerar, testar e publicar a distribuição portátil
 Windows x64 do JH Studio. O processo foi executado localmente na Missão

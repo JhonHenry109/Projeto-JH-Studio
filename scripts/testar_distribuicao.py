@@ -9,9 +9,9 @@ executável real, valida páginas/API/banco, testa instância única, conflito d
 porta, persistência, encerramento seguro e mede desempenho.
 
 Não altera o banco real do projeto nem processos de terceiros. Gera:
-    REVISAO_CHATGPT/002_JH_STUDIO_DISTRIBUICAO/resultados/testes_distribuicao.json
-    REVISAO_CHATGPT/002_JH_STUDIO_DISTRIBUICAO/resultados/testes_distribuicao.txt
-    REVISAO_CHATGPT/002_JH_STUDIO_DISTRIBUICAO/resultados/logs/*.log
+    REVISAO_CHATGPT/004_EXP-002/resultados/testes_distribuicao.json
+    REVISAO_CHATGPT/004_EXP-002/resultados/testes_distribuicao.txt
+    REVISAO_CHATGPT/004_EXP-002/resultados/logs/*.log
 """
 from __future__ import annotations
 
@@ -40,8 +40,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ZIP = ROOT / "DISTRIBUICAO" / "JH-Studio-v1.1.0-Windows-x64.zip"
-EVIDENCE_DIR = ROOT / "REVISAO_CHATGPT" / "002_JH_STUDIO_DISTRIBUICAO"
+DEFAULT_ZIP = ROOT / "DISTRIBUICAO" / "1.2.0" / "JH-Studio-v1.2.0-Windows-x64.zip"
+EVIDENCE_DIR = ROOT / "REVISAO_CHATGPT" / "004_EXP-002"
 RESULT_DIR = EVIDENCE_DIR / "resultados"
 LOG_DIR = RESULT_DIR / "logs"
 PAGE_PATHS = [
@@ -84,7 +84,8 @@ def run_powershell(command: str, env_extra: dict | None = None) -> str:
     env = os.environ.copy()
     env.update(env_extra or {})
     completed = subprocess.run(
-        ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", command],
+        [shutil.which("pwsh.exe") or "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+         "[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false);" + command],
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -588,10 +589,7 @@ class Harness:
         LOG_DIR.mkdir(parents=True, exist_ok=True)
         self.system_info = collect_system_info()
 
-        temp_root = Path(tempfile.gettempdir()) / "JH Studio Testes ç ã"
-        if temp_root.exists():
-            shutil.rmtree(temp_root)
-        temp_root.mkdir(parents=True)
+        temp_root = Path(tempfile.mkdtemp(prefix="JH Studio Testes ç ã "))
         self.base = temp_root / "Ambiente Isolado"
         self.base.mkdir(parents=True)
         self.replacements = [
@@ -610,13 +608,27 @@ class Harness:
         def step_zip():
             if not self.zip_path.is_file():
                 raise FileNotFoundError(f"ZIP não encontrado: {self.zip_path}")
+            if self.zip_path != DEFAULT_ZIP.resolve():
+                raise AssertionError("Use apenas a montagem local desta versão.")
+            sums_file = self.zip_path.with_name("SHA256SUMS.txt")
+            expected = sums_file.read_text(encoding="utf-8").splitlines()[0].split()[0]
+            if sha256_file(self.zip_path) != expected:
+                raise AssertionError("Integridade do pacote não confirmada.")
             with zipfile.ZipFile(self.zip_path) as archive:
+                if len(archive.infolist())>6000 or sum(item.file_size for item in archive.infolist())>350*1024**2:
+                    raise AssertionError("Tamanho de pacote inesperado.")
                 bad = archive.testzip()
                 if bad:
                     raise AssertionError(f"Entrada corrompida no ZIP: {bad}")
                 names = archive.namelist()
                 if any(name.startswith("/") or ".." in Path(name).parts or ":" in name for name in names):
                     raise AssertionError("O ZIP contém caminho absoluto ou inseguro.")
+                for name in names:
+                    parts = Path(name).parts
+                    if (not parts or parts[0] != "JH-Studio" or "\\" in name or
+                            any(p.endswith((" ", ".")) or Path(p).is_reserved() for p in parts) or
+                            not (extract_dir / name).resolve().is_relative_to(extract_dir)):
+                        raise AssertionError("Caminho inesperado no pacote.")
                 archive.extractall(extract_dir)
             zinfo.update(
                 zip_nome=self.zip_path.name,
@@ -673,14 +685,14 @@ class Harness:
             return {"detalhes": f"{total_files} arquivos, {total_bytes} bytes; sem banco pessoal, credenciais, caminhos particulares, FFprobe ou FFmpeg.", "arquivos": total_files, "bytes": total_bytes}
 
         def step_hashes_and_metadata():
-            manifest_path = ROOT / "DISTRIBUICAO" / "manifesto_distribuicao.json"
+            manifest_path = ROOT / "DISTRIBUICAO" / "1.2.0" / "manifesto_distribuicao.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             if manifest["artefatos"]["zip"]["sha256"] != zinfo["zip_sha256"]:
                 raise AssertionError("Hash do ZIP diverge do manifesto.")
             if manifest["artefatos"]["executavel"]["sha256"] != zinfo["exe_sha256"]:
                 raise AssertionError("Hash do executável diverge do manifesto.")
             sums = {}
-            for line in (ROOT / "DISTRIBUICAO" / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+            for line in (ROOT / "DISTRIBUICAO" / "1.2.0" / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
                 digest, name = line.split("  ", 1)
                 sums[name] = digest
             if sums.get(self.zip_path.name) != zinfo["zip_sha256"]:
@@ -694,10 +706,10 @@ class Harness:
                 {"JH_TEST_PATH": str(bundle_dir / "JH-Studio.exe")},
             )
             version = json.loads(version_output)
-            if not str(version.get("FileVersion", "")).startswith("1.1.0"):
+            if not str(version.get("FileVersion", "")).startswith("1.2.0"):
                 raise AssertionError(f"Versão PE inesperada: {version}")
             signature_output = run_powershell(
-                "$s=Get-AuthenticodeSignature -LiteralPath $env:JH_TEST_PATH;"
+                "$s=Get-AuthenticodeSignature -FilePath ([WildcardPattern]::Escape($env:JH_TEST_PATH)) -ErrorAction Stop;"
                 "[pscustomobject]@{Status=[string]$s.Status;StatusMessage=$s.StatusMessage;"
                 "Signatario=if($s.SignerCertificate){$s.SignerCertificate.Subject}else{$null}} | ConvertTo-Json -Compress",
                 {"JH_TEST_PATH": str(bundle_dir / "JH-Studio.exe")},
@@ -729,7 +741,7 @@ class Harness:
                         raise AssertionError(f"Health inválido: {health['status']}")
                     if payload.get("aplicacao") != "JH Studio" or payload.get("identificador") != "jh-studio" or payload.get("status") != "ok":
                         raise AssertionError(f"Identidade inesperada: {payload}")
-                    if payload.get("versao") != "1.1.0" or payload.get("schema") != 1 or payload.get("api") != 1:
+                    if payload.get("versao") != "1.2.0" or payload.get("schema") != 1 or payload.get("api") != 1:
                         raise AssertionError(f"Versão/schema inesperados: {payload}")
                     if payload.get("ffprobe_disponivel") is not False:
                         raise AssertionError("FFprobe não deveria estar disponível no PATH mínimo.")
@@ -1150,7 +1162,7 @@ class Harness:
         json_text = sanitize(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", self.replacements)
         (RESULT_DIR / "testes_distribuicao.json").write_text(json_text, encoding="utf-8")
         lines = [
-            "TESTES DA DISTRIBUIÇÃO PORTÁTIL — JH STUDIO 1.1.0",
+            "TESTES DA DISTRIBUIÇÃO PORTÁTIL — JH STUDIO 1.2.0",
             f"Execução (UTC): {self.started_at}",
             f"Duração total: {duration}s",
             f"Resultado: {summary['resultado'].upper()}",

@@ -156,11 +156,15 @@ def id_list_field(data: dict, key: str = "file_ids", *, required: bool = False) 
         return []
     if not isinstance(value, list):
         raise ValidationError("A lista de arquivos deve ser uma lista de identificadores.")
+    if len(value) > 2000:
+        raise ValidationError("Muitos arquivos selecionados.")
     result: list[int] = []
+    seen = set()
     for item in value:
         if isinstance(item, bool) or not isinstance(item, int) or item <= 0:
             raise ValidationError("Identificador de arquivo inválido.")
-        if item not in result:
+        if item not in seen:
+            seen.add(item)
             result.append(item)
     if len(result) > 2000:
         raise ValidationError("Muitos arquivos selecionados.")

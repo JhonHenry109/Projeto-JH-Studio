@@ -26,7 +26,12 @@ DEFAULT_PORT = 5000
 PORT_RANGE = tuple(range(5000, 5021))
 NO_BROWSER_ENV = "JH_STUDIO_NO_BROWSER"
 _REGISTRY_NAME = "instancia.json"
-_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+class _LoopbackOnly(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}), _LoopbackOnly())
 
 
 def utc_now() -> str:
@@ -139,7 +144,7 @@ def read_registry(data_dir: str | Path) -> dict | None:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    if not isinstance(data, dict) or not isinstance(data.get("port"), int):
+    if not isinstance(data, dict) or type(data.get("port")) is not int or not 0 < data["port"] <= 65535:
         return None
     return data
 
@@ -174,8 +179,8 @@ def find_existing_url(data_dir: str | Path, ports=PORT_RANGE) -> str | None:
     record = read_registry(data_dir)
     if record:
         port = int(record["port"])
-        if probe_jh_studio(port, timeout=1.2):
-            return str(record.get("url") or health_url(port).removesuffix("/api/health"))
+        if port in ports and probe_jh_studio(port, timeout=1.2):
+            return health_url(port).removesuffix("/api/health")
     found = find_jh_studio(ports)
     if found:
         return found[1]

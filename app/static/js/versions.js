@@ -34,7 +34,8 @@
     } else if (!filtered.length) {
       box.appendChild(h('div', { class: 'check-list-empty', text: 'Nenhum arquivo corresponde ao filtro.' }));
     } else {
-      filtered.slice(0, 400).forEach(function (file) {
+      const page=state.filePage || (state.filePage={});
+      JH.paginate(box,filtered,page,renderFileChecklist,term,80).forEach(function (file) {
         const checkbox = h('input', { type: 'checkbox', checked: state.selected.has(file.id), 'aria-label': 'Incluir ' + file.rel_path });
         checkbox.addEventListener('change', function () {
           if (checkbox.checked) state.selected.add(file.id);
@@ -47,9 +48,57 @@
           h('span', { class: 'check-text' }, file.rel_path, h('span', { class: 'check-note', text: notes.join(' · ') }))
         ));
       });
-      if (filtered.length > 400) box.appendChild(h('div', { class: 'check-list-empty', text: 'Mostrando 400 de ' + filtered.length + ' arquivos. Refine a busca.' }));
+      box.scrollTop=0;
     }
     updateCount();
+  }
+
+  function comparison(versions) {
+    const left=h('select',{id:'compare-from','aria-label':'Versão de origem'});
+    const right=h('select',{id:'compare-to','aria-label':'Versão de destino'});
+    const output=h('div',{class:'compare-output','aria-live':'polite'});
+    versions.forEach((v,i)=>[left,right].forEach(input=>input.append(h('option',{text:v.name,value:String(i)}))));
+    left.selectedIndex=1;
+    function diff() {
+      const a=versions[left.selectedIndex],b=versions[right.selectedIndex];
+      if (a.id===b.id) {
+        output.replaceChildren(h('p',{text:'Escolha duas versões diferentes.'}));
+        return;
+      }
+      const from=new Map(a.files.map(f=>[f.rel_path,f.sha256]));
+      const to=new Map(b.files.map(f=>[f.rel_path,f.sha256]));
+      const groups=[[],[],[],[],[]];
+      for (const [path,hash] of to) {
+        const key=!from.has(path) ? 0 : !hash || !from.get(path) ? 3 : from.get(path)!==hash ? 1 : 4;
+        groups[key].push(path);
+      }
+      for (const path of from.keys()) if (!to.has(path)) groups[2].push(path);
+      const bands=h('div',{class:'compare-bands'});
+      ['Adicionados','Alterados','Removidos','Sem comparação','Iguais'].forEach((title,i)=>{
+        const paths=groups[i];
+        const label=h('span',{},h('b',{text:String(paths.length)}),title);
+        if (!paths.length) {bands.append(label);return;}
+        const details=h('details',{},h('summary',{},label));
+        const body=h('div',{class:'compared-paths'});
+        const group={};
+        function populate() {
+          body.replaceChildren();
+          JH.paginate(body,paths,group,populate,title,25).forEach(p=>body.append(h('div',{text:p})));
+        }
+        details.ontoggle=()=>{if (details.open) populate();};
+        details.append(body);
+        bands.append(details);
+      });
+      output.replaceChildren(h('div',{class:'compare-change'},
+        badge(a.status_label,toneFor(a.status)), ' → ',badge(b.status_label,toneFor(b.status)),
+        h('span',{text:b.changes || 'Sem nota de alteração no destino.'})),bands);
+    }
+    left.onchange=right.onchange=diff;
+    diff();
+    return h('section',{class:'comparison card card-body'},
+      h('h2',{text:'Comparar versões'}),
+      h('div',{class:'compare-inputs'},left,h('span',{'aria-hidden':'true',text:'→'}),right),
+      output,h('p',{class:'card-sub',text:'Abra um grupo para ver os caminhos. A comparação usa os hashes gravados em cada versão. Se faltar um hash, o conteúdo fica sem comparação.'}));
   }
 
   function renderVersions() {
@@ -71,7 +120,10 @@
     }
     empty.hidden = true;
     list.hidden = false;
-    state.versions.forEach(function (version) {
+    if (state.versions.length>1) list.append(comparison(state.versions));
+    const history=h('div',{class:'history'});
+    list.append(history);
+    JH.paginate(history,state.versions,state,renderVersions,'history',20).forEach(function (version) {
       const fileList = h('ul', { class: 'file-link-list' });
       if (version.files.length) {
         version.files.forEach(function (file) {
@@ -102,7 +154,7 @@
         ),
         body
       );
-      list.appendChild(details);
+      history.appendChild(details);
     });
   }
 

@@ -1,5 +1,11 @@
 # Registro da participação da IA
 
+## Edição 1.2.0 em 29/12/2026
+
+João Victor definiu finalidade, escopo, requisitos e limites de publicação. Codex (GPT-6) executou a análise, a proposta visual, a implementação, os testes locais, a documentação e a montagem. A segunda revisão usou o mesmo modelo. A avaliação artística e a decisão de publicar permanecem humanas. Consulte a [matriz do EXP-002](EXP-002/MATRIZ_REQUISITOS.md).
+
+## Histórico da primeira missão
+
 ## Identificação
 
 - **Missão:** 001 — JH Studio (MVP).

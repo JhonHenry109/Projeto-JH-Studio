@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import sqlite3
-from pathlib import Path
+from ..security import ensure_project_access_folder
 
-from ..errors import ConflictError, NotFoundError
+from ..errors import AppError, ConflictError, NotFoundError
 from ..models import PROJECT_STATUS_LABELS, validate_project_payload
 from ..repositories import activity_repo, projects_repo, scenes_repo, sequences_repo
 from .progress import calculate_progress
@@ -15,7 +15,10 @@ def _serialize_project(db, project: dict) -> dict:
     item["archived"] = bool(item.get("archived_at"))
     item["status_label"] = PROJECT_STATUS_LABELS.get(item.get("status"), item.get("status"))
     folder = item.get("folder_path")
-    item["folder_exists"] = bool(folder and Path(folder).is_dir())
+    try:
+        item["folder_exists"] = bool(folder and ensure_project_access_folder(item))
+    except AppError:
+        item["folder_exists"] = False
     return item
 
 

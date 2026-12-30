@@ -1,8 +1,8 @@
 # Metadados de versão do JH-Studio.exe (Windows PE / Authenticode)
 VSVersionInfo(
     ffi=FixedFileInfo(
-        filevers=(1, 1, 0, 0),
-        prodvers=(1, 1, 0, 0),
+        filevers=(1, 2, 0, 0),
+        prodvers=(1, 2, 0, 0),
         mask=0x3F,
         flags=0x0,
         OS=0x40004,
@@ -18,12 +18,12 @@ VSVersionInfo(
                     [
                         StringStruct("CompanyName", "JH Studio"),
                         StringStruct("FileDescription", "JH Studio - Gestão local de produção audiovisual"),
-                        StringStruct("FileVersion", "1.1.0"),
+                        StringStruct("FileVersion", "1.2.0"),
                         StringStruct("InternalName", "JH-Studio"),
                         StringStruct("LegalCopyright", "© 2026 João Victor"),
                         StringStruct("OriginalFilename", "JH-Studio.exe"),
                         StringStruct("ProductName", "JH Studio"),
-                        StringStruct("ProductVersion", "1.1.0"),
+                        StringStruct("ProductVersion", "1.2.0"),
                     ],
                 )
             ]

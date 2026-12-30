@@ -1,5 +1,7 @@
 # Arquitetura do JH Studio
 
+A [arquitetura da edição 1.2.0](EXP-002/ARQUITETURA.md) atualiza o desenho abaixo. O desktop usa WebView2. Preferências ficam em um JSON adjacente ao banco. O inventário aceita cancelamento cooperativo. A inspeção opcional usa somente o descritor do arquivo aberto. As seções anteriores sobre navegador externo ou janela de controle têm valor histórico.
+
 ## 1. Visão geral
 
 O JH Studio é uma aplicação web local monolítica, organizada em camadas, com servidor Flask e interface HTML/CSS/JavaScript servida pela mesma aplicação. O navegador conversa com o back-end por rotas de página (HTML renderizado por Jinja2) e por uma API JSON em `/api/*`. A persistência é feita em SQLite com `sqlite3` puro, sem ORM.

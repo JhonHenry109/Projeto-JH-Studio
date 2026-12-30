@@ -386,7 +386,34 @@
     setupGlobalControls();
   });
 
+  // Mantém o conjunto filtrado inteiro na memória e só monta as linhas visíveis.
+  function paginate(container, rows, group, draw, key, size=60) {
+    let page = group.query===key ? (group.page || 0) : 0;
+    const last=Math.max(0,Math.ceil(rows.length/size)-1);
+    group.page=page=Math.min(page,last);
+    group.query=key;
+    let nav=container.querySelector(':scope > .pager');
+    if (!nav) {
+      nav=h('nav',{class:'pager','aria-label':'Páginas da lista'});
+      container.prepend(nav);
+    }
+    nav.hidden=last===0;
+    const go=dest=>{
+      group.page=dest;
+      draw();
+      nav.scrollIntoView({block:'nearest'});
+      (nav.querySelector('button:not(:disabled)') || nav).focus({preventScroll:true});
+    };
+    nav.replaceChildren(
+      h('button',{type:'button',class:'btn btn-secondary btn-sm',disabled:!page,onClick:()=>go(page-1)},'Anterior'),
+      h('span',{'aria-live':'polite',text:(1+page*size)+'–'+Math.min(rows.length,(page+1)*size)+' de '+rows.length}),
+      h('button',{type:'button',class:'btn btn-secondary btn-sm',disabled:page===last,onClick:()=>go(page+1)},'Próxima')
+    );
+    return rows.slice(page*size,(page+1)*size);
+  }
+
   window.JH = {
+    paginate,
     API: {
       csrf: CSRF,
       async get(url) { return api(url); },

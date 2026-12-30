@@ -1,20 +1,5 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="page-head">
-  <div class="page-head-text">
-    {% if active_project %}
-    <nav class="jh-shortcuts" aria-label="Atalhos de produção">
-      {% for section, icon, label in [('cenas','scenes','Ver cenas'), ('roteiros','doc','Roteiros'), ('renderizacoes','render','Renderizações')] %}
-      <a href="/projetos/{{ active_project.id }}/{{ section }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ icon }}"></use></svg>{{ label }}</a>
-      {% endfor %}
-    </nav>
-    {% else %}<p>Escolha um projeto para acompanhar a produção.</p>{% endif %}
-  </div>
-  <div class="page-actions">
-    <a class="btn btn-secondary" href="/projetos">Gerenciar projetos</a>
-  </div>
-</div>
-
 <div id="dashboard-loading" class="card loading-state" role="status">
   <span class="spinner" aria-hidden="true"></span>
   <span>Calculando indicadores do projeto...</span>
@@ -26,6 +11,8 @@
 <div id="dashboard-content" hidden>
   <section class="card project-hero" id="project-hero" aria-label="Projeto ativo"></section>
 
+  <nav class="pipeline" aria-label="Percurso da produção"></nav>
+  <section class="resume" aria-label="Retomar a produção"></section>
   <section class="metric-grid" aria-label="Indicadores principais">
     <article class="metric-card">
       <div class="metric-top"><span>Projetos ativos</span><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg></div>
@@ -44,7 +31,7 @@
       <div class="metric-sub" id="m-progress-count-sub"></div>
     </article>
     <article class="metric-card">
-      <div class="metric-top"><span>Progresso temporal</span><svg class="icon" aria-hidden="true"><use href="#i-render"></use></svg></div>
+      <div class="metric-top"><span>Cobertura temporal</span><svg class="icon" aria-hidden="true"><use href="#i-render"></use></svg></div>
       <div class="metric-value" id="m-progress-time">—</div>
       <progress class="progress-native" id="m-progress-time-bar" max="100" value="0" aria-label="Progresso temporal"></progress>
       <div class="metric-sub" id="m-progress-time-sub"></div>

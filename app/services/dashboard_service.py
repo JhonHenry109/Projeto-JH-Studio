@@ -4,6 +4,7 @@ from __future__ import annotations
 from ..models import CATEGORY_LABELS, SCENE_STATUS_LABELS, SCENE_STATUSES
 from ..repositories import (
     activity_repo,
+    overview,
     checkpoints_repo,
     files_repo,
     projects_repo,
@@ -85,6 +86,7 @@ def get_dashboard(db, active_project_id: int | None = None) -> dict:
     last_checkpoint = checkpoints[0] if checkpoints else None
     category_counts = files_repo.category_counts(db, project_id)
 
+    result["retomada"] = overview.context(db, project_id)
     result["projeto_ativo"] = {
         "id": project["id"],
         "nome": project["name"],

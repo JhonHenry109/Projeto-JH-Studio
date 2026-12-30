@@ -1,0 +1,242 @@
+{
+  "experimento": "EXP-002",
+  "data_local": "2026-12-29",
+  "edicao": "1.2.0",
+  "base": "1.1.0",
+  "plataforma": "Windows 11 x64, Edge, SQLite de demonstração e pastas temporárias",
+  "regressao": {
+    "antes": {
+      "aprovados": 66,
+      "ignorados": 1
+    },
+    "depois": {
+      "aprovados": 80,
+      "reprovados": 0,
+      "ignorados": 1,
+      "duracao_s": 81.42
+    },
+    "motivo": "Criação de link simbólico exige recurso indisponível na configuração Windows.",
+    "foco_seguranca_e_midia": {
+      "aprovados": 22,
+      "tempo_s": 6.13,
+      "incluidos_na_suite": true
+    }
+  },
+  "cobertura": [
+    {
+      "teste": "Inicialização, projetos, edição de cenas, persistência e encerramento",
+      "estado": "Aprovado",
+      "evidencia": "pytest, EXE-01 a EXE-06"
+    },
+    {
+      "teste": "Inventário, ausência, hash, cancelamento e rollback",
+      "estado": "Aprovado",
+      "evidencia": "regression.txt, seguranca.txt"
+    },
+    {
+      "teste": "Falha na escrita de preferências, JSON inválido e permissão simulada",
+      "estado": "Aprovado",
+      "evidencia": "test_config_recovery, test_metadata_read_failure"
+    },
+    {
+      "teste": "Regras de validação, privacidade, referências e comparação de versões",
+      "estado": "Aprovado",
+      "evidencia": "extra.py e capturas"
+    },
+    {
+      "teste": "Renderização dos dez ambientes em 390x844, 780x550, 1024x720, 1366x768 e 1920x1080",
+      "estado": "Aprovado",
+      "evidencia": "matriz.json, 50 casos sem excesso horizontal na página, erro observado ou solicitação externa registrada"
+    },
+    {
+      "teste": "Interrupção, reversão por teclado, redução de movimento e quatro modos",
+      "estado": "Aprovado",
+      "evidencia": "matrix.py, matriz.json e Percurso.mp4"
+    },
+    {
+      "teste": "Escala de tela do Windows, GPU dedicada e execução simultânea com um render externo",
+      "estado": "Não executado",
+      "evidencia": "A largura foi variada no navegador. Não se alterou a escala global."
+    },
+    {
+      "teste": "Comparação entre edições e integridade após a troca",
+      "estado": "Aprovado",
+      "evidencia": "ab.json, integrity_check, foreign_key_check, sete tabelas equivalentes"
+    },
+    {
+      "teste": "Volume com 1.200 arquivos, 40 diretórios, 600 cenas e 90 versões",
+      "estado": "Aprovado",
+      "evidencia": "volumeAntes.json e volumeFinal.json"
+    },
+    {
+      "teste": "Sessão repetida com três inventários em segundo plano",
+      "estado": "Aprovado",
+      "evidencia": "serie.json, 180 navegações com dados sintéticos e zero erros de página"
+    },
+    {
+      "teste": "Consumo em sessões de várias horas e interrupção física do disco",
+      "estado": "Não executado",
+      "evidencia": "O ensaio repetido durou pouco mais de dois minutos"
+    },
+    {
+      "teste": "Links e restrições de pasta",
+      "estado": "Parcial",
+      "evidencia": "Hard link e restrições de raiz aprovados. Um caso ignorado de link simbólico"
+    },
+    {
+      "teste": "Credenciais e avisos de dependências",
+      "estado": "Parcial",
+      "evidencia": "g0.json, deps0.json, deps1.json, verificado.json. Cobertura limitada por formatos, padrões e catálogo"
+    },
+    {
+      "teste": "Instalador e desinstalador",
+      "estado": "Não aplicável",
+      "evidencia": "Pacote portátil em pasta"
+    },
+    {
+      "teste": "Assinatura por certificado confiável",
+      "estado": "Bloqueado",
+      "evidencia": "Sem certificado disponível. Estado NotSigned verificado"
+    },
+    {
+      "teste": "Avaliação por terceiro",
+      "estado": "Não executado",
+      "evidencia": "Segunda revisão pelo mesmo modelo"
+    },
+    {
+      "teste": "Comparativo de telas",
+      "estado": "Aprovado",
+      "evidencia": "14 pares e 10 detalhes. 38 imagens decodificadas, ampliação e fechamento testados"
+    }
+  ],
+  "pacote": {
+    "aprovados": 16,
+    "falhos": 0,
+    "nao_verificados": 4,
+    "observacao": "Os quatro AMB ficam sem verificação. AMB-04 cobre a alternativa legada do navegador externo. A janela nativa foi aberta e encerrada no ensaio comparativo.",
+    "casos": [
+      {
+        "id": "INT-01",
+        "nome": "ZIP íntegro, caminhos seguros e executável PE x64",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "INT-02",
+        "nome": "Busca de padrões privados e arquivos excluídos do pacote",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "INT-03",
+        "nome": "SHA256SUMS e manifesto conferem, metadados PE e Authenticode",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "EXE-01",
+        "nome": "Primeira execução: servidor, identidade, versão, schema e cabeçalhos",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "DAD-01",
+        "nome": "Layout de dados do usuário separado e demo copiada",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "DAD-02",
+        "nome": "Banco inicializado e demonstração fictícia carregada na primeira execução",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "UI-01",
+        "nome": "Dez páginas e recursos estáticos servidos pelo executável",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "SEG-01",
+        "nome": "Servidor restrito a 127.0.0.1 e executando sem privilégios administrativos",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "SEG-02",
+        "nome": "CSRF e validação de pasta do sistema no executável",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "UI-02",
+        "nome": "Interface completa em Edge headless contra o servidor empacotado",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "EXE-02",
+        "nome": "Segunda execução reutiliza a instância existente após confirmar identidade",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "EXE-03",
+        "nome": "Criação de dados, encerramento seguro pela janela e liberação de porta/trava",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "EXE-04",
+        "nome": "Persistência após reiniciar e proteção contra recarga da demonstração",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "DES-01",
+        "nome": "Medições reais de página, RAM, CPU em repouso, inventário e hash de 64 MiB",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "EXE-05",
+        "nome": "Encerramento seguro após uso intenso",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "EXE-06",
+        "nome": "Conflito de porta: ignora serviço estranho, usa porta alternativa e não encerra terceiros",
+        "estado": "Aprovado"
+      },
+      {
+        "id": "AMB-01",
+        "nome": "Windows recém-instalado / máquina virtual limpa",
+        "estado": "Não executado"
+      },
+      {
+        "id": "AMB-02",
+        "nome": "Execução com a rede/internet fisicamente desconectada",
+        "estado": "Não executado"
+      },
+      {
+        "id": "AMB-03",
+        "nome": "Outro usuário real do Windows e Windows 10",
+        "estado": "Não executado"
+      },
+      {
+        "id": "AMB-04",
+        "nome": "Navegador padrão aberto visualmente na área de trabalho",
+        "estado": "Não executado"
+      }
+    ],
+    "integridade": {
+      "sha256": {
+        "JH-Studio-v1.2.0-Windows-x64.zip": "529a81e35187def676208bc625471c683e0cfd113364ba31ecb117b612d1d916",
+        "JH-Studio/JH-Studio.exe": "875e8366416a30dcab8a9b4bc947d8f34e5a47a5e1622cac903ca3cc93fa40b5",
+        "manifesto_distribuicao.json": "00621ea2dd547b77032f05afe99b0f9cda788961dc5782d8a3c7f0072e867597"
+      },
+      "excluidos": [
+        "PIL",
+        "PyInstaller",
+        "pip",
+        "playwright",
+        "pytest",
+        "setuptools"
+      ],
+      "modulos": 527,
+      "entradas": 1116,
+      "avisos": [],
+      "recursos_iguais": true,
+      "zip_bytes": 17642728,
+      "exe_bytes": 5234065,
+      "pasta_bytes": 37418340
+    }
+  }
+}

@@ -110,7 +110,8 @@
     empty.hidden = true;
     grid.hidden = false;
     const activeId = JH.projectId();
-    projects.forEach(function (project) {
+    projects.slice().sort((a,b)=>Number(a.archived)-Number(b.archived) ||
+      b.updated_at.localeCompare(a.updated_at)).forEach(function (project) {
       const percent = project.scene_count ? project.done_scene_count / project.scene_count * 100 : 0;
       const meta = h('div', { class: 'hero-meta mb-0' },
         badge(project.status_label || labels.projectStatus[project.status] || project.status, toneFor(project.status)),
@@ -154,10 +155,24 @@
         h('div', { class: 'small muted', text: 'Progresso por cenas: ' + formatPercent(project.scene_count ? Math.round(percent * 10) / 10 : null) + ' · Atualizado em ' + formatDateTime(project.updated_at) }),
         actions
       );
+      if (activeId===project.id) card.classList.add('current');
+      card.dataset.search = [project.name,project.description,project.status_label].join(' ').toLocaleLowerCase();
       grid.appendChild(card);
     });
+    filterProductions();
   }
 
+  function filterProductions() {
+    const term = byId('search-production').value.trim().toLocaleLowerCase();
+    const cards = document.querySelectorAll('.project-card');
+    let n=0;
+    cards.forEach(card => {
+      card.hidden = !card.dataset.search.includes(term);
+      if (!card.hidden) n++;
+    });
+    byId('project-hits').textContent = cards.length ? (n ? n + ' de ' + cards.length : 'Sem resultados. Ajuste a busca.') : '';
+  }
+  byId('search-production').oninput = filterProductions;
   async function loadProjects() {
     const loading = byId('projects-loading');
     const errorBox = byId('projects-error');

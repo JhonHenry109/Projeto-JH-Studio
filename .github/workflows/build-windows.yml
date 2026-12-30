@@ -2,7 +2,7 @@
 # - Só roda por workflow_dispatch (não roda em push, tag ou release).
 # - Não publica release, não faz upload de release, não assina e não usa segredos.
 # - Os artefatos ficam no armazenamento temporário do GitHub Actions.
-# - Ainda NÃO foi executado no GitHub: o repositório local não tem remoto.
+# - A execução remota depende de acionamento explícito.
 # - Antes de publicar, leia docs/BUILD_E_DISTRIBUICAO.md e
 #   DISTRIBUICAO/ESTADO_ASSINATURA_DIGITAL.md.
 name: Build Windows x64 (manual)
@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Obter o código
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Configurar Python 3.12
         uses: actions/setup-python@v5
@@ -46,23 +48,15 @@ jobs:
       - name: Publicar artefatos do build (não é release)
         uses: actions/upload-artifact@v4
         with:
-          name: JH-Studio-v1.1.0-Windows-x64-build
+          name: JH-Studio-v1.2.0-Windows-x64-build
           if-no-files-found: error
           retention-days: 14
           path: |
-            DISTRIBUICAO/JH-Studio-v1.1.0-Windows-x64.zip
-            DISTRIBUICAO/SHA256SUMS.txt
-            DISTRIBUICAO/manifesto_distribuicao.json
-            DISTRIBUICAO/INFORMACOES_DA_VERSAO.txt
-            DISTRIBUICAO/LEIA-ME.txt
-            DISTRIBUICAO/REQUISITOS_DO_SISTEMA.md
-            DISTRIBUICAO/RELATORIO_COMPATIBILIDADE.md
-            DISTRIBUICAO/RELATORIO_DESEMPENHO.md
-            DISTRIBUICAO/NOTAS_DA_VERSAO.md
-            DISTRIBUICAO/ESTADO_ASSINATURA_DIGITAL.md
-            DISTRIBUICAO/LICENCAS/**
-            DISTRIBUICAO/CAPTURAS/**
-            REVISAO_CHATGPT/002_JH_STUDIO_DISTRIBUICAO/resultados/**
+            DISTRIBUICAO/1.2.0/JH-Studio-v1.2.0-Windows-x64.zip
+            DISTRIBUICAO/1.2.0/SHA256SUMS.txt
+            DISTRIBUICAO/1.2.0/manifesto_distribuicao.json
+            DISTRIBUICAO/1.2.0/INFORMACOES_DA_VERSAO.txt
+            DISTRIBUICAO/1.2.0/LEIA-ME.txt
 
       # A assinatura Authenticode é um passo separado e depende de um serviço
       # legítimo (SignPath Foundation ou certificado próprio). Não adicione aqui

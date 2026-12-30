@@ -155,5 +155,5 @@ def test_health_endpoint_exposes_version_and_identifier(client):
     response = client.get("/api/health")
     data = response.get_json()
     assert data["identificador"] == "jh-studio"
-    assert data["versao"] == "1.1.0"
+    assert data["versao"] == "1.2.0"
     assert data["api"] == 1

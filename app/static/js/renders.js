@@ -36,7 +36,12 @@
     );
   }
 
+  const filter=byId('render-filter');
+  for (const [value,text] of Object.entries(labels.renderStatus)) filter.append(h('option',{value,text}));
+  filter.onchange=renderRenders;
   function renderRenders() {
+    const rows=state.renders;
+    byId('render-states').hidden=!rows.length;
     byId('renders-loading').hidden = true;
     const card = byId('renders-card');
     const empty = byId('renders-empty');
@@ -55,7 +60,14 @@
     }
     empty.hidden = true;
     card.hidden = false;
-    state.renders.forEach(function (render) {
+    const visible=rows.filter(row=>!filter.value || row.status===filter.value);
+    const counts=Object.keys(labels.renderStatus).map(key=>{
+      const n=rows.filter(row=>row.status===key).length;
+      return n ? h('span',{class:'roll '+key},h('b',{text:String(n)}),labels.renderStatus[key]) : null;
+    });
+    byId('render-stats').replaceChildren(...counts.filter(Boolean));
+    if (!visible.length) tbody.append(h('tr',{},h('td',{colspan:8,text:'Nenhum registro neste estado. Selecione Todos para voltar.'})));
+    JH.paginate(card,visible,state,renderRenders,filter.value).forEach(function (render) {
       const select = statusSelect(render.status, Object.keys(labels.renderStatus), labels.renderStatus, { 'aria-label': 'Alterar estado da renderização de ' + (render.scene_code || 'projeto') });
       select.disabled = readOnly;
       select.addEventListener('change', async function () {
@@ -88,7 +100,7 @@
         ? '—'
         : formatDuration(render.reported_duration_seconds) + ' (' + formatSeconds(render.reported_duration_seconds) + ')';
 
-      const row = h('tr', {},
+      const row = h('tr', {class:'render-row '+render.status},
         h('td', {}, render.scene_code
           ? h('div', {}, badge(render.scene_code, 'blue'), h('div', { class: 'cell-sub', text: render.scene_title || '' }))
           : h('span', { class: 'small muted', text: 'Sem cena' })),

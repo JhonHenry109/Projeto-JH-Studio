@@ -6,6 +6,7 @@ from flask import Blueprint, redirect, render_template, session, url_for
 from ..database import get_db
 from ..services import project_service
 from ..security import csrf_token
+from ..services.preferences import read_view
 
 bp = Blueprint("pages", __name__)
 
@@ -17,6 +18,7 @@ def _nav_projects(db) -> list[dict]:
 def _base_context(db, page: str, title: str, active_section: str, active_project: dict | None) -> dict:
     return {
         "page": page,
+        "studio_view": read_view(),
         "title": title,
         "active_section": active_section,
         "active_project": active_project,
@@ -28,7 +30,7 @@ def _base_context(db, page: str, title: str, active_section: str, active_project
 def _context_without_project(page: str, title: str, active_section: str) -> dict:
     db = get_db()
     projects = _nav_projects(db)
-    active_id = session.get("active_project_id")
+    active_id = session.get("active_project_id") or read_view().get("project")
     candidate = next((item for item in projects if item["id"] == active_id and not item["archived"]), None)
     if candidate is None:
         candidate = next((item for item in projects if not item["archived"]), None)

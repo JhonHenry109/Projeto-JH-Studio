@@ -1,5 +1,7 @@
 # Guia de instalação e execução
 
+Para o portátil 1.2.0, siga o [guia desta edição](EXP-002/RELATORIO_RELEASE.md). Extraia em pasta separada e use a janela WebView2. O procedimento de navegador externo nas instruções antigas pertence ao histórico do projeto.
+
 Este guia descreve como preparar, iniciar, testar e encerrar o JH Studio no Windows. Os comandos usam caminhos relativos à raiz do repositório.
 
 ## 1. Requisitos

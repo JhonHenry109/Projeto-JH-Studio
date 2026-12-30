@@ -1,5 +1,16 @@
 # Rotas HTTP e API
 
+## Extensões da edição desktop 1.2.0
+
+O contrato continua na versão 1. Verifique a origem, use a porta do serviço e envie o token de sessão nas duas escritas.
+
+| Método e rota | Entrada e resposta |
+|---|---|
+| `PATCH /api/preferences` | Objeto não vazio com um ou mais campos. `motion` aceita full, balanced, economy ou reduced. `density` aceita normal ou compact. `rail` aceita open ou folded. `project` é um inteiro positivo de 64 bits com sinal. Responde 200 com as preferências e 400 se inválido |
+| `POST /api/projects/<project_id>/inventory/cancel` | Enviar `job_id` textual. Retorna 202 com job. Consultar `GET /api/projects/<project_id>/inventory/status` até a conclusão. `can_cancel` indica se a solicitação ainda é aceita. `cancelled` confirma o descarte |
+
+As respostas dinâmicas usam no-store. A configuração padrão permite 2 MiB por corpo e 512 KiB por arquivo de roteiro. A visão geral inclui contexto do último registro disponível.
+
 As rotas estão registradas em `app/routes/` como blueprints Flask. Páginas entregam HTML; rotas `/api/*` entregam JSON (exceto `GET /api/projects/<id>/reports/export`, que baixa um arquivo).
 
 ## Convenções

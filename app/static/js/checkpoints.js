@@ -260,6 +260,10 @@
       } else {
         pendingBox.appendChild(h('p', { class: 'muted', text: 'Nenhuma pendência registrada.' }));
       }
+      if (detail.pending?.length) {
+        pendingBox.classList.add('follow-up');
+        pendingBox.append(h('a',{class:'btn btn-secondary btn-sm',href:JH.pageUrl('/validacao')},'Conferir validação atual'));
+      }
       body.appendChild(pendingBox);
 
       body.appendChild(h('div', { class: 'details-block' },

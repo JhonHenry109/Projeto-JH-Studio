@@ -90,7 +90,7 @@ def prepare_demo_assets(data_dir: Path) -> Path:
     target = data_dir / "demo" / "projeto_demonstracao"
     target.mkdir(parents=True, exist_ok=True)
     if not source.is_dir():
-        LOGGER.warning("Recursos demonstrativos internos não encontrados: %s", source)
+        LOGGER.warning("Recursos demonstrativos internos não encontrados.")
         return target
     copied = 0
     for path in sorted(source.rglob("*")):
@@ -98,10 +98,16 @@ def prepare_demo_assets(data_dir: Path) -> Path:
             continue
         relative = path.relative_to(source)
         destination = target / relative
-        if destination.exists():
+        if (destination.exists() or path.is_symlink() or destination.is_symlink()
+                or destination.resolve() != destination or not destination.is_relative_to(data_dir)):
             continue
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(path, destination)
+        try:
+            with path.open("rb") as src, destination.open("xb") as output:
+                shutil.copyfileobj(src, output)
+            shutil.copystat(path, destination)
+        except FileExistsError:
+            continue
         copied += 1
     if copied:
         LOGGER.info("Arquivos demonstrativos copiados para a pasta de dados: %s", copied)
@@ -127,7 +133,7 @@ def seed_demo_on_first_run(app, data_dir: Path) -> str:
                 result = "carregado"
         except Exception as exc:
             db.rollback()
-            LOGGER.warning("A demonstração inicial não foi carregada: %s", exc)
+            LOGGER.warning("A demonstração inicial não foi carregada (%s).", type(exc).__name__)
             return "falhou"
     marker.parent.mkdir(parents=True, exist_ok=True)
     marker.write_text(
@@ -182,6 +188,10 @@ class ServerController:
                     host="127.0.0.1",
                     port=int(candidate),
                     threads=4,
+                    max_request_body_size=2 * 1024 * 1024,
+                    max_request_header_size=32768,
+                    connection_limit=32,
+                    channel_timeout=60,
                     ident="JHStudio",
                     clear_untrusted_proxy_headers=True,
                 )
@@ -243,7 +253,7 @@ class ServerController:
             LOGGER.info("Instância existente detectada na porta %s.", exc.port)
             self._emit("existing", {"url": f"http://127.0.0.1:{exc.port}"})
         except Exception as exc:
-            LOGGER.error("Falha na inicialização: %s\n%s", exc, traceback.format_exc())
+            LOGGER.error("Falha na inicialização (%s).", type(exc).__name__)
             self._emit("error", str(exc))
         finally:
             self.done.set()
@@ -316,10 +326,9 @@ def main() -> int:
     tempfile.tempdir = str(layout["temp"])
     log_path = configure_logging(layout["logs"])
     LOGGER.info(
-        "Iniciando JH Studio %s (empacotado=%s, dados=%s).",
+        "Iniciando JH Studio %s (empacotado=%s).",
         APP_VERSION,
         bool(getattr(sys, "frozen", False)),
-        data_dir,
     )
 
     lock = InstanceLock(layout["config"] / "instancia.lock")
@@ -338,9 +347,12 @@ def main() -> int:
 
     try:
         os.environ["JH_STUDIO_DATA_DIR"] = str(data_dir)
+        if getattr(sys, "frozen", False):
+            for key in ("JH_STUDIO_DATABASE", "JH_STUDIO_DEMO_DIR", "JH_STUDIO_FFPROBE"):
+                os.environ.pop(key, None)
         app = create_app()
     except Exception as exc:
-        LOGGER.error("Falha ao preparar a aplicação: %s\n%s", exc, traceback.format_exc())
+        LOGGER.error("Falha ao preparar a aplicação (%s).", type(exc).__name__)
         lock.release()
         show_native_error(
             WINDOW_TITLE,
@@ -361,10 +373,10 @@ def main() -> int:
             if kind == "error":
                 raise RuntimeError(payload)
             if kind == "ready":
-                show(WINDOW_TITLE, payload["url"], controller.stop_event, "#10141e")
+                show(WINDOW_TITLE, payload["url"], controller.stop_event, "#111116")
                 return 0
     except Exception:
-        LOGGER.exception("Falha ao abrir a janela")
+        LOGGER.error("Falha ao abrir a janela.")
         show_native_error(WINDOW_TITLE, "Não foi possível abrir o Studio. Confira o Microsoft Edge WebView2 e o log do aplicativo.")
         return 1
     finally:

@@ -31,7 +31,15 @@
     hero.replaceChildren(statusBox, stats);
   }
 
+  const rules={
+    arquivos_ausentes:['missing_file','project_folder_unavailable'], hashes:['file_hash_mismatch'],
+    duplicatas:['duplicate_files'], intervalos:['invalid_scene_interval'],
+    sobreposicoes_lacunas:['scene_overlap','sequence_gap'], duracao_prevista:['scene_beyond_planned'],
+    cenas_concluidas:['completed_scene_without_files'], checkpoints:['checkpoint_missing_file'], midia:['media_fps_mismatch']
+  };
   function renderChecks(validation) {
+    search.value='';
+    state.category=null;
     const grid = byId('validation-checks');
     grid.replaceChildren();
     byId('validation-checks-count').textContent = validation.checks.length + ' ' + plural(validation.checks.length, 'regra avaliada', 'regras avaliadas');
@@ -47,7 +55,16 @@
         ),
         h('p', { text: check.note || '' }),
         h('div', { class: 'inline mt-2' },
-          check.findings > 0 ? badge(findingText, findingsTone) : h('span', { class: 'small muted', text: findingText }),
+          check.findings > 0 ? h('button',{class:'filter-check',type:'button',
+            onClick:()=>{
+              state.category=check.key;
+              state.severity='all';
+              byId('validation-severity-filter').value='all';
+              search.value='';
+              renderIssues();
+              byId('reset-rule').focus();
+              byId('validation-issues-sub').scrollIntoView({block:'start'});
+            }},badge(findingText,findingsTone),' →') : h('span', { class: 'small muted', text: findingText }),
           check.state === 'verificado' && check.findings === 0 ? badge('OK', 'green') : null
         )
       ));
@@ -56,6 +73,8 @@
 
   function issueCard(issue) {
     const rawLabel = ISSUE_CATEGORY_LABELS[issue.category] || issue.category;
+    const path=({scene:'/cenas#cena-'+Number(issue.entity_id),file:'/arquivos',checkpoint:'/checkpoints',
+      render:'/renderizacoes',version:'/versoes'})[issue.entity_type];
     return h('article', { class: 'issue sev-' + issue.severity },
       h('div', { class: 'issue-head' },
         h('div', { class: 'issue-title' },
@@ -68,12 +87,19 @@
       issue.entity_label ? h('div', { class: 'issue-entity' }, 'Entidade afetada: ', h('strong', { text: issue.entity_label })) : null,
       h('p', { class: 'issue-desc', text: issue.description }),
       issue.suggested_action ? h('p', { class: 'issue-action' }, h('strong', { text: 'Ação corretiva sugerida: ' }), issue.suggested_action) : null,
+      path ? h('a',{class:'jump-origin',href:JH.pageUrl(path),text:'Abrir '+({scene:'cena',file:'arquivos',checkpoint:'checkpoints',render:'renderizações',version:'versões'})[issue.entity_type]+' →'}) : null,
       issue.evidence ? h('pre', { class: 'evidence', 'aria-label': 'Evidência da ocorrência', text: issue.evidence }) : null
     );
   }
 
+  const search=byId('find-issue');
+  const reset=h('button',{type:'button',id:'reset-rule',class:'btn btn-secondary btn-sm',hidden:true,
+    onClick:()=>{state.category=null;search.value='';renderIssues();search.focus();}},'Limpar regra ×');
+  search.before(reset);
+  search.oninput=renderIssues;
   function renderIssues() {
     const validation = state.latest;
+    reset.hidden=!state.category;
     if (!validation) return;
     const box = byId('validation-issues');
     const sub = byId('validation-issues-sub');
@@ -96,13 +122,17 @@
       ));
       return;
     }
-    const filtered = state.severity === 'all' ? all : all.filter(function (item) { return item.severity === state.severity; });
+    reset.hidden=!state.category;
+    if (state.category) reset.textContent=(validation.checks.find(c=>c.key===state.category)?.label || 'Regra')+' ×';
+    const term=search.value.trim().toLocaleLowerCase();
+    const filtered=all.filter(item=>(!state.category || rules[state.category]?.includes(item.rule_code)) && (state.severity==='all'||item.severity===state.severity) &&
+      [item.title,item.description,item.entity_label,item.rule_code,item.suggested_action].join(' ').toLocaleLowerCase().includes(term));
     if (!filtered.length) {
-      box.replaceChildren(h('div', { class: 'empty-inline', text: 'Nenhuma ocorrência com a severidade selecionada.' }));
+      box.replaceChildren(h('div', { class: 'empty-inline', text: 'Nenhuma ocorrência corresponde aos filtros.' }));
       return;
     }
     const list = h('div', { class: 'issue-list' });
-    filtered.forEach(function (issue) { list.appendChild(issueCard(issue)); });
+    JH.paginate(list,filtered,state,renderIssues,state.severity+term,50).forEach(function (issue) { list.appendChild(issueCard(issue)); });
     box.replaceChildren(list);
   }
 

@@ -1,5 +1,7 @@
 # Relatório de testes
 
+Para a versão 1.2.0, consulte [resultados legíveis por máquina](EXP-002/RESULTADO_TESTES.json), [desempenho](EXP-002/RELATORIO_DESEMPENHO.md) e [revisão final](EXP-002/RELATORIO_REVISAO_FINAL.md). A execução abaixo está preservada como histórico.
+
 ## Resumo da execução
 
 - **Data:** 26/12/2026

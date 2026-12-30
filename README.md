@@ -1,6 +1,10 @@
-# JH Studio — MVP 001
+# JH Studio 1.2.0
 
-**[Baixar para Windows x64](https://github.com/JhonHenry109/Projeto-JH-Studio/releases/download/v1.1.0/JH-Studio-v1.1.0-Windows-x64.zip)** · Extraia a pasta inteira e abra `JH-Studio.exe`. Python incluído. A janela usa o Microsoft Edge WebView2 Runtime.
+**Edição desktop para revisão local em Windows x64.** A versão 1.2.0 está em `DISTRIBUICAO/1.2.0/` na máquina de montagem. O pacote é portátil, não assinado e não foi publicado. Confira o [guia de execução e integridade](docs/EXP-002/RELATORIO_RELEASE.md) e as [mudanças](docs/EXP-002/CHANGELOG.md).
+
+Extraia o ZIP inteiro em uma nova pasta e abra `JH-Studio/JH-Studio.exe`. Use **Ctrl+K** para buscar uma área, **Ctrl+B** para recolher a barra e as **setas** para escolher uma cena no trilho. Em Preferências, ajuste movimento e densidade. Em Versões, escolha dois registros para ver diferenças. Consulte as pendências em Validação antes de copiar um relatório.
+
+**[Download anterior 1.1.0 para Windows x64](https://github.com/JhonHenry109/Projeto-JH-Studio/releases/download/v1.1.0/JH-Studio-v1.1.0-Windows-x64.zip)** · Extraia a pasta inteira e abra `JH-Studio.exe`. Python incluído. A janela usa o Microsoft Edge WebView2 Runtime.
 
 Em Cenas, o Studio sugere um código livre e o início após a última cena. Confira o tempo de fim. Você pode vincular os arquivos depois. Em Validação, consulte quais verificações realmente tiveram dados.
 
@@ -10,6 +14,8 @@ Gerenciador local de produção audiovisual para organizar projetos, inventariar
 Aplicação web local em **Python + Flask + SQLite + HTML5 + CSS3 + JavaScript sem frameworks**. Funciona em `127.0.0.1`, sem serviços externos, sem APIs pagas e sem conexão permanente com a internet. O FFprobe é opcional: quando disponível, enriquece o inventário e a inspeção de mídia.
 
 > Projeto profissional e educacional. O projeto demonstrativo usa dados e arquivos **fictícios**, gerados dentro da pasta `demo/`. Nenhum arquivo pessoal externo é acessado automaticamente.
+
+*Captura histórica da primeira edição, com dados fictícios.*
 
 ![Visão geral do JH Studio com o projeto demonstrativo](REVISAO_CHATGPT/001_JH_STUDIO_MVP/capturas/01_dashboard.png)
 
@@ -164,7 +170,9 @@ JH-Studio/
 
 ## Testes
 
-Resultado da última execução completa (Missão 002, 27/12/2026 UTC), com Python 3.12.10, Flask 3.1.2, Waitress 3.0.2, pytest 8.4.2 e Playwright 1.66.1 (Edge headless):
+Na edição 1.2.0 foram aprovados 80 testes de regressão e um foi ignorado. A verificação do portátil aprovou 16 itens e deixou quatro sem verificação. Consulte os [resultados do EXP-002](docs/EXP-002/RESULTADO_TESTES.json).
+
+Resultado histórico (Missão 002, 27/12/2026 UTC), com Python 3.12.10, Flask 3.1.2, Waitress 3.0.2, pytest 8.4.2 e Playwright 1.66.1 (Edge headless):
 
 ```text
 66 passed, 1 skipped
@@ -192,7 +200,7 @@ O teste ignorado é o de link simbólico no Windows (o ambiente não permitiu cr
 - [Guia de aprendizado](docs/GUIA_DE_APRENDIZADO.md)
 - [Registro da participação da IA](docs/REGISTRO_PARTICIPACAO_IA.md)
 - [Limitações conhecidas](docs/LIMITACOES_CONHECIDAS.md)
-- [Build e distribuição 1.1.0](docs/BUILD_E_DISTRIBUICAO.md)
+- [Build e distribuição](docs/BUILD_E_DISTRIBUICAO.md)
 - [Leia-me da distribuição](DISTRIBUICAO/LEIA-ME.txt)
 - [Requisitos do sistema](DISTRIBUICAO/REQUISITOS_DO_SISTEMA.md)
 - [Relatório de compatibilidade](DISTRIBUICAO/RELATORIO_COMPATIBILIDADE.md)
@@ -207,8 +215,10 @@ O teste ignorado é o de link simbólico no Windows (o ambiente não permitiu cr
 
 ## Limitações resumidas
 
-MVP local para um único usuário, sem autenticação. O estado das tarefas em segundo plano fica em memória e não sobrevive a um reinício. Hashes leem o arquivo inteiro e podem ser lentos em arquivos muito grandes. Checkpoints não são backup. Não há renderização automática nem restauração destrutiva. FPS é tratado como inteiro no projeto; timecode por quadro e FPS fracionário não têm suporte específico nesta missão. A distribuição 1.1.0 é **não assinada**, não inclui FFprobe/FFmpeg, não tem instalador e ainda não foi testada em Windows limpo/Windows 10; a licença do código próprio está pendente. Lista completa em [docs/LIMITACOES_CONHECIDAS.md](docs/LIMITACOES_CONHECIDAS.md).
+MVP local para um único usuário, sem autenticação. O estado das tarefas em segundo plano fica em memória e não sobrevive a um reinício. Hashes leem o arquivo inteiro e podem ser lentos em arquivos muito grandes. Checkpoints não são backup. Não há renderização automática nem restauração destrutiva. FPS é tratado como inteiro no projeto; timecode por quadro e FPS fracionário não têm suporte específico nesta missão. A distribuição 1.2.0 é **não assinada**, não inclui FFprobe/FFmpeg, não tem instalador e ainda não foi testada em Windows limpo/Windows 10; a licença do código próprio está pendente. Lista completa em [docs/LIMITACOES_CONHECIDAS.md](docs/LIMITACOES_CONHECIDAS.md).
 
 ## Participação da IA
+
+O [registro do EXP-002](docs/EXP-002/MATRIZ_REQUISITOS.md) descreve a edição 1.2.0 e separa a execução assistida da avaliação humana. Os registros seguintes descrevem as missões anteriores.
 
 A Missão 001 foi executada pela IA no Freebuff a partir da especificação de João Victor. Toda a implementação inicial (código, testes, assets fictícios e documentação) foi escrita pela IA; João ainda não implementou manualmente nenhuma parte e fará a avaliação crítica. A Missão 002 (empacotamento, launcher, testes isolados, documentação de distribuição e licenças) também foi executada pela IA a partir da especificação de João; João decide a licença, revisa e avalia. O registro transparente está em [docs/REGISTRO_PARTICIPACAO_IA.md](docs/REGISTRO_PARTICIPACAO_IA.md) e o relatório da Missão 002 em [REVISAO_CHATGPT/002_JH_STUDIO_DISTRIBUICAO/RELATORIO_IMPLEMENTACAO.md](REVISAO_CHATGPT/002_JH_STUDIO_DISTRIBUICAO/RELATORIO_IMPLEMENTACAO.md).

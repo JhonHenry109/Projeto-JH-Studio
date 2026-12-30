@@ -42,7 +42,9 @@ def start_scan(project_id: int):
         project_service.update_project(db, project_id, {"folder_path": data.get("folder_path")})
         project = project_service.require_project(db, project_id, allow_archived=False)
     ensure_project_access_folder(project)
-    calculate = bool(data.get("calculate_hashes", False))
+    calculate = data.get("calculate_hashes", False)
+    if type(calculate) is not bool:
+        raise ValidationError("Opção de hash inválida.")
     app = current_app._get_current_object()
     manager = app.extensions["job_manager"]
 
@@ -59,7 +61,9 @@ def start_hash(project_id: int):
     data = json_body(optional=True)
     project_service.require_project(db, project_id, allow_archived=False)
     file_ids = id_list_field(data, "file_ids") if "file_ids" in data else None
-    only_missing = bool(data.get("only_missing", False))
+    only_missing = data.get("only_missing", False)
+    if type(only_missing) is not bool:
+        raise ValidationError("Opção de hash inválida.")
     project = project_service.require_project(db, project_id, allow_archived=False)
     ensure_project_access_folder(project)
     app = current_app._get_current_object()
@@ -72,6 +76,16 @@ def start_hash(project_id: int):
 
     job = manager.start(project_id, "inventory_hash", "inventory", target, app)
     return jsonify({"job": job}), 202
+
+
+@bp.post("/inventory/cancel")
+def cancel_inventory(project_id: int):
+    project_service.require_project(get_db(), project_id)
+    job_id = json_body().get("job_id")
+    if not isinstance(job_id, str):
+        raise ValidationError("Informe a operação em andamento.")
+    manager = current_app.extensions["job_manager"]
+    return jsonify({"job": manager.cancel(project_id, job_id)}), 202
 
 
 @bp.get("/inventory/status")

@@ -2,13 +2,15 @@
 {% block content %}
 <div class="page-head">
   <div class="page-head-text">
-    <p>Cadastre cenas, acompanhe estados, associe arquivos do inventário e configure quais sequências exigem cobertura contínua. Pausas em sequências sem cobertura contínua não geram alertas.</p>
+    <p>Selecione uma cena na linha do tempo ou use as setas para percorrer o corte.</p>
   </div>
   <div class="page-actions">
     <a class="btn btn-secondary" href="{{ url_for('pages.scripts_page', project_id=active_project.id) }}"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>Importar roteiro ou SRT</a>
     <button class="btn btn-primary" type="button" id="btn-new-scene"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Nova cena</button>
   </div>
 </div>
+
+<section id="timeline" class="card" aria-label="Linha do tempo" hidden></section>
 
 <section class="card card-body" aria-label="Filtros de cenas">
   <div class="filters">

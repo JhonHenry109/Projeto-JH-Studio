@@ -87,7 +87,16 @@
     box.replaceChildren(icon(iconName), content);
   }
 
+  const cancel=byId('cancel-job');
+  cancel.onclick=async () => {
+    cancel.disabled=true;
+    try {
+      await JH.API.post(projectUrl('/inventory/cancel'),{job_id:state.jobId});
+    } catch (error) {toast(error.message,'warning');}
+  };
   function renderJob(job) {
+    cancel.hidden=!job.can_cancel;
+    cancel.disabled=!job.can_cancel;
     const card = byId('inventory-job');
     card.hidden = false;
     const running = job.state === 'queued' || job.state === 'running';
@@ -99,13 +108,19 @@
     if (job.state === 'done') { badgeEl.textContent = 'Concluída'; badgeEl.className = 'badge badge-green'; }
     else if (job.state === 'error') { badgeEl.textContent = 'Falhou'; badgeEl.className = 'badge badge-red'; }
     else { badgeEl.textContent = 'Em andamento'; badgeEl.className = 'badge badge-blue'; }
-    const percent = job.percent === null || job.percent === undefined ? (running ? 12 : 100) : Math.max(0, Math.min(100, job.percent));
-    byId('job-bar').value = percent;
+    if (job.state==='cancelled') {badgeEl.textContent='Cancelada';badgeEl.className='badge badge-gray';}
+    const bar=byId('job-bar');
+    bar.hidden=!job.total || !running;
+    if (job.total) bar.value=Math.max(0,Math.min(100,job.percent));
     const counts = job.total ? ' · ' + job.processed + ' de ' + job.total : '';
     byId('job-message').textContent = (job.message || '') + counts;
   }
 
   function finishJob(job) {
+    if (job.state==='cancelled') {
+      toast(job.message,'info');
+      return;
+    }
     if (job.state === 'error') {
       setResult('danger', 'alert', 'Operação não concluída.', job.error || 'A operação falhou sem detalhes.');
       toast(job.error || 'A operação falhou.', 'error');
@@ -113,7 +128,7 @@
     }
     const result = job.result || {};
     if (job.kind === 'inventory_scan') {
-      const hasIssues = result.hashes_calculated && result.hash_errors > 0 || result.unreadable_dirs > 0;
+      const hasIssues = result.hash_errors > 0 || result.unreadable_dirs > 0;
       const text = result.scanned + ' ' + plural(result.scanned, 'arquivo analisado', 'arquivos analisados') + ': ' +
         result.added + ' ' + plural(result.added, 'novo', 'novos') + ', ' +
         result.modified + ' ' + plural(result.modified, 'modificado', 'modificados') + ', ' +
@@ -202,13 +217,13 @@
   }
 
   function mediaCell(file) {
-    if (!['video', 'audio', 'image'].includes(file.category)) return h('span', { class: 'muted', text: '—' });
+    if (!file.available || !['video', 'audio', 'image'].includes(file.category)) return h('span', { class: 'muted', text: '—' });
     const parts = [];
     if (file.width && file.height) parts.push(file.width + '×' + file.height);
     if (file.fps) parts.push(Number(file.fps).toLocaleString('pt-BR', { maximumFractionDigits: 3 }) + ' fps');
     if (file.duration_seconds) parts.push(formatDuration(file.duration_seconds));
     if (file.video_codec) parts.push(file.video_codec);
-    if (file.category === 'video') parts.push(file.has_audio ? 'áudio' + (file.audio_codec ? ' ' + file.audio_codec : '') : 'sem áudio');
+    if (file.category === 'video' && file.has_audio != null) parts.push(file.has_audio ? 'áudio' + (file.audio_codec ? ' ' + file.audio_codec : '') : 'sem áudio');
     else if (file.category === 'audio') parts.push(file.has_audio === false ? 'sem detecção de áudio' : (file.audio_codec || 'áudio'));
     if (!parts.length) {
       return h('span', { class: 'small muted', text: file.media_checked_at ? 'Sem metadados de mídia' : 'Não inspecionado' });
@@ -233,7 +248,7 @@
     const tableCard = byId('files-table-card');
     const empty = byId('files-empty');
     const activeFilters = byId('files-q').value.trim() || byId('files-category').value || byId('files-availability').value;
-    byId('files-count').textContent = files.length + ' ' + plural(files.length, 'arquivo exibido', 'arquivos exibidos') + ' no filtro';
+    byId('files-count').textContent = files.length + ' ' + plural(files.length, 'arquivo', 'arquivos') + ' no filtro';
     if (!files.length) {
       tableCard.hidden = true;
       state.displayedIds = [];
@@ -258,7 +273,8 @@
     }
     empty.hidden = true;
     tableCard.hidden = false;
-    const shown = files.slice(0, 500);
+    const key=['q','category','availability'].map(k=>byId('files-'+k).value).join('|');
+    const shown=JH.paginate(tableCard,files,state,renderFiles,key,60);
     state.displayedIds = shown.map(function (file) { return file.id; });
     const tbody = byId('files-tbody');
     tbody.replaceChildren();
@@ -284,7 +300,7 @@
       const row = h('tr', { class: file.available ? '' : 'row-muted' },
         h('td', { class: 'col-check' }, checkbox),
         h('td', {}, h('div', { class: 'cell-main', text: file.name }), h('div', { class: 'cell-sub mono break', text: file.rel_path })),
-        h('td', {}, badge(labels.category[file.category] || file.category, 'gray')),
+        h('td', {},h('span',{class:'kind '+file.category},icon(({video:'render',image:'scenes',script:'doc',subtitle:'doc',document:'doc',audio:'play',blender:'version'})[file.category] || 'files','icon icon-sm'),labels.category[file.category] || file.category)),
         h('td', { class: 'nowrap', text: formatBytes(file.size_bytes) }),
         h('td', { class: 'nowrap', text: formatDateTime(file.modified_at) }),
         h('td', {}, available),
@@ -296,7 +312,7 @@
     });
     const footer = byId('files-footer');
     if (files.length > shown.length) {
-      footer.textContent = 'Mostrando os primeiros ' + shown.length + ' de ' + files.length + ' arquivos. Refine os filtros para ver os demais. A seleção é mantida ao filtrar.';
+      footer.textContent = 'A seleção permanece entre páginas e filtros. A caixa no cabeçalho seleciona somente esta página.';
     } else {
       footer.textContent = 'Arquivos ordenados por caminho relativo. Selecionar arquivos não altera o disco.';
     }

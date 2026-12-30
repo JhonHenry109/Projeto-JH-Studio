@@ -10,7 +10,7 @@ from flask import Flask, jsonify, render_template, request
 from .database import close_db, init_db
 from .errors import AppError
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.2.0"
 APP_IDENTIFIER = "jh-studio"
 
 
@@ -56,6 +56,7 @@ def create_app(test_config: dict | None = None) -> Flask:
         DATABASE=os.environ.get("JH_STUDIO_DATABASE", str(default_database)),
         DEMO_FILES_DIR=os.environ.get("JH_STUDIO_DEMO_DIR", str(default_demo_dir)),
         MAX_CONTENT_LENGTH=2 * 1024 * 1024,
+        MAX_FORM_PARTS=12,
         MAX_SCRIPT_BYTES=512 * 1024,
         FFPROBE_BINARY=os.environ.get("JH_STUDIO_FFPROBE", default_ffprobe),
         FFPROBE_TIMEOUT=15,
@@ -134,7 +135,7 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.errorhandler(500)
     def handle_internal_error(error):
-        app.logger.exception("Erro interno: %s", error)
+        app.logger.error("Falha interna no processamento da solicitação.")
         if request.path.startswith("/api/"):
             return jsonify({"erro": "Erro interno do servidor.", "codigo": "erro_interno"}), 500
         return render_template("erro.html", titulo="Erro interno", mensagem="O servidor encontrou um erro inesperado. Consulte o terminal.", codigo=500), 500

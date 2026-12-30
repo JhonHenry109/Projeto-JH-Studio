@@ -26,6 +26,7 @@
     });
     byId('btn-copy-label').textContent = FORMATS[state.format].copyLabel;
     const disabled = !state.loaded || state.loading || !state.content;
+    byId('report-section').disabled = disabled;
     byId('btn-copy').disabled = disabled;
     byId('btn-download').disabled = disabled;
   }
@@ -55,7 +56,31 @@
       state.loading = false;
       byId('report-loading').hidden = true;
       const preview = byId('report-preview');
-      preview.textContent = data.content;
+      const nav=byId('report-section');
+      const privacy=byId('report-privacy');
+      privacy.textContent=state.includePaths ? 'Pasta local incluída. Revise antes de compartilhar.' : 'Pasta omitida. Revise nomes e anotações antes de compartilhar.';
+      privacy.classList.toggle('sensitive',state.includePaths);
+      nav.replaceChildren(h('option',{value:'0',text:'Início do documento'}));
+      preview.replaceChildren();
+      const chapters=[];
+      let buffer=[];
+      function flush() {
+        if (!buffer.length) return;
+        const section=h('span',{text:buffer.join('')});
+        preview.append(section);
+        chapters.push(section);
+        buffer=[];
+      }
+      for (const line of data.content.split(/(?<=\n)/)) {
+        if (buffer.length && /^(?:#{1,3} |  "[^"]+":|\d+[.)] |[A-ZÁÉÍÓÚÇÃ ]{6,}\s*$)/.test(line)) {
+          flush();
+          nav.append(h('option',{value:String(chapters.length),text:line.trim().slice(0,75)}));
+        }
+        buffer.push(line);
+      }
+      flush();
+      nav.onchange=()=>{chapters[Number(nav.value)]?.scrollIntoView({block:'nearest'});preview.focus({preventScroll:true});};
+      preview.scrollTop=0;
       preview.hidden = false;
       byId('report-meta').textContent = data.filename + ' · ' + FORMATS[state.format].label + ' · ' + data.content.length.toLocaleString('pt-BR') + ' caracteres · ' + (state.includePaths ? 'caminho local incluído' : 'caminho local omitido') + ' · gerado agora';
       syncControls();

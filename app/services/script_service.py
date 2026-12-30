@@ -124,6 +124,8 @@ def import_script(db, project_id: int, filename: str, raw_bytes: bytes) -> dict:
             content = raw_bytes.decode("cp1252")
         except UnicodeDecodeError as exc:
             raise ValidationError("Não foi possível ler o texto. Salve o arquivo em UTF-8.") from exc
+    if "\x00" in content:
+        raise ValidationError("O arquivo deve conter apenas texto.")
     if not content.strip():
         raise ValidationError("O arquivo não contém texto.")
     blocks = parse_srt(content) if kind == "srt" else parse_text(content, kind)
